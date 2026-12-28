@@ -50,6 +50,10 @@ npm.cmd --prefix frontend run test:unit
 .\.venv\Scripts\python.exe scripts/verify_release.py
 ```
 
+## Contributors
+
+**AI development assistants** · OpenAI Codex and Google Antigravity helped develop this project.
+
 ## License and credits
 
 Original code and documentation use the source-available [MIT + No Capture 1.1 license](LICENSE). Section 2 defines exclusions based on conduct. Keep the complete license and copyright notice when redistributing. Third-party libraries and photographs retain their own terms. See [notices](docs/third-party-notices.md), [Temple of Heaven credits](frontend/public/examples/retake/SOURCE.md) and [Jintang Island credits](frontend/public/examples/jintang/SOURCE.md).

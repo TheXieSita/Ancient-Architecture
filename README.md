@@ -50,6 +50,10 @@ npm.cmd --prefix frontend run test:unit
 .\.venv\Scripts\python.exe scripts/verify_release.py
 ```
 
+## 贡献者
+
+**AI 开发助手** · OpenAI Codex 和 Google Antigravity 协助了本项目的开发。
+
 ## 许可与素材
 
 本项目的原创代码及文档使用 [MIT + No Capture 1.1](LICENSE) 源码可见许可。第 2 节按行为规定排除条件。再分发时请保留完整许可和版权声明。第三方库和图片适用各自的许可，详见[第三方声明](docs/third-party-notices.md)、[祈年殿照片](frontend/public/examples/retake/SOURCE.md)和[金塘岛照片](frontend/public/examples/jintang/SOURCE.md)。
