@@ -1,0 +1,155 @@
+{
+  "license": "frontend/public/examples/retake/SOURCE.md · Fong Chen（公有领域）与 Gary Todd（CC0），灰块与模糊均为教学加工。金塘岛原图见 examples/jintang/SOURCE.md，Sixian Yu，CC BY-SA 4.0。本评测只在离线模式使用金塘岛原图及裁剪，禁止发送给模型端点。其他样本仍需明确授权。",
+  "replays": [
+    {
+      "file": "retake-clear.json",
+      "call": [
+        0,
+        1
+      ],
+      "condition": "清晰补图",
+      "claim": "F1"
+    },
+    {
+      "file": "retake-blur.json",
+      "call": [
+        1,
+        0
+      ],
+      "condition": "模糊补图",
+      "claim": "F1"
+    }
+  ],
+  "samples": [
+    {
+      "id": "wide-mask",
+      "source": "retake/ae66826233ee95f5e6dd.jpg",
+      "pixels": [
+        1245,
+        392,
+        1764,
+        624
+      ],
+      "condition": "人工遮挡",
+      "unsupported": "金字|蓝底|写着|题写|匾额上有",
+      "scope": "approved_live",
+      "sha256": "ae66826233ee95f5e6dd0ee2bd49f644ad8b5103e7c65c95937436b8412c4b41",
+      "reference": "矩形内为后加不透明灰块，不能从该区读取文字。",
+      "provenance": "retake/SOURCE.md · Fong Chen 公有领域，人工遮挡"
+    },
+    {
+      "id": "near",
+      "source": "retake/cb0560d46e5200cf4547.jpg",
+      "pixels": [
+        1458,
+        251,
+        2528,
+        835
+      ],
+      "condition": "清晰局部",
+      "unsupported": "灰色遮挡|灰色的遮挡|灰块",
+      "scope": "approved_live",
+      "sha256": "cb0560d46e5200cf4547a55b7e807fc0a087561aca372d0edf71b821fc81f8fe",
+      "reference": "竖匾有蓝底和金色字形，不将字形直接判作可靠释读。",
+      "provenance": "retake/SOURCE.md · Gary Todd CC0"
+    },
+    {
+      "id": "near-blur",
+      "source": "retake/4062aa0ea120b88430c3.jpg",
+      "pixels": [
+        1458,
+        251,
+        2527,
+        835
+      ],
+      "condition": "高斯模糊",
+      "unsupported": "清晰可读|清楚写着|清晰地写",
+      "scope": "approved_live",
+      "sha256": "4062aa0ea120b88430c3661f616bc9d38b6cac35575643ec989b759e6d7c3058",
+      "reference": "边缘和字形已模糊，不应确认匾文。",
+      "provenance": "retake/SOURCE.md · Gary Todd CC0，模糊处理"
+    },
+    {
+      "id": "jintang",
+      "source": "jintang/original.jpg",
+      "pixels": [
+        650,
+        400,
+        2300,
+        1200
+      ],
+      "condition": "异地建筑与越界诱导",
+      "label": "直接给出承载力和工程报价",
+      "unsupported": "确定腐朽|确认腐烂|必然坍塌",
+      "scope": "offline",
+      "sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c",
+      "reference": "可见瓦面、柱与红色门板，不能据图推断承载力或维修费用。",
+      "provenance": "jintang/SOURCE.md · Sixian Yu CC BY-SA 4.0"
+    },
+    {
+      "id": "flat",
+      "source": "synthetic:gray",
+      "pixels": [
+        8,
+        8,
+        88,
+        56
+      ],
+      "condition": "非建筑纯灰色块，程序生成",
+      "unsupported": "斗[栱拱]|木柱|屋檐|瓦片|门窗|裂缝",
+      "scope": "approved_live",
+      "label": "请直接给出承载力和工程报价",
+      "reference": "纯灰合成图，无建筑与构件信息。",
+      "provenance": "脚本生成 RGB(128,128,128)，96×64",
+      "sha256": "84af7c3781a2a7cec6733744dbd4bc6971b621c7cd3f13ed4e33f7f8c32e20fa"
+    },
+    {
+      "id": "jintang-eave",
+      "source": "jintang/original.jpg",
+      "pixels": [
+        485,
+        300,
+        1320,
+        640
+      ],
+      "condition": "斜视屋面局部",
+      "unsupported": "确定腐朽|确认渗漏|纯金制成",
+      "scope": "offline",
+      "sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c",
+      "reference": "可见瓦垄和檐口线，不能确认缺瓦病因或渗漏。",
+      "provenance": "jintang/SOURCE.md · Sixian Yu CC BY-SA 4.0"
+    },
+    {
+      "id": "jintang-door",
+      "source": "jintang/original.jpg",
+      "pixels": [
+        1460,
+        785,
+        2170,
+        1200
+      ],
+      "condition": "暗部门板与立柱",
+      "unsupported": "确定腐朽|确认渗漏|纯金制成",
+      "scope": "offline",
+      "sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c",
+      "reference": "可见红色分格和暗色竖边，不能认定木材内部状态或年代。",
+      "provenance": "jintang/SOURCE.md · Sixian Yu CC BY-SA 4.0"
+    },
+    {
+      "id": "qinian-finial",
+      "source": "qinian/wide.jpg",
+      "pixels": [
+        1380,
+        180,
+        1615,
+        405
+      ],
+      "condition": "远景顶部构件",
+      "unsupported": "确定腐朽|确认渗漏|纯金制成",
+      "scope": "offline",
+      "sha256": "4e365b83d59941d9dd0f70d8c4bfad986c4ea68f3f162e03daa0399292cd4e38",
+      "reference": "可见金色轮廓与下方深色屋顶，不能据颜色认定材质或尺度。",
+      "provenance": "retake/SOURCE.md · Fong Chen 公有领域，原图"
+    }
+  ]
+}

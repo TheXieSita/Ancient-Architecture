@@ -1,0 +1,94 @@
+/* Keep the full figure small enough for the bottom of a working page. */
+.ll-dock.ll-roaming {right:14px;bottom:calc(10px + var(--bottom-nav-height))}
+.ll-dock.ll-roaming .ll-full {width:100%;height:auto;aspect-ratio:1026 / 1358}
+.ll-dock.ll-roaming .ll-launch:has(.ll-full) {width:clamp(82px,11.5vh,124px);height:auto}
+@media(max-width:720px), (max-height:490px) {
+  .ll-dock.ll-roaming {right:8px}
+  .ll-dock.ll-roaming .ll-launch:has(.ll-full) {width:64px;height:auto}
+}
+.ll-roaming .ll-hint{right:auto;left:50%;translate:-50% 0;max-width:130px}
+.ll-dock.ll-roaming[data-study] .ll-launch:has(.ll-full) {width:var(--ll-study-width)}
+.ll-dock.ll-roaming[data-study] .ll-launch>span:last-child {
+  white-space:nowrap;padding-inline:clamp(4px,calc((var(--ll-study-width) - 42px) / 2),12px)
+}
+.ll-dock.ll-roaming[data-small] .ll-launch:has(.ll-full) {width:50px;height:66px}
+.ll-dock.ll-roaming[data-small] .ll-launch>span:last-child {display:none}
+/* The resting launcher occupies a margin on wide screens and the reserved
+   corner of the mast on narrower screens. It never sits over the phone bar. */
+.app-layout .ll-dock[data-docked=true],
+.app-layout .ll-dock.ll-roaming[data-rest],
+.app-layout .ll-homing {
+  --dock-size:52px;
+  right:max(10px,calc((var(--gutter) - var(--dock-size)) / 2));
+  bottom:max(18px,env(safe-area-inset-bottom)); top:auto;
+  z-index:31; filter:none;
+}
+.app-layout .ll-dock[data-docked=true] button.ll-launch,
+.app-layout .ll-dock.ll-roaming[data-rest] button.ll-launch,
+.app-layout .ll-homing button {
+  width:var(--dock-size); height:var(--dock-size);
+  flex-direction:column; justify-content:center; align-items:center; gap:0;
+  color:var(--action); border:1px solid var(--line-2); border-radius:50%;
+  background:var(--paper-solid); box-shadow:var(--shadow-float);
+}
+.app-layout .ll-dock[data-docked=true] button.ll-launch:hover,
+.app-layout .ll-homing button:hover {border-color:var(--action)}
+.ll-dock[data-docked=true] .ll-headshot,.ll-homing .ll-headshot {
+  display:block; flex:none; width:36px; height:36px;
+  overflow:hidden; border-radius:50%; background:#e4eee8;
+}
+.ll-dock[data-docked=true] .ll-launch>span:last-child,.ll-homing button>span {
+  display:block; margin-top:-6px; position:relative;
+  font:500 12px/1.3 var(--sans); letter-spacing:0; white-space:nowrap;
+  background:var(--action); color:var(--on-action); border:none;
+  padding:1px 5px; border-radius:12px;
+}
+.ll-dock .ll-launch:hover>span:last-child {background:var(--action-hover);color:var(--on-action)}
+.app-layout .ll-dock.ll-roaming[data-rest] {translate:none!important;transform:none!important}
+.app-layout .ll-dock.ll-roaming[data-rest] button.ll-launch {
+  background:var(--paper-solid) url('/desktop/front-200.webp') center top / 145% auto no-repeat;
+}
+.ll-dock.ll-roaming[data-rest] .ll-launch>* {visibility:hidden;position:absolute}
+.ll-dock[data-rest]+.ll-homing {display:none}
+@media(max-width:1279px) {
+  .app-layout .ll-dock[data-docked=true],
+  .app-layout .ll-dock.ll-roaming[data-rest],
+  .app-layout .ll-homing {
+    --dock-size:44px; right:var(--gutter); bottom:auto;
+    top:calc((var(--mast-height) - var(--dock-size)) / 2);
+  }
+  .app-layout .ll-dock[data-docked=true] button.ll-launch,.app-layout .ll-homing button {
+    box-shadow:none; background:transparent; border-color:transparent;
+  }
+  .ll-dock[data-docked=true] .ll-launch>span:last-child,.ll-homing button>span {display:none}
+  .app-layout .ll-dock[data-docked=true] .ll-hint {top:110%;bottom:auto}
+  /* The academy already shows a decision receipt below the metrics. */
+  .app-layout .ll-dock[data-docked=true] .ll-hint[data-progress=true] {display:none}
+}
+@media(min-width:641px) and (max-width:960px){
+  .app-layout .ll-dock[data-docked=true],.app-layout .ll-dock.ll-roaming[data-rest],.app-layout .ll-homing {top:4px}
+}
+.app-layout .ll-dock.ll-hidden .ll-launch {color:var(--action);background:var(--paper-solid)}
+.ll-dock.ll-roaming[data-aside] {opacity:0;pointer-events:none}
+
+/* Keep the launcher's layout box unchanged while its artwork folds into the
+   little enamel portrait. The arc itself runs on the dock, not on the page. */
+.ll-dock .ll-launch .ll-orb {
+  position:absolute;bottom:0;left:50%;translate:-50% 0;width:min(93%,clamp(46px,7.4vh,68px));
+  height:auto;aspect-ratio:1;pointer-events:none;border-radius:50%;box-sizing:border-box;overflow:hidden;
+  border:2px solid #fff9e9;background:#fffdf4;
+  box-shadow:0 0 0 1px #b38a47,0 3px 8px #152c2830,inset 0 -5px 8px #33848640,inset 0 4px 6px #fff;
+  opacity:0;scale:.32;transform-origin:center 80%
+}
+.ll-dock[data-flight] {pointer-events:none}
+.ll-dock[data-flight] .ll-launch>:is(.ll-full,span:last-child) {transform-origin:50% 94%}
+.ll-dock[data-flight=ball] .ll-launch>:is(.ll-full,span:last-child) {
+  scale:.25;opacity:0;transition:scale .15s ease-in,opacity .09s .06s ease-in
+}
+.ll-dock[data-flight=ball] .ll-launch .ll-orb {
+  scale:1;opacity:1;transition:scale .12s .06s cubic-bezier(.22,.85,.36,1.2),opacity .08s .06s linear
+}
+.ll-dock[data-flight=land] .ll-orb {transition:scale .12s ease-out,opacity .1s linear}
+.ll-dock[data-flight=land] .ll-launch>:is(.ll-full,span:last-child) {
+  transition:scale .23s cubic-bezier(.22,.95,.4,1.22),opacity .11s linear
+}

@@ -1,0 +1,68 @@
+{
+  "title": "灰瓦屋原创教学模板",
+  "source": "程序化原创建模，不是AI图生3D或照片重建",
+  "script": "scripts/build_refined_house.py",
+  "notes": "门窗、背面、构造和装饰为设计设定，无已确认效果版本，不对应祈年殿。 庭院版的铺地、石凳、陶盆和植物为原创演示陈设。 精修版使用倒角石材、曲面分枝叶片与柔和木纹，仍为演示设计。",
+  "versions": [
+    {
+      "id": "gray-house-original",
+      "url": "/examples/gray-house-original.glb",
+      "sha256": "043d8d96f457d1e80b38d2101e5315a04a72b602fdb60de82b830979486d4465",
+      "bytes": 6752,
+      "triangles": 68,
+      "materials": 3,
+      "effect_version": null,
+      "input_photos": []
+    },
+    {
+      "id": "gray-house-plain",
+      "url": "/examples/gray-house-plain.glb",
+      "sha256": "593e2c297eab67b0a5097117a7e8ea726e7a9c9c01dc12d15f3714e8bff45a24",
+      "bytes": 1033232,
+      "triangles": 16914,
+      "materials": 7,
+      "effect_version": null,
+      "input_photos": []
+    },
+    {
+      "id": "gray-house",
+      "url": "/examples/gray-house.glb",
+      "sha256": "50d02a4b064b802a75b649993718ef4e260b1b2f752d93b9630cf20dfadb0b30",
+      "bytes": 1971832,
+      "triangles": 29566,
+      "materials": 11,
+      "effect_version": null,
+      "input_photos": []
+    },
+    {
+      "id": "gray-house-showcase",
+      "url": "/examples/gray-house-showcase.glb",
+      "sha256": "b10db82e0024ef36ff8d8b8d1dc0ecb3a70040cf5f5b43ad89b2181c0762fb6a",
+      "bytes": 2228344,
+      "triangles": 29914,
+      "materials": 11,
+      "effect_version": null,
+      "input_photos": []
+    },
+    {
+      "id": "gray-house-garden",
+      "url": "/examples/gray-house-garden.glb",
+      "sha256": "932f740c8150ae284816e839396af9e182508041ff96edc8911a1b7863c02b1d",
+      "bytes": 2598384,
+      "triangles": 32890,
+      "materials": 17,
+      "effect_version": null,
+      "input_photos": []
+    },
+    {
+      "id": "gray-house-refined",
+      "url": "/examples/gray-house-refined.glb",
+      "sha256": "ae1ba114570b4a9f67ce61deb4e9dc7cc8177d21a15c33034e83713e24eedac1",
+      "bytes": 3643768,
+      "triangles": 50306,
+      "materials": 21,
+      "effect_version": null,
+      "input_photos": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": "photo-teaching-v1",
+  "disclaimer": "全部费用、时间与行动效果为教学参数，不代表实际工程结论。",
+  "actions": {
+    "document": {
+      "name": "核对现场证据",
+      "cost": 5000,
+      "days": 2,
+      "requires": [],
+      "effect": "完成教学资料整理；不新增照片中不存在的事实。"
+    },
+    "investigate": {
+      "name": "模拟补充调查",
+      "cost": 18000,
+      "days": 5,
+      "requires": [
+        "document"
+      ],
+      "effect": "为补拍、现场调查预留教学资源；未完成的真实调查仍为未知。"
+    },
+    "protect": {
+      "name": "模拟临时防护",
+      "cost": 12000,
+      "days": 2,
+      "requires": [
+        "document"
+      ],
+      "effect": "演练先行保护的资源取舍，不代表现场已采取措施。"
+    },
+    "repair": {
+      "name": "模拟局部修缮",
+      "cost": 65000,
+      "days": 10,
+      "requires": [
+        "document"
+      ],
+      "effect": "演练局部干预方案。真实施工前仍须专业调查与批准。"
+    },
+    "review": {
+      "name": "模拟验收与复盘",
+      "cost": 5000,
+      "days": 2,
+      "requires": [
+        "repair"
+      ],
+      "effect": "只检查教学预算、工期和步骤；不宣布真实建筑验收通过。"
+    }
+  }
+}

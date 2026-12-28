@@ -1,0 +1,113 @@
+.distribution .distribution-area {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--space-4);
+}
+.distribution .download-card,
+.distribution .download-compare {
+  border: 1px solid var(--sheet-line);
+  border-radius: var(--r-md);
+  background: var(--sheet-colour);
+  box-shadow: none;
+  padding: clamp(16px,1.8vw,28px);
+}
+.download-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.download-card h2.row,.download-compare h2 { font-size: var(--text-lg); gap: var(--space-2); }
+.download-card h2 svg { color: var(--action); flex: none; }
+.download-card .tag { white-space: nowrap; }
+.download-card small,.download-version {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.download-card .download-pending {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.distribution .download-card .primary {
+  align-self: flex-start;
+  margin: auto 0 0;
+  min-height: var(--control);
+}
+.download-integrity summary {
+  color: var(--action);
+  font-weight: 600;
+  cursor: pointer;
+  line-height: var(--control-small);
+}
+.download-card .mono {
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+  user-select: all;
+}
+.download-card .download-qr { max-width: 100%; align-self: center; }
+.windows-get { margin-top:auto; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.linlin-transfer { width:100%; padding-top:136px; font-size:var(--text-caption); font-variant-numeric:tabular-nums; }
+.linlin-transfer .spread { gap:4px; }
+.linlin-transfer b { color:var(--action); }
+.linlin-track {
+  height:7px; margin:0 9px 10px 64px; border-radius:6px; background:var(--line);
+}
+.linlin-distance {
+  height:100%; border-radius:inherit; position:relative; background:var(--action); transition:width 120ms linear;
+}
+.linlin-post {
+  position:absolute; right:-4px; bottom:0; width:8px; height:102px; border-radius:4px 4px 2px 2px;
+  background:linear-gradient(90deg,#79502c,#cc9351 45%,#976030);
+}
+.linlin-post::before {
+  content:"";position:absolute;left:-2px;top:0;width:12px;height:10px;
+  border-radius:4px 4px 2px 2px;background:#b74330;border-bottom:2px solid #e5bb6d;
+}
+.linlin-motion {
+  width:66px; height:126px; position:absolute; bottom:5px; right:3px;
+  background:url('/launch/linlin.png') no-repeat 0 0 / 800% 600%;
+}
+.linlin-motion[data-running=true] {
+  animation: linlin-column .13333333s steps(8,end) infinite, linlin-row .8s steps(6,end) infinite;
+}
+@keyframes linlin-column { to { background-position-x:-528px } }
+@keyframes linlin-row { to { background-position-y:-756px } }
+@media(prefers-reduced-motion:reduce) {
+  .linlin-motion[data-running=true] { animation:none; }
+  .linlin-distance { transition:none; }
+}
+.download-compare table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+.download-compare :is(td,th) {
+  text-align: left;
+  padding: 12px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.download-compare :is(td,th):first-child { width: 14%; }
+.download-compare thead { background: var(--action-soft); color: var(--action); }
+.download-compare td { color: var(--ink-2); }
+.download-compare tr:last-child td,.download-compare tbody tr:last-child th { border: 0; }
+@media(max-width:1000px) {
+  .distribution .distribution-area { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .download-card:last-child { grid-column: 1/-1; }
+}
+@media(max-width:640px) {
+  .distribution .distribution-area { grid-template-columns: minmax(0,1fr); }
+  .download-card h2.row,.download-compare h2 { font-size: var(--text-md); }
+  .distribution .download-card .primary { width: 100%; }
+  .download-compare table { font-size: var(--text-caption); }
+  .download-compare :is(td,th) { padding: 8px 4px; }
+  .download-compare :is(td,th):first-child { width: 3em; }
+}

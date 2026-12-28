@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="gujian-agent-ui" content="1"/>
+  <meta name="gujian-http-demo" content="0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="theme-color" content="#f1f0ec"/>
+  <meta name="description" content="古建修缮局：上传现场照片，框选细节，由看图员与复核员留下有依据的会勘记录。"/>
+  <link rel="icon" type="image/png" sizes="128x128" href="/gujian.png"/>
+  <style>
+    html{background:#f1f0ec}
+    html:has(#root:empty),body:has(>#root:empty){background:var(--boot-paper,#f1f0ec)}
+  </style>
+  <script>
+    // 入口模块下载期间铺好首帧宣纸底色；显式星夜模式保持 #10242e 与开场序章一致。
+    try {
+      const stored = key => {
+        try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch { return {}; }
+      };
+      const sky = stored('gujian-atmosphere-v2');
+      const intro = stored('gujian-prologue-v1');
+      const hour = new Date().getHours();
+      const auto = hour < 5 || hour >= 20 ? 'night' : hour < 9 ? 'dawn' : hour < 17 ? 'day' : 'dusk';
+      const phase = sky.mode === 'manual' ? sky.time : (sky.mode === 'auto' && sky.explicit) ? auto : 'day';
+      const policy = intro.policy || (window.desktopFiles && intro.version !== 'quick' ? 'auto' : 'always');
+      const query = new URLSearchParams(location.search);
+      const home = [...query.keys()].every(key => /^(from|isappinstalled|utm_[\w-]+|spm|share_source)$/i.test(key));
+      const restore = window.desktopFiles?.starting && policy !== 'session' && !query.has('settings');
+      const eligible = (home || restore) && !location.hash && ['/', '/index.html'].includes(location.pathname) &&
+        intro.enabled !== false && sky.strength !== 0 &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        (policy === 'auto' || policy === 'always' || !sessionStorage.getItem('scroll-seen'));
+      const seen = (policy === 'auto' || policy === 'session') && localStorage.getItem('gujian-tracing-light-seen') === '1';
+      const full = policy === 'auto' ? !seen : intro.version !== 'quick' && (policy !== 'session' || !seen);
+      const daylight = eligible && intro.follow === false;
+      const paper = {dawn:'#eeede8',day:'#f1f0ec',dusk:'#eee9e0',night:'#10242e'};
+      const boot = daylight ? 'day' : phase;
+      if (location.protocol !== 'file:' && eligible && full && !sky.low &&
+          !(navigator.hardwareConcurrency <= 2 || navigator.deviceMemory <= 2)) {
+        document.documentElement.dataset.bootFilm = 'true';
+      }
+      document.documentElement.dataset.time = boot in paper ? boot : 'day';
+      document.documentElement.style.setProperty('--boot-paper', paper[boot] || paper.day);
+    } catch {}
+  </script>
+  <title>古建修缮局 · 照片会勘</title>
+</head>
+<body>
+  <!-- startup -->
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

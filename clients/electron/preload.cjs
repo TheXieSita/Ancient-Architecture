@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('desktop',{download:url=>ipcRenderer.invoke('download-file',url),check:url=>ipcRenderer.invoke('check-service',url)});

@@ -1,0 +1,4 @@
+.case-heading:has(.case-agent) .case-title {min-width:0; flex:0 1 auto}
+@media (max-width:1150px) {
+  .case-heading:has(.case-agent) {flex-wrap:wrap}
+}

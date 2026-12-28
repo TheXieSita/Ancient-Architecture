@@ -1,0 +1,81 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f6;color:#1c292d;font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+article{max-width:920px;margin:0 auto;padding:clamp(16px,4vw,48px);background:#fff;overflow-wrap:anywhere}
+p,h1,h2,h3,figure,ul{margin:0}
+.mast,.title,.toolbar,.checks{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.mast,.title{justify-content:space-between}
+.mast{border-bottom:1px solid #cddad8;padding-bottom:10px;font-size:14px;letter-spacing:.05em}
+.title{margin:12px 0 5px}
+h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.4}
+h1{font-size:clamp(28px,4vw,38px)}
+h2{font-size:23px}
+h2 span,.tip b,.title strong,li b{color:#8a3c20}
+h3{font-size:17px;margin:18px 0 4px}
+small,.hint,figcaption,footer{font:14px/1.6 "Microsoft YaHei",sans-serif;color:#4c655f}
+h2 small,h3 small{margin-left:8px}
+.toolbar{padding:14px 0;background:white;gap:10px}
+@supports (backdrop-filter:blur(12px)){
+  @media screen and (prefers-reduced-transparency:no-preference){
+    .toolbar{background:#ffffffee;backdrop-filter:blur(12px)}
+  }
+}
+@media screen and (min-height:700px) and (min-width:600px){.toolbar{position:sticky;top:0;z-index:1}}
+button,textarea,input[type=text]{font:inherit;border:1px solid #cdd7d9;background:white;color:inherit;border-radius:11px}
+button{padding:9px 16px;cursor:pointer;font-weight:550;font-size:15px;min-height:44px;border:0;border-radius:14px;
+  color:#23423d;box-shadow:inset 0 0 0 1px #1530391a,0 2px 5px #15303912;touch-action:manipulation}
+button:first-child{background:#086359;color:white;box-shadow:inset 0 1px #ffffff29,0 3px 8px #0b443922}
+@media(hover:hover) and (pointer:fine){button:hover{background:#eff5f4}button:first-child:hover{background:#0b7367}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .16s ease,transform .13s ease}button:active{transform:scale(.98)}}
+@media(forced-colors:active){button{border:1px solid ButtonText}}
+:focus-visible{outline:3px solid #0c776e;outline-offset:3px}
+.save-message:not(:empty){width:100%;color:#823b19}
+.save-bar{display:none}
+@media screen and (max-width:599px),screen and (max-height:699px){
+  .save-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding-bottom:18px}
+  .save-bar button{min-height:44px}
+  .save-bar .save-message:not(:empty){flex:1 1 14em}
+}
+section,footer{border-top:1px solid #d6dfe0;padding-top:18px}
+section{padding-bottom:24px}
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:14px 0;gap:16px}
+figure img{display:block;width:100%;height:clamp(144px,21vw,215px);object-fit:contain;background:#20292c;border-radius:14px}
+figcaption{margin-top:5px;font-size:13px;font-variant-numeric:tabular-nums}
+.tip{margin:16px 0;padding-left:12px;border-left:3px solid #a95a2b}
+ul{padding-left:22px}
+li+li{margin-top:3px}
+.record{margin-top:16px;background:#f1f5f5;padding:12px 16px 16px;border-radius:16px}
+.checks{margin-bottom:12px}
+.checks div{flex:1 1 230px;min-width:0}
+.checks label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}
+input[type=checkbox]{width:21px;height:21px;margin:0;accent-color:#155349}
+input[type=text]{padding:8px 10px;width:100%;min-height:44px}
+.warning:not(:empty){display:block;color:#823b19;margin-bottom:6px}
+textarea,.mirror{display:block;width:100%;margin-top:5px;padding:9px;resize:vertical;line-height:1.5}
+.mirror{display:none;white-space:pre-wrap}
+@media(max-width:560px){
+  h2{font-size:21px}
+  .toolbar,.checks{gap:7px}
+  button{padding:9px 10px;font-size:14px}
+  .record{padding:9px 12px 12px}
+  .checks{margin-bottom:6px}
+  h3 small{font-size:13px}
+}
+@page{size:A4;margin:14mm}
+@media print{
+  body,article,.record{background:white;color:#101d1b;padding:0;font-size:10.5pt}
+  h1{font-size:22pt}
+  h2{font-size:15pt}
+  h3{font-size:12pt}
+  .mast,.hint,small,figcaption,footer{font-size:9pt}
+  .toolbar,textarea,input[type=text]{display:none}
+  .mirror{display:block;border:1px solid #6e827a;min-height:24mm}
+  .checks .mirror{min-height:10mm}
+  .checks label{min-height:9mm}
+  .plates{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}
+  figure:only-child{grid-column:1/-1}
+  figure img{height:39mm}
+  section{margin-top:3mm;padding:3mm 0}
+  h2,h3{break-after:avoid}
+  figure,.record,li,footer,.tip{break-inside:avoid}
+}
+

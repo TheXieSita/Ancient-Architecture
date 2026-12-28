@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>本机视觉实测 · 古建修缮局</title>
+<style>
+@@PAGE_STYLE@@
+header small{margin-left:auto}
+.intro{align-items:center}
+.phase{display:flex;gap:8px}
+.phase button{font-size:.90625rem}
+.pics,.arms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pics{grid-template-columns:1fr 1fr .87fr;align-items:start}
+.pics>*,.arms>*{min-width:0}
+.scene-images{--height:clamp(200px,19.5vw,266px)}
+.frame{display:grid;place-items:center;background:var(--ink);border-radius:14px;height:var(--height);overflow:hidden}
+.orig,.roi{position:relative;width:min(100%,calc(var(--height) * var(--ratio)))}
+img{display:block;width:100%;height:auto}
+.orig i{position:absolute;display:block;outline:2px solid #eb4b30;box-shadow:0 0 0 3px white;pointer-events:none}
+figcaption{margin-top:6px}
+aside{font-size:.9375rem}
+aside h2,.inspect-bar,h3{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+aside h2{font-size:1.375rem}
+aside h2 span{font:500 .875rem/1.5 system-ui;color:var(--muted)}
+aside p{margin-top:9px}
+.replay{font-size:.90625rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.replay b{font-weight:650;color:var(--pine);margin-right:8px}
+.replay.flag b{color:var(--seal)}
+.inspect-bar{margin-top:12px}
+.inspect-bar button{font-size:.875rem;padding-inline:12px}
+aside code{font-size:.8125rem;color:var(--muted)}
+.arms{margin-top:24px}
+article{border-top:1px solid var(--line);padding:16px 0 0;overflow-wrap:anywhere}
+h3{margin-bottom:10px;font-size:1.0625rem}
+h3 small{font-weight:500}
+ul{padding:0;list-style:none;margin:0 0 12px}
+li{margin:0 0 10px;font-size:.9375rem}
+li em{font-size:.84375rem;font-style:normal;font-weight:700;margin-right:8px;color:#805710}
+.N{color:var(--seal)}
+.Y{color:var(--pine)}
+li small{display:block;margin-top:5px}
+article details{font-size:.90625rem}
+article summary{font-size:.875rem}
+li details{border-top:0}
+pre{font: .84375rem/1.66 Consolas,"Microsoft YaHei UI",monospace;word-break:break-word;white-space:pre-wrap;background:var(--paper);color:var(--ink);padding:12px;border-radius:10px;margin:0 0 8px}
+.credit{font-size:.84375rem;color:var(--muted);margin:16px 0 22px}
+.method{border-top:1px solid var(--line);padding:20px 0 12px;font-size:.9375rem;scroll-margin:12px}
+.method h2{font-size:clamp(1.25rem,2vw,1.625rem)}
+.method p{max-width:88ch;margin:10px 0}
+.method .alert{max-width:none;background:var(--paper);border-radius:14px;padding:16px 18px;margin:16px 0 24px}
+.alert b{display:block;margin-bottom:4px}
+.alert button{display:flex;margin-top:10px;font-size:.875rem}
+.grid{overflow:auto;max-width:100%;margin:16px 0}
+table{white-space:nowrap}
+tbody th{font-weight:600}
+dialog{width:min(1280px,calc(100% - 32px));max-width:none;max-height:90dvh;border:0;border-radius:20px;padding:0 24px 22px;color:var(--ink)}
+dialog::backdrop{background:#13232bb3}
+body:has(dialog[open]){overflow:hidden}
+.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:1;background:white;padding:14px 0}
+.dialog-bar h2{font-size:1.375rem}
+.dialog-bar button{flex:none}
+dialog .scene-images{--height:min(62vh,460px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(prefers-reduced-motion:no-preference){
+  dialog[open]{animation:appear 160ms ease-out}
+  @keyframes appear{from{opacity:0}to{opacity:1}}
+}
+@media(max-width:1000px){
+  .pics,.arms{gap:18px}
+  .intro{gap:12px}
+  .phase button{font-size:.875rem;padding-inline:12px}
+}
+@media(max-width:850px){
+  .pics{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .scene-images{--height:clamp(104px,31vw,242px)}
+  .pics aside{grid-column:1/-1}
+  aside h2{font-size:1.25rem;justify-content:flex-start}
+  aside p{margin-top:5px}
+  .replay{border:0;padding:0}
+  .inspect-bar{justify-content:flex-start;gap:12px}
+  .arms{grid-template-columns:1fr;gap:10px;margin-top:18px}
+  dialog .scene-images{grid-template-columns:1fr;gap:12px;--height:min(55vw,320px)}
+}
+@media(max-width:560px){
+  header small{display:none}
+  .intro{display:block}
+  .phase{margin-top:12px}
+  .phase button{padding-inline:6px;font-size:.84375rem}
+  .phase button:first-child{flex:1 1 auto}
+  .phase button:last-child{flex:1.3 1 auto}
+  .frame{border-radius:10px}
+  .pics{gap:10px}
+  figcaption{font-size:.78125rem}
+  .replay,.method{font-size:.875rem}
+  .method .alert{padding:12px 14px}
+  .method h2{text-align:left;text-wrap:pretty}
+  dialog{width:calc(100% - 20px);padding:0 14px 16px}
+  .dialog-bar h2{font-size:1.25rem}
+  .dialog-bar button{padding-inline:12px}
+  .dialog-bar{padding:10px 0}
+}
+@media(max-width:760px){
+  /* Read each measure across the three test conditions, using the same cells as desktop. */
+  @supports(grid-template-rows:subgrid){
+    .grid table{display:grid;grid-template-columns:1.25fr repeat(3,minmax(0,1fr));grid-template-rows:repeat(8,auto);white-space:normal}
+    .grid thead,.grid tbody{display:contents}
+    .grid tr{display:grid;grid-template-rows:subgrid;grid-row:span 8;min-width:0}
+    .grid th,.grid td{display:flex;align-items:center;text-wrap:balance;line-height:1.5}
+    .grid thead th,.grid tbody th{background:var(--wash)}
+    .grid tbody th,.grid td{justify-content:center;text-align:center}
+  }
+}
+@media print{
+  .phase,.inspect-bar button,.alert button,dialog{display:none}
+  .scene-images{--height:140px}
+  .pics,.arms{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .pics aside{grid-column:auto}
+  .method,.method p,li,aside,.replay{font-size:10pt}
+  .method h2{font-size:13pt}
+  .grid{overflow:visible}
+  .grid table{display:table;font-size:9pt}
+  .grid thead{display:table-header-group}
+  .grid tbody{display:table-row-group}
+  .grid tr{display:table-row}
+  .grid th,.grid td{display:table-cell;font-size:8pt;padding:3px}
+  article,.grid,.alert{break-inside:avoid}
+}
+@@answer-review.css@@
+</style>
+<header>
+  <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M5 13l7-5 7 5M8 13v3h8v-3"/></svg><strong>古建修缮局</strong><span>本机视觉实测</span></b>
+  <small>Qwen3-VL-2B　·　离线记录</small>
+  <div class="study-tools">
+    <button id="answer-open" aria-controls="answer-dialog" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM8 12h8m-8 4h5"/></svg>
+      对照答卷
+    </button>
+    <a class="action raised" href="#score">看汇总<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
+  </div>
+</header>
+<div class="intro">
+  <div><h1 aria-live="polite">@@QUESTION@@</h1>
+  <p>对照全图和裁剪，核查模型是否说到了框外。下方可查看原答和两份核图意见。</p></div>
+  <div class="phase" role="group" aria-label="实验阶段">
+    <button aria-pressed="true" data-pick="first">初测与错例</button>
+    <button aria-pressed="false" data-pick="second">同提示复测与工作台</button>
+  </div>
+</div>
+<nav aria-label="切换实测场景">@@TABS@@</nav>
+<main>@@SHEETS@@</main>
+<div class="method" id="score" tabindex="-1">
+<h2>初测与追加诊断　/　8 组场景，32 次本机推理</h2>
+<p>先对比全图单轮与全图加裁剪双轮，共 24 次。看到结果后再加做 8 次局部单轮。后者同时更换了提示词，不能把差异全部归因于裁剪。</p>
+<div class="grid" tabindex="0" role="region" aria-label="分组结果，窄屏可横向查看"><table>
+<thead><tr><th>实验条件</th><th>次数</th><th>合计用时</th><th>有输出</th><th>均判可见 / 陈述</th><th>均判不符</th><th>均判存疑</th><th>有分歧</th></tr></thead>
+<tbody>@@STATS@@</tbody>
+</table></div>
+<p>两位独立 AI 评阅者只看裁剪与打乱组别的文字，逐条标注。部分措辞可能暗示输入。两人同属一个模型家族，不能代替专家核验。各组输出量不同，表中分数只表示有几条陈述得到两人一致认可，不能解读为识别准确率。</p>
+<p>“有输出”表示产生了可交给评阅者的陈述。双轮有 1 组拦截、1 组格式失败、1 组全部待核。每次用时含独立进程启动与模型加载，未做速度优化。程序在实验后增加近单色检查；重放只验证程序行为，不改原答。</p>
+<p class="alert"><b>复核员真的纠错了吗？</b>@@CAUTION@@</p>
+<h2>同一提示再试　/　16 次配对推理</h2>
+<p>@@HOW@@</p><div class="grid" tabindex="0" role="region" aria-label="分组结果，窄屏可横向查看"><table>
+<thead><tr><th>实验条件</th><th>次数</th><th>合计用时</th><th>有输出</th><th>均判可见 / 陈述</th><th>均判不符</th><th>均判存疑</th><th>有分歧</th></tr></thead>
+<tbody>@@SECOND@@</tbody>
+</table></div>
+<p>@@NOTES@@</p>
+<div class="alert">
+  <b>试着找出工作台也没看对的那一句。</b>
+  在老屋立面的同提示复测里，比较左侧的窗和右侧的门。栅条究竟在哪里？
+  <button id="example" class="primary">查看老屋立面复测</button>
+</div>
+<details><summary>展开同一提示与记录位置</summary><p>@@PROMPT@@</p><p>docs/vision-matched.json、vision-matched-panel.json、crop-reader-eval.json、reader-trace.json、reader-final.json</p></details>
+</div>
+<footer>图源　祈年殿远景 Fong Chen（公有领域），近景 Gary Todd（CC0），灰块遮挡与模糊为教学加工。金塘岛老屋 Sixian Yu，原片与本页裁剪沿用 CC BY-SA 4.0。纯灰对照由程序生成。<br>
+来源　commons.wikimedia.org/wiki/File:Old_House_on_Jintang_Island,_Zhejiang,_China.jpg　·　creativecommons.org/licenses/by-sa/4.0/<br>
+记录　Qwen3-VL-2B　·　docs/vision-local.json、vision-crop.json、vision-panel.json　·　只回放已保存的数据，无外部请求。不要依据本页判断建筑安全、材料或病因。</footer>
+<dialog id="inspection" aria-labelledby="inspection-title">
+  <div class="dialog-bar"><h2 id="inspection-title"></h2><button autofocus>关闭</button></div>
+  <div class="scene-images"></div>
+</dialog>
+<dialog id="answer-dialog" aria-labelledby="answer-title">
+  <div class="dialog-bar">
+    <h2 id="answer-title">对照我的答卷</h2>
+    <div class="study-tools">
+      <button id="answer-change" hidden aria-label="更换答卷">更换</button>
+      <button id="answer-forget" hidden aria-label="清除本页答卷">清除</button>
+      <button id="answer-close" class="raised" aria-label="关闭答卷对照">关闭</button>
+    </div>
+  </div>
+  <input type="file" id="answer-file" aria-label="选取匿名核图记录" accept=".json,application/json" hidden>
+  <p id="answer-status" role="status" aria-atomic="true"></p>
+  <div id="answer-filters" role="group" aria-label="按选择筛选已答题" hidden>
+    <button data-match="all">已答 <b></b></button>
+    <button data-match="agree">三方同选 <b></b></button>
+    <button data-match="different">仅我不同 <b></b></button>
+    <button data-match="split">两位有分歧 <b></b></button>
+  </div>
+  <div class="answer-spread">
+    <figure>
+      <button id="answer-photo" aria-haspopup="dialog" aria-label="放大核图选区">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </button>
+      <figcaption id="answer-caption"></figcaption>
+      <p id="answer-context"></p>
+    </figure>
+    <div id="answer-welcome">
+      <h2>同一句话，<br>我们看到的细节一样吗？</h2>
+      <p>选取《我来核图》导出的匿名记录，回看自己答过的句子、两位 AI 的意见和模型原答。</p>
+      <button id="answer-start" class="primary" aria-describedby="answer-privacy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 19l3-8h16l-3 8a2 2 0 0 1-2 1H5a2 2 0 0 1-2-1Z"/></svg>
+        选择匿名答卷
+      </button>
+      <p id="answer-privacy">每次选一份 JSON。只在本页显示，不上传或自动保存。</p>
+    </div>
+    <div id="answer-current" hidden>
+      <div class="answer-browse">
+        <button id="answer-previous" aria-label="上一题" aria-keyshortcuts="ArrowLeft">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>上一题
+        </button>
+        <select id="answer-jump" aria-label="跳到已答题"></select>
+        <button id="answer-next" aria-label="下一题" aria-keyshortcuts="ArrowRight">
+          下一题<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="answer-claim" tabindex="-1"></h2>
+        <p class="answer-mine"><b id="answer-mine"></b><span id="answer-kind"></span></p>
+      </div>
+      <div id="answer-notes"></div>
+      <div id="answer-sources" role="group" aria-label="定位到原答与核图理由"></div>
+    </div>
+  </div>
+  <p id="answer-caution" hidden>同族 AI 的意见不计对错。刷新或清除后需重新选卷。</p>
+</dialog>
+@@EXTRA_CROPS@@
+<script id="answer-data" type="application/json">@@ANSWERS@@</script>
+<script>
+for (const copy of document.querySelectorAll('[data-full-from]')) {
+  copy.src = document.getElementById(copy.dataset.fullFrom).querySelector('.orig img').src;
+}
+for(const selector of document.querySelectorAll('[data-pick]')){
+  selector.addEventListener('click',()=>{
+    for(const b of document.querySelectorAll('[data-pick]'))b.setAttribute('aria-pressed',String(b===selector));
+    for(const part of document.querySelectorAll('[data-stage]'))part.hidden=part.dataset.stage!==selector.dataset.pick;
+  });
+}
+const tabs = [...document.querySelectorAll('nav button')];
+for (const button of tabs) button.addEventListener('click', () => {
+  document.querySelector('h1').textContent = button.dataset.question;
+  for (const tab of tabs) {
+    tab.setAttribute('aria-pressed',String(button===tab));
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = button!==tab;
+  }
+});
+const inspection = document.getElementById('inspection');
+const images = inspection.querySelector('.scene-images');
+for (const button of document.querySelectorAll('.inspect')) {
+  button.addEventListener('click', () => {
+    const pics = button.closest('.pics');
+    document.getElementById('inspection-title').textContent = pics.querySelector('h2').firstChild.textContent;
+    images.replaceChildren(...Array.from(pics.querySelectorAll('figure'), figure => figure.cloneNode(true)));
+    inspection.showModal();
+    inspection.scrollTop = 0;
+  });
+}
+inspection.querySelector('button').addEventListener('click', () => inspection.close());
+inspection.addEventListener('close', () => {
+  if (!inspection.open) images.replaceChildren();
+});
+document.getElementById('example').addEventListener('click', () => {
+  document.querySelector('[data-pick="second"]').click();
+  const scene = document.querySelector('nav [data-key="jintang"]');
+  scene.click();
+  scene.focus({preventScroll:true});
+  document.querySelector('.intro').scrollIntoView();
+});
+</script>
+<script>@@teacher-records.js@@</script>
+<script>@@answer-review.js@@</script>
+</html>

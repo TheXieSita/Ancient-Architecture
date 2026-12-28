@@ -1,0 +1,73 @@
+/* ============================================================
+   建筑事务所图录首屏与无边界图纸刻度工序条（彻底去盒化）
+   ============================================================ */
+.page.desk {
+  padding-top: 20px;
+}
+
+.folio {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  margin: 0 0 18px;
+  min-height: clamp(210px, 21vw, 276px);
+  isolation: isolate;
+}
+.folio-copy {
+  padding: 6px 0;
+  color: var(--ink);
+  position: relative;
+}
+.folio h1 {
+  font: 600 clamp(34px, 3.6vw, 54px) / 1.15 var(--serif);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.folio-copy p {
+  font-size: clamp(14.5px, 1.02vw, 16px);
+  line-height: 1.75;
+  margin: 14px 0 22px;
+  color: var(--ink-2);
+  max-width: 44ch;
+}
+.folio-copy .row { gap: 12px; }
+.folio-copy .row > * {
+  min-height: 44px;
+  padding-inline: 18px;
+  font-size: 14px;
+}
+.folio-copy small {
+  font: 500 11.5px / 1.4 var(--sans);
+  padding: 1px 6px;
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+  border-radius: 2px;
+}
+
+.folio-art {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 20vw, 268px);
+  display: grid;
+  place-items: center;
+  transform: translateX(var(--drift, 0));
+  transition: transform 1.2s ease-out;
+}
+html[data-time=night] .folio-copy { color: var(--ink); }
+html[data-time=night] .folio-copy p { color: var(--ink-2); }
+
+@media (max-width: 1120px) {
+  .folio { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+@media (max-width: 740px) {
+  .folio { grid-template-columns: 1fr; margin: 0 0 12px; gap: 10px; min-height: 0; }
+  .folio-art { height: clamp(160px, 46vw, 220px); order: -1; }
+  .folio-copy { padding: 0 0 8px; }
+  .folio h1 { font-size: clamp(26px, 6.8vw, 38px); }
+  .folio-copy p { margin: 10px 0 16px; font-size: 14px; }
+  .folio-copy .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .folio-copy .row > * { padding-inline: 8px; font-size: 13.5px; }
+  .region-studio, .detail-viewport, .desk-grid, .photo-stage { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,120 @@
+/* The inline archive form and full gate share the same safe path and code controls. */
+.ac-pair-code,.ac-pair-path {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+.ac-pair-path {
+  flex-wrap: wrap;
+  background: var(--action-soft);
+  border-radius: var(--r-md);
+  padding: 6px 8px 6px 12px;
+}
+.ac-pair-path code,.ac .ac-pair-path code {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  background: none;
+  color: var(--ink-2);
+  font: var(--text-caption)/1.5 var(--mono);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.ac-pair-path button.small,.ac-pair-code button.small {
+  flex: none;
+  gap: 6px;
+  min-height: var(--control-small);
+  color: var(--action);
+  padding-inline: 6px;
+  font-size: var(--text-caption);
+}
+.ac-pair-code input { flex: 1; width: 0; min-width: 0; }
+.ac-pair-code button.small { min-height: var(--control); }
+.ac-pair-code button.small[aria-pressed=true] { color: var(--action); background: var(--action-soft); }
+.ac .ac-gate.ac-pairing {
+  align-content: start;
+  grid-template-columns: minmax(0,1.23fr) minmax(378px,1fr);
+  column-gap: var(--space-5);
+  max-width: 1420px;
+  min-height: calc(100dvh - var(--mast-height) - var(--bottom-nav-height));
+  padding-top: clamp(8px,3dvh,36px);
+}
+.ac .ac-pairing .ac-intro { padding-block: 12px clamp(16px,3dvh,32px); }
+.ac .ac-pairing .ac-intro h1 { font-size: var(--text-title); }
+.ac .ac-pairing .ac-intro p { font-size: var(--text-base); }
+.ac .ac-pairing :is(.ac-pair-guide,form) {
+  padding: clamp(20px,2.5vw,40px);
+  gap: var(--space-4);
+  border-radius: var(--r-md);
+  background: var(--sheet-colour);
+  border: 1px solid var(--sheet-line);
+  box-shadow: none;
+  align-content: start;
+  min-width: 0;
+}
+.ac .ac-pairing :is(form,.ac-pair-guide) h2 { font-size: var(--text-lg); }
+.ac .ac-pairing :is(small,p:not([role=alert])) { color: var(--ink-2); }
+.ac .ac-pairing form p { font-size: var(--text-sm); }
+.ac .ac-pairing form [role=alert] { color: var(--danger); }
+.ac .ac-pairing .ac-secure { color: var(--success); }
+.ac .ac-pairing .ac-pair-guide { display: grid; grid-template-rows: auto 1fr; }
+.ac-pair-guide ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+}
+.ac-pair-guide li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  gap: var(--space-4);
+}
+.ac-pair-guide li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: calc(50% + 24px);
+  height: calc(100% + var(--space-3) - 48px);
+  width: 1px;
+  background: var(--line-2);
+}
+.ac-pair-guide li > span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--action-soft);
+  color: var(--action);
+}
+.ac .ac-pair-guide li > span svg { width: 24px; height: 24px; }
+.ac .ac-pair-guide li h3 { font: 600 var(--text-base)/1.5 var(--sans); }
+.ac .ac-pair-guide li p { margin-top: 4px; font-size: var(--text-sm); }
+.ac .ac-pairing .ac-pair-guide .ac-scene:not([data-enlarged]) {
+  height: 100%;
+  min-height: 320px;
+  border-radius: var(--r-md);
+}
+@media(min-width:901px) and (max-height:760px) {
+  .ac .ac-gate.ac-pairing { padding-top: 0; }
+  .ac .ac-pairing :is(.ac-pair-guide,form) { padding: 18px 24px; gap: 10px; }
+  .ac .ac-pairing .ac-intro { padding-block: 8px 12px; }
+}
+@media(max-width:900px) {
+  .ac .ac-gate.ac-pairing { display: grid; grid-template-columns: minmax(0,1fr); padding-top: 0; gap: 12px; }
+  .ac .ac-pairing .ac-intro { padding-block: 12px 0; }
+  .ac .ac-pairing .ac-intro h1 { font-size: var(--text-lg); }
+  .ac .ac-pairing .ac-intro p { font-size: var(--text-sm); }
+  .ac .ac-pairing :is(.ac-pair-guide,form) { padding: 16px; gap: 10px; }
+  .ac .ac-pairing .ac-pair-guide { order: 1; }
+  .ac .ac-pairing :is(form,.ac-pair-guide) h2 { font-size: var(--text-md); }
+  .ac-pair-guide li { gap: 12px; }
+}
+@media(max-width:640px) {
+  .ac-pair-code button.small,.ac-pair-path button.small { min-height: var(--control); }
+}

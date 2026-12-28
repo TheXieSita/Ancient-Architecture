@@ -1,0 +1,53 @@
+.ac .ac-mcp-controls,.ac-mcp-line,.ac-mcp-pager,.ac-mcp-line :is(strong,h3) {
+  display:flex;align-items:center;gap:8px;min-width:0;
+}
+.ac .ac-access .ac-register-head {gap:6px}
+.ac .ac-mcp-controls button {padding-inline:10px}
+.ac-mcp-line {justify-content:space-between;flex-wrap:wrap}
+.ac-mcp .ac-stack {gap:14px}
+.ac-mcp .ac-mcp-line h3 {font:600 17px/1.5 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.ac-mcp .ac-mcp-line h3 svg {flex:none;color:var(--pine)}
+.ac-mcp .ac-mcp-line :is(button,a) {font-size:13px;min-height:32px;padding:6px 10px}
+.ac-mcp .ac-mcp-line .ac-mcp-pager button {padding:4px;width:32px}
+.ac-mcp-summary {
+  padding:14px 16px;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:10px;
+  display:grid;
+  gap:10px;
+}
+.ac-mcp-summary p,.ac-mcp-log p,.ac-mcp-policy {font:400 14px/1.65 var(--sans);color:var(--ink-2)}
+.ac-mcp-summary strong {font-size:15px;color:var(--pine)}
+.ac-mcp-summary .ac-link {color:var(--pine);background:var(--sheet);border:1px solid var(--line);border-radius:6px}
+.ac-mcp-session {padding-block:8px;border-block:1px solid var(--line)}
+.ac-mcp-session small {display:block}
+.ac-mcp-log ol {list-style:none;padding:0;margin:4px 0 0}
+.ac-mcp-log li {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(84px,auto);
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  padding-block:7px;
+  border-bottom:1px solid var(--line);
+}
+.ac-mcp-log li span {font-weight:600}
+.ac-mcp-log li :is(code,time,small) {display:block;font-size:12px;color:var(--ink-2);font-weight:400}
+.ac-mcp-log li time {font-variant-numeric:tabular-nums}
+.ac-mcp-log li small {text-align:right}
+.ac-mcp-log [data-status=succeeded] {color:var(--pine)}
+.ac-mcp-log [data-status=failed] {color:var(--print)}
+.ac-mcp .ac-mcp-policy {font-size:13px;color:var(--ink-2)}
+@media(max-width:1160px) {
+  .ac .ac-mcp-controls {gap:6px}
+  .ac .ac-mcp-controls button {padding-inline:8px;font-size:13px}
+}
+@media(max-width:560px) {
+  .ac .ac-mcp-controls button {min-height:38px}
+  .ac .ac-mcp-controls button svg {display:none}
+  .ac-mcp-summary {padding:12px}
+  .ac-mcp-log li {grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+  .ac-mcp-log li time {grid-row:2}
+  .ac-mcp-log li small {grid-area:1/2/3/3}
+}

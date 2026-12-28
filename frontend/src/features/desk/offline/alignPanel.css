@@ -1,0 +1,7 @@
+.calibrate{padding:8px 10px;border-inline-start:3px solid #977444;background:#fbf7ec;color:#473817;line-height:1.6;font-size:14px;margin-block:8px 14px}
+.calibrate button{min-height:44px}
+.calibrate p,.calibrate small{display:block;margin-block:8px;font-size:14px;line-height:1.65}
+.align-photo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.align-photo figure{display:grid;grid-template-rows:1fr auto;gap:4px;margin:0;font-weight:600;text-align:center}
+.align-photo svg{align-self:stretch;background:#1b2c28;display:block;width:100%;height:clamp(120px,15vw,210px)}
+@media(max-width:510px){.align-photo{grid-template-columns:1fr}.align-photo svg{height:clamp(146px,55vw,245px)}}

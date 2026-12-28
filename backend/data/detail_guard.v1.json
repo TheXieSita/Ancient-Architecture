@@ -1,0 +1,12 @@
+{
+  "version": "detail-v1",
+  "weights": [
+    -3.23350949,
+    -3.1652958,
+    11.193208
+  ],
+  "minBend": 0.125,
+  "minTurn": 0.5,
+  "review": 0.75,
+  "strong": 0.95
+}

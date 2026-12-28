@@ -1,0 +1,8 @@
+{
+  "appId": "cn.gujian.workbench",
+  "appName": "古建修缮局",
+  "webDir": "www",
+  "server": { "hostname": "gujian-native.invalid", "androidScheme": "https" },
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "plugins": { "CapacitorHttp": { "enabled": false } }
+}

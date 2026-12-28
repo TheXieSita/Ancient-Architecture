@@ -1,0 +1,10 @@
+.locate-help{border-inline-start:3px solid #56897b;padding:8px 10px;margin-block:8px;background:rgba(119,160,143,.09);font-size:14px;line-height:1.6}
+.locate-head,.locate-grid{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.locate-head span{flex:1 0 min(100%,12em)}
+.locate-head button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.locate-grid{align-items:stretch;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(106px,100%),1fr));margin:10px 0}
+.locate-grid figure,.locate-grid button{margin:0;display:grid;grid-template-rows:auto auto;text-align:center;justify-items:stretch;justify-content:stretch;align-content:start;gap:6px;padding:5px;font-size:14px;line-height:1.6;min-width:0;height:auto}
+.locate-grid img{display:block;width:100%;height:clamp(65px,13vh,125px);object-fit:contain;background:#163630;border-radius:3px}
+.locate-grid figure{font-weight:600}
+.locate-help .locate-hint{margin:6px 0 2px;font-size:14px;font-weight:500}
+.locate-help small{display:block;line-height:1.65}

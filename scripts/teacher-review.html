@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>课堂复核 · 古建修缮局</title>
+<style>@@teacher-review.css@@</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg aria-hidden="true" viewBox="0 0 52 38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M26 2v4M3 14Q13 17 26 6Q39 17 49 14L43 19H9Z M12 20v13M40 20v13M20 24h12v9H20ZM7 34h38"/>
+  </svg>
+  <strong>古建修缮局</strong>
+  <h1>课堂复核</h1>
+ </div>
+ <div class="tools">
+  <input id="files" type="file" accept=".json,application/json" aria-label="读取匿名答卷" multiple hidden>
+  <input id="summary" type="file" accept=".json,application/json" aria-label="读取教师复核单" hidden>
+  <button id="resume" class="raised"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 19l3-8h16l-3 8a2 2 0 0 1-2 1H5a2 2 0 0 1-2-1Z"/></svg>继续复核</button>
+  <button id="add" class="raised" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>追加答卷</button>
+  <button id="save" class="primary" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>保存复核单</button>
+ </div>
+</header>
+<section id="results" hidden aria-label="课堂汇总">
+ <div class="stats">
+  <div>
+   <strong id="total"></strong>
+   <span id="progress"></span>
+  </div>
+  <div>
+   <strong id="split"></strong>
+   <span id="shared"></span>
+  </div>
+  <div>
+   <strong id="agreement"></strong>
+   <span id="pairs"></span>
+  </div>
+  <div class="tools">
+   <button id="check" aria-expanded="false" aria-controls="ledger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M8 13l3 3 5-6"/><rect x="8" y="3" width="8" height="4" rx="1"/></svg><span>核对答卷</span></button>
+   <button id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5m0 9h2a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h2m11-6h1"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>打印汇总</button>
+  </div>
+ </div>
+ <div id="intake"></div>
+ <section id="ledger" hidden aria-label="核对答卷">
+  <h2 id="ledger-title" tabindex="-1">逐份核对</h2>
+  <div id="same-warning" hidden>
+   <strong id="same-count"></strong>
+   <p>短卷容易碰巧相同。请按交卷顺序核实来源，同一人只留最后一份。不同人独立作答，即使全选一样也要分别勾选。</p>
+   <ul id="same-groups"></ul>
+  </div>
+  <p>答卷按选取顺序编号。只答了几题也可勾选。</p>
+  <div id="files-read"></div>
+  <p id="pairs-help">份数不能代表人数。增减答卷会重新统计，保留说明，已阅题会回到待核。</p>
+  <div id="ledger-finish"><strong id="included-count" role="status"></strong><button id="check-done">返回题目</button></div>
+ </section>
+</section>
+<p id="message" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+<main>
+ <section id="intro" aria-labelledby="welcome">
+  <h2 id="welcome">同一张图，<br>大家在哪句上意见不同？</h2>
+  <p>读取《我来核图》导出的匿名记录，回到有分歧的原句和局部画面，记下还要核实的细节。</p>
+  <button id="start" class="primary" aria-describedby="limits privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h6l6 6v2M12 3v6h6M7 21H6a2 2 0 0 1-2-2M15 13v9m-4-4 4 4 4-4"/></svg>读取匿名答卷</button>
+  <p id="limits" class="hint">每批最多选 100 份 JSON，每份不超过 16 KiB。</p>
+  <p id="privacy" class="hint"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5Zm-4 9 3 3 5-5"/></svg>取得同意后再读取。全程离线，不上传或自动保存。教师保存过的复核单请从「继续复核」打开。</p>
+ </section>
+ <figure>
+  <button id="enlarge" aria-label="查看大图" aria-haspopup="dialog">
+   <img id="picture" alt="核图局部">
+   <i id="point" class="pin" hidden aria-hidden="true"></i>
+  </button>
+  <figcaption class="caption"><span id="caption"></span><button class="plain" id="zoom" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8M10 6v8"/></svg>查看大图</button></figcaption>
+  <nav id="strip" aria-label="按图查看原句"></nav>
+ </figure>
+ <section id="review" aria-labelledby="claim" hidden>
+   <div class="filter">
+    <label><span>筛选</span><select id="filter" aria-label="筛选题目"></select></label>
+    <label><span>跳题</span><select id="jump" aria-label="跳到题号"></select></label>
+   </div>
+   <div class="line" aria-live="polite">
+    <span id="question"></span><span id="label"></span>
+   </div>
+   <h2 id="claim" tabindex="-1"></h2>
+   <div id="chart" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+   <div id="votes">
+    <span>可见 <b></b></span><span>不符 <b></b></span><span>存疑 <b></b></span><span>未答 <b></b></span>
+   </div>
+   <p id="overlap" class="hint"></p>
+   <div class="note-head">
+    <label for="memo">教师说明</label>
+    <div class="tools">
+     <button id="mark" class="raised" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg><span>标出依据</span></button>
+     <select id="state" aria-label="教师复核标记">
+      <option value="">未标记</option><option value="pending">待核</option><option value="reviewed">已阅</option>
+     </select>
+    </div>
+   </div>
+   <textarea id="memo" rows="2" autocomplete="off" spellcheck="false" aria-describedby="memo-hint length" placeholder="记录画面依据或补拍要求，勿填姓名、联系方式等个人信息。"></textarea>
+   <div class="line secondary"><span id="memo-hint">说明与位置随复核单和打印保留。</span><span id="length"></span></div>
+   <div class="browse">
+    <button id="prev" aria-keyshortcuts="ArrowLeft">上一题</button><span id="position"></span>
+    <button id="next" aria-keyshortcuts="ArrowRight">下一题</button>
+   </div>
+ </section>
+</main>
+<footer>
+ <div class="methods">
+  <details>
+   <summary>哪些题算有分歧？</summary>
+   <p>一题收到至少两份作答，且「可见、不符、存疑」中出现两种或更多选择，就记为分歧。未答不参与比较。只在这 9 个局部的 54 道题内逐题统计，同图同句只算一题。</p>
+   <p>两份答卷的同选率只看双方都作答的题。多份时，每题把有效答卷两两配对。先合计选择相同的对数，再除以共同作答总对数。例题中若两份选可见、一份选存疑、一份未答，则三对里有一对同选。共同作答越多的题，计入的对数越多。</p>
+   <p>只统计本批答卷，不纳入 AI 评审票。同选率只能反映选择是否一致，不能代表答案正确、课堂成效或建筑安全。教师标记不改动票数。</p>
+  </details>
+  <details>
+   <summary>怎样保管记录？</summary>
+   <p>请在同一台受控设备上核对，每人只选最终版。相同答卷默认只计第一份，可以在「核对答卷」重新勾选。空卷、错版和异常文件不计入。文件不同也可能来自同一人。</p>
+   <p>复核单不含逐份答卷、文件名、图片或姓名字段。它保留汇总票数、教师备注和标出的位置，小组数据仍有识别风险。请核实备注不含个人资料，在授权范围内保管。版本核对不能验证文件真实性。</p>
+   <p>关闭后不保留进度，请确认下载成功。新打开本页可继续查看已存汇总和改写说明。要调整答卷名单时，请重新选取全部原始答卷。打印时关闭浏览器页眉和页脚，避免附上本机路径。</p>
+  </details>
+  <details>
+   <summary>图片来源与许可</summary>
+   <p>图片为教学裁剪，含缩放、遮挡、模糊处理和程序生成的对照图。</p>
+   <p>Fong Chen，公有领域。https://commons.wikimedia.org/wiki/File:Hall_of_Prayer_for_Good_Harvest.JPG</p>
+   <p>Gary Todd，CC0 1.0。https://commons.wikimedia.org/wiki/File:Beijing_Temple_of_Heaven_-_Flickr.jpg</p>
+   <p>Sixian Yu，金塘岛老屋，原片及本页裁剪沿用 CC BY-SA 4.0。https://commons.wikimedia.org/wiki/File:Old_House_on_Jintang_Island,_Zhejiang,_China.jpg</p>
+   <p>许可全文 https://creativecommons.org/licenses/by-sa/4.0/</p>
+  </details>
+ </div>
+ <button id="restart" class="plain" hidden>另开一批</button>
+</footer>
+<dialog aria-labelledby="zoom-title">
+ <div class="line"><b id="zoom-title"></b><div class="tools"><button id="magnify" class="raised" aria-controls="zoom-view">放大细看</button>
+ <button id="close">关闭</button></div></div>
+ <div id="zoom-view" tabindex="0" aria-label="放大后可滚动查看图片">
+   <div id="canvas"><img alt="核图局部大图"><i id="draft" class="pin" hidden aria-hidden="true"></i></div>
+ </div>
+ <div class="annotation" hidden>
+  <p class="hint" id="tip">点图标出依据。方向键微调，按住 Shift 加快，Esc 取消。</p>
+  <div class="line">
+   <span id="where" role="status"></span>
+   <div class="tools">
+    <button id="remove-pin">清除</button>
+    <button id="keep-pin" class="primary">确认位置</button>
+   </div>
+  </div>
+ </div>
+</dialog>
+<section id="paper" aria-label="打印稿"></section>
+<noscript>需要本地脚本才能读取答卷，请使用支持 JavaScript 的浏览器。</noscript>
+<script id="sheet" type="application/json">@@DATA@@</script>
+<script>
+@@teacher-records.js@@
+@@teacher-review.js@@
+</script>
+</body>
+</html>

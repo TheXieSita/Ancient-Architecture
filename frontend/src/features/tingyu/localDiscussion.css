@@ -1,0 +1,47 @@
+.school-tray .council-mode {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0,1fr);
+  border: 0;
+  border-radius: 11px;
+  background: var(--tint);
+  padding: 4px;
+  gap: 3px;
+}
+.school-tray .council-mode button {
+  position: relative;
+  isolation: isolate;
+  min-height: 44px;
+  min-width: 0;
+  padding: 5px 2px;
+  border-radius: 7px;
+  font-size: var(--text-sm);
+}
+.school-tray .council-mode button.on {
+  background: transparent;
+  color: var(--action-fg);
+  font-weight: 650;
+}
+.school-tray .council-mode button:not(.on):hover:enabled { background: var(--action-soft) }
+.school-tray .council-progress { display: flex; align-items: center; flex-wrap: wrap; gap: 6px }
+.council-progress [role=timer] { font-variant-numeric: tabular-nums; margin-left: auto; color: var(--ink-2) }
+.local-discussion { display: grid; gap: 7px; color: var(--ink-2); font-size: var(--text-sm); line-height: 1.65 }
+.local-discussion b { display: flex; align-items: center; gap: 8px; color: var(--ink) }
+.local-discussion blockquote { padding: 0; margin: 0 }
+.local-discussion blockquote p { font: 650 17px/1.55 var(--serif); color: var(--ink); overflow-wrap: anywhere }
+.local-discussion button { min-height: 44px }
+.local-discussion button:not(.primary) { border-color: transparent; color: var(--lacquer); background: var(--action-soft) }
+.local-outcomes { width: 100%; border-collapse: collapse; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums }
+.local-outcomes :is(td,th) { padding: 5px 0; text-align: right; color: var(--ink); border-bottom: 1px solid var(--line) }
+.local-outcomes th:first-child { text-align: left }
+.local-outcomes thead th { color: var(--ink-2); font-weight: 500 }
+.local-outcomes tbody th { color: var(--lacquer) }
+.local-log { color: var(--ink-2); font-size: var(--text-sm) }
+.local-log summary { cursor: pointer; display: list-item; padding-block: 11px; min-height: 44px; color: var(--lacquer) }
+.local-log ol { display: grid; gap: 4px; padding: 0; margin: 10px 0 }
+.local-log li { display: flex; gap: 2px 8px; flex-wrap: wrap; justify-content: space-between; font-size: 13px; font-variant-numeric: tabular-nums }
+.local-log small { color: var(--ink-2) }
+.local-question, .local-source { font-size: var(--text-sm); color: var(--lacquer); overflow-wrap: anywhere }
+@media(max-width:370px) {
+  .school-tray .council-mode button { font-size: 13px }
+}

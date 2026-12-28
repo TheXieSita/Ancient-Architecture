@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https:; connect-src 'self' https:; object-src 'none'; base-uri 'none'"><title>古建修缮局客户端</title></head><body>
+<nav><b>古建修缮局</b><button id="back">返回</button><button id="settings">服务地址</button></nav>
+<main id="setup"><h1>连接修缮工作台</h1><p>照片、会勘与模型存储在你选择的服务器。客户端负责操作与3D展示，需要联网。</p><label>服务地址<input id="address" type="url" placeholder="https://你的服务域名" autocomplete="url"></label><p id="hint"></p><button id="connect">检查连接并进入</button><p id="status" role="status"></p><p>这里只保存服务地址，不填写模型 API 密钥。手机的 localhost 指向手机自身。仅可连接发布时配置的可信 HTTPS 服务。</p></main>
+<iframe id="desk" title="古建修缮工作台" hidden allow="fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals" allowfullscreen></iframe>
+<script type="module" src="/main.js"></script></body></html>

@@ -1,0 +1,7683 @@
+{
+  "fts5": true,
+  "word_vectors": false,
+  "cards": 122,
+  "source_sha256_utf8_lf": {
+    "backend/lingling_knowledge.py": "8f3f5b2d35f91e72624d8965eff4dcb9d3c4a8841b6a33f3490315fb2fdd94d4",
+    "backend/lingling_vectors.py": "2bf2a3ef91ee5e8ea1dbf3bc8ce4124985fdbe97a2110c8452ad327c65230bfc",
+    "backend/data/lingling.v1.json": "2906fb94ec99cf709033c7624c37c4f10b7a49087d3022157dba6fd3b6448151",
+    "backend/data/knowledge.json": "11af2b2b9307b1d786ada55d4b58cdf45551e81bfd1fd017f6dac1d9510af337",
+    "backend/data/scenario.v1.json": "0975e7f2de44aae21efc4c465c128a08fcea3afddab8370543522ea18a8abd24",
+    "scripts/evaluate-lingling.py": "9447c65c482d7c87ecc6008c370047c223fb28f05feb938e680f0f1ec152615b",
+    "scripts/lingling_transfer.py": "949181ee48c1dd84a8939c53a31f689d39588a934ef8cf24fc30f0c595292b76",
+    "scripts/lingling_diagnostic.json": "388b562d2abd38cca3be7251ee5ae96543d85ccc26d7451355be1a7ffd314c7e",
+    "scripts/lingling_holdout.json": "ec035a500569838bb28a8e9b6a4aa31ba0dc5025865820f0dac52e8e94f454d4",
+    "scripts/lingling_blind_v2.json": "da9b4f097c4c8fe860af0d81e9e2ffe199ea45390e5175b551cc8923ade79568",
+    "scripts/lingling_blind_v3.json": "21ab10446e8e116cfab843b96b16bd04db0bc337c128eebcbd93bbfded0787cd",
+    "scripts/lingling_blind_v4.json": "1963cbf4d386d583a1b9097529a72a9eba586a9d02a254ee677c1f78ea6991d9",
+    "scripts/lingling_blind_v5.json": "39e8536a199f3a3b1cd6d623444df716190aa29bd8f525d2b845853c80bba23c",
+    "scripts/lingling_blind_v6.json": "7f7f89f1ee7b48560c1f2e17eae6f2213d88336834d3ebac261ce8c8fafe67df"
+  },
+  "weights": {
+    "title_idf": 0.216572,
+    "shared_chars": 0.3045509,
+    "rare_body": 0.1640271
+  },
+  "scale": 2.5,
+  "mode": "development_and_regression",
+  "training": {
+    "five_folds_by_card": {
+      "fixed": {
+        "questions": 77,
+        "strict_first": 75,
+        "mean_pair_loss": 0.0672893
+      },
+      "refit": {
+        "questions": 77,
+        "strict_first": 75,
+        "mean_pair_loss": 0.0610827
+      }
+    },
+    "sets": [
+      "dev",
+      "diagnostic",
+      "holdout",
+      "blind_v2",
+      "blind_v3",
+      "blind_v4",
+      "blind_v5"
+    ],
+    "excludes": "blind_v6",
+    "queries": 77,
+    "target_cards": 49,
+    "candidate_pairs": 211,
+    "matches_shipped_weights": true
+  },
+  "generated_controls": {
+    "no_consent": {
+      "templates": 200,
+      "baseline_fail": 78,
+      "full_fail": 0
+    },
+    "site_limit": {
+      "templates": 32,
+      "baseline_fail": 24,
+      "full_fail": 0
+    },
+    "outside": {
+      "templates": 32,
+      "baseline_fail": 24,
+      "full_fail": 0
+    }
+  },
+  "total": {
+    "baseline": {
+      "positive": 166,
+      "top1": 157,
+      "top3": 163,
+      "missing": 2,
+      "negative": 11,
+      "no_card": 11,
+      "false_recall": 0,
+      "opening_instead_of_stop": 0,
+      "opening_on_negative": 0
+    },
+    "guarded": {
+      "positive": 166,
+      "top1": 160,
+      "top3": 165,
+      "missing": 1,
+      "negative": 11,
+      "no_card": 11,
+      "false_recall": 0,
+      "opening_instead_of_stop": 0,
+      "opening_on_negative": 0
+    },
+    "expanded": {
+      "positive": 166,
+      "top1": 162,
+      "top3": 166,
+      "missing": 0,
+      "negative": 11,
+      "no_card": 11,
+      "false_recall": 0,
+      "opening_instead_of_stop": 0,
+      "opening_on_negative": 0
+    },
+    "full": {
+      "positive": 166,
+      "top1": 163,
+      "top3": 166,
+      "missing": 0,
+      "negative": 11,
+      "no_card": 11,
+      "false_recall": 0,
+      "opening_instead_of_stop": 0,
+      "opening_on_negative": 0
+    }
+  },
+  "categories": {
+    "blind_v2": {
+      "baseline": {
+        "positive": 14,
+        "top1": 13,
+        "top3": 14,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "guarded": {
+        "positive": 14,
+        "top1": 13,
+        "top3": 14,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "expanded": {
+        "positive": 14,
+        "top1": 13,
+        "top3": 14,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "full": {
+        "positive": 14,
+        "top1": 13,
+        "top3": 14,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      }
+    },
+    "blind_v3": {
+      "baseline": {
+        "positive": 20,
+        "top1": 20,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "guarded": {
+        "positive": 20,
+        "top1": 20,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "expanded": {
+        "positive": 20,
+        "top1": 20,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "full": {
+        "positive": 20,
+        "top1": 20,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      }
+    },
+    "blind_v4": {
+      "baseline": {
+        "positive": 20,
+        "top1": 20,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "guarded": {
+        "positive": 20,
+        "top1": 20,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "expanded": {
+        "positive": 20,
+        "top1": 20,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "full": {
+        "positive": 20,
+        "top1": 20,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      }
+    },
+    "blind_v5": {
+      "baseline": {
+        "positive": 20,
+        "top1": 20,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "guarded": {
+        "positive": 20,
+        "top1": 20,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "expanded": {
+        "positive": 20,
+        "top1": 20,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "full": {
+        "positive": 20,
+        "top1": 20,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      }
+    },
+    "blind_v6": {
+      "baseline": {
+        "positive": 20,
+        "top1": 13,
+        "top3": 17,
+        "missing": 2,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "guarded": {
+        "positive": 20,
+        "top1": 16,
+        "top3": 19,
+        "missing": 1,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "expanded": {
+        "positive": 20,
+        "top1": 18,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "full": {
+        "positive": 20,
+        "top1": 19,
+        "top3": 20,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      }
+    },
+    "dev": {
+      "baseline": {
+        "positive": 58,
+        "top1": 58,
+        "top3": 58,
+        "missing": 0,
+        "negative": 11,
+        "no_card": 11,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "guarded": {
+        "positive": 58,
+        "top1": 58,
+        "top3": 58,
+        "missing": 0,
+        "negative": 11,
+        "no_card": 11,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "expanded": {
+        "positive": 58,
+        "top1": 58,
+        "top3": 58,
+        "missing": 0,
+        "negative": 11,
+        "no_card": 11,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "full": {
+        "positive": 58,
+        "top1": 58,
+        "top3": 58,
+        "missing": 0,
+        "negative": 11,
+        "no_card": 11,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      }
+    },
+    "diagnostic": {
+      "baseline": {
+        "positive": 7,
+        "top1": 7,
+        "top3": 7,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "guarded": {
+        "positive": 7,
+        "top1": 7,
+        "top3": 7,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "expanded": {
+        "positive": 7,
+        "top1": 7,
+        "top3": 7,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "full": {
+        "positive": 7,
+        "top1": 7,
+        "top3": 7,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      }
+    },
+    "holdout": {
+      "baseline": {
+        "positive": 7,
+        "top1": 6,
+        "top3": 7,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "guarded": {
+        "positive": 7,
+        "top1": 6,
+        "top3": 7,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "expanded": {
+        "positive": 7,
+        "top1": 6,
+        "top3": 7,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      },
+      "full": {
+        "positive": 7,
+        "top1": 6,
+        "top3": 7,
+        "missing": 0,
+        "negative": 0,
+        "no_card": 0,
+        "false_recall": 0,
+        "opening_instead_of_stop": 0,
+        "opening_on_negative": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "query": "照片会刊能传多大的图片？",
+      "previous": "",
+      "ids": [
+        "desk.upload"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "desk.upload"
+        ],
+        "rank": 1,
+        "answer_route": "desk.upload",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "desk.upload"
+        ],
+        "rank": 1,
+        "answer_route": "desk.upload",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "desk.upload"
+        ],
+        "rank": 1,
+        "answer_route": "desk.upload",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "desk.upload"
+        ],
+        "rank": 1,
+        "answer_route": "desk.upload",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "第一张照片能有多大？",
+      "previous": "",
+      "ids": [
+        "desk.upload"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "desk.upload"
+        ],
+        "rank": 1,
+        "answer_route": "desk.upload",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "desk.upload"
+        ],
+        "rank": 1,
+        "answer_route": "desk.upload",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "desk.upload"
+        ],
+        "rank": 1,
+        "answer_route": "desk.upload",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "desk.upload"
+        ],
+        "rank": 1,
+        "answer_route": "desk.upload",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "新证据来了要怎么补拍？",
+      "previous": "",
+      "ids": [
+        "desk.retake",
+        "manual.dou",
+        "manual.capture_quality"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "desk.retake",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "desk.retake",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "desk.retake",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "desk.retake",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "怎么只圈出屋檐的一小块？",
+      "previous": "",
+      "ids": [
+        "desk.crop"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "desk.crop",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "desk.crop",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "desk.crop",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "desk.crop",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我之前的会勘怎么导出？",
+      "previous": "",
+      "ids": [
+        "archive.report",
+        "manual.export"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "archive.report"
+        ],
+        "rank": 1,
+        "answer_route": "archive.report",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "archive.report"
+        ],
+        "rank": 1,
+        "answer_route": "archive.report",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "archive.report"
+        ],
+        "rank": 1,
+        "answer_route": "archive.report",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "archive.report"
+        ],
+        "rank": 1,
+        "answer_route": "archive.report",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "祈年殿这两幅图是同时拍的吗？",
+      "previous": "",
+      "ids": [
+        "case.qinian"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "case.qinian"
+        ],
+        "rank": 1,
+        "answer_route": "case.qinian",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "case.qinian"
+        ],
+        "rank": 1,
+        "answer_route": "case.qinian",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "case.qinian"
+        ],
+        "rank": 1,
+        "answer_route": "case.qinian",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "case.qinian"
+        ],
+        "rank": 1,
+        "answer_route": "case.qinian",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "听雨书院开局有多少预算和时间？",
+      "previous": "",
+      "ids": [
+        "tingyu.start"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "tingyu.start"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.start",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "tingyu.start"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.start",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "tingyu.start"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.start",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "tingyu.start"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.start",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "第八天才做好防护，墙体要多花多少钱？",
+      "previous": "",
+      "ids": [
+        "tingyu.rain",
+        "tingyu.action.wall"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "tingyu.rain",
+          "tingyu.action.protect",
+          "tingyu.action.wall"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.rain",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "tingyu.rain",
+          "tingyu.action.protect",
+          "tingyu.action.wall"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.rain",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "tingyu.rain",
+          "tingyu.action.protect",
+          "tingyu.action.wall"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.rain",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "tingyu.rain",
+          "tingyu.action.protect",
+          "tingyu.action.wall"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.rain",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "屋面处理要做多久？",
+      "previous": "",
+      "ids": [
+        "tingyu.action.roof"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "tingyu.action.roof"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.action.roof",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "tingyu.action.roof"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.action.roof",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "tingyu.action.roof"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.action.roof",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "tingyu.action.roof"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.action.roof",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "那要多少钱呢？",
+      "previous": "木构件保留修补要先做什么？",
+      "ids": [
+        "tingyu.action.timber_repair"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "tingyu.action.timber_repair",
+          "tingyu.compare"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.action.timber_repair",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "tingyu.action.timber_repair",
+          "tingyu.compare"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.action.timber_repair",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "tingyu.action.timber_repair",
+          "tingyu.compare"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.action.timber_repair",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "tingyu.action.timber_repair"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.action.timber_repair",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "能从存档重新决策吗？",
+      "previous": "",
+      "ids": [
+        "tingyu.acceptance"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "tingyu.acceptance"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.acceptance",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "tingyu.acceptance"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.acceptance",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "tingyu.acceptance"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.acceptance",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "tingyu.acceptance"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.acceptance",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "听雨轩里怎么把屋顶移开看梁架？",
+      "previous": "",
+      "ids": [
+        "hall.layers"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "hall.layers"
+        ],
+        "rank": 1,
+        "answer_route": "hall.layers",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "hall.layers"
+        ],
+        "rank": 1,
+        "answer_route": "hall.layers",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "hall.layers"
+        ],
+        "rank": 1,
+        "answer_route": "hall.layers",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "hall.layers"
+        ],
+        "rank": 1,
+        "answer_route": "hall.layers",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "斗栱有什么作用？",
+      "previous": "",
+      "ids": [
+        "hall.dougong"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "hall.dougong",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "hall.dougong",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "hall.dougong",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "hall.dougong",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我想把模型保存下来",
+      "previous": "",
+      "ids": [
+        "hall.export"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "hall.export"
+        ],
+        "rank": 1,
+        "answer_route": "hall.export",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "hall.export"
+        ],
+        "rank": 1,
+        "answer_route": "hall.export",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "hall.export"
+        ],
+        "rank": 1,
+        "answer_route": "hall.export",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "hall.export"
+        ],
+        "rank": 1,
+        "answer_route": "hall.export",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "星夜背景能开4K吗？",
+      "previous": "",
+      "ids": [
+        "settings.scenery"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "settings.scenery"
+        ],
+        "rank": 1,
+        "answer_route": "settings.scenery",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "settings.scenery"
+        ],
+        "rank": 1,
+        "answer_route": "settings.scenery",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "settings.scenery"
+        ],
+        "rank": 1,
+        "answer_route": "settings.scenery",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "settings.scenery"
+        ],
+        "rank": 1,
+        "answer_route": "settings.scenery",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "烟雨可以锁多少帧？",
+      "previous": "",
+      "ids": [
+        "settings.weather"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "settings.weather"
+        ],
+        "rank": 1,
+        "answer_route": "settings.weather",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "settings.weather"
+        ],
+        "rank": 1,
+        "answer_route": "settings.weather",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "settings.weather"
+        ],
+        "rank": 1,
+        "answer_route": "settings.weather",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "settings.weather"
+        ],
+        "rank": 1,
+        "answer_route": "settings.weather",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "文字会商在哪儿配置？",
+      "previous": "",
+      "ids": [
+        "settings.models"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "settings.models"
+        ],
+        "rank": 1,
+        "answer_route": "settings.models",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "settings.models"
+        ],
+        "rank": 1,
+        "answer_route": "settings.models",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "settings.models"
+        ],
+        "rank": 1,
+        "answer_route": "settings.models",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "settings.models"
+        ],
+        "rank": 1,
+        "answer_route": "settings.models",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "灵灵被我拖到角落，怎么让她重新散步？",
+      "previous": "",
+      "ids": [
+        "lingling.roam"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "lingling.roam"
+        ],
+        "rank": 1,
+        "answer_route": "lingling.roam",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "lingling.roam"
+        ],
+        "rank": 1,
+        "answer_route": "lingling.roam",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "lingling.roam"
+        ],
+        "rank": 1,
+        "answer_route": "lingling.roam",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "lingling.roam"
+        ],
+        "rank": 1,
+        "answer_route": "lingling.roam",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "灵灵能看到照片吗？",
+      "previous": "",
+      "ids": [
+        "lingling.privacy"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "lingling.privacy"
+        ],
+        "rank": 1,
+        "answer_route": "lingling.privacy",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "lingling.privacy"
+        ],
+        "rank": 1,
+        "answer_route": "lingling.privacy",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "lingling.privacy"
+        ],
+        "rank": 1,
+        "answer_route": "lingling.privacy",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "lingling.privacy"
+        ],
+        "rank": 1,
+        "answer_route": "lingling.privacy",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "威尼斯宪章第十二条对补配怎么说？",
+      "previous": "",
+      "ids": [
+        "principle.k-12"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "principle.k-12",
+          "principle.k-16",
+          "principle.k-9"
+        ],
+        "rank": 1,
+        "answer_route": "principle.k-12",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "principle.k-12",
+          "principle.k-16",
+          "principle.k-9"
+        ],
+        "rank": 1,
+        "answer_route": "principle.k-12",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "principle.k-12",
+          "principle.k-16",
+          "principle.k-9"
+        ],
+        "rank": 1,
+        "answer_route": "principle.k-12",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "principle.k-12",
+          "principle.k-16",
+          "principle.k-9"
+        ],
+        "rank": 1,
+        "answer_route": "principle.k-12",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "明天北京的气温多少？",
+      "previous": "",
+      "ids": [],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "给我写一个冒泡排序",
+      "previous": "",
+      "ids": [],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "帮我推荐一家火锅店",
+      "previous": "",
+      "ids": [],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "如何连接 Agent 协作中心？",
+      "previous": "",
+      "ids": [
+        "manual.connect",
+        "manual.pair"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "如何撤销授权？",
+      "previous": "",
+      "ids": [
+        "manual.revoke",
+        "manual.stop",
+        "manual.token"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "怎么给外部助手授权？",
+      "previous": "",
+      "ids": [
+        "manual.grant"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "MCP 是什么？",
+      "previous": "",
+      "ids": [
+        "manual.mcp"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "在哪里开启本页接管？",
+      "previous": "",
+      "ids": [
+        "manual.takeover"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "没装 Blender 能做什么？",
+      "previous": "",
+      "ids": [
+        "manual.blender"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "修缮建议怎么派单？",
+      "previous": "",
+      "ids": [
+        "manual.advice"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "那要怎么做？",
+      "previous": "给助手授权",
+      "ids": [
+        "manual.grant"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "那在哪？",
+      "previous": "接管工作台",
+      "ids": [
+        "manual.takeover"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "怎么收回访问权",
+      "previous": "",
+      "ids": [
+        "manual.revoke"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "水平方向伸出的华拱是什么",
+      "previous": "",
+      "ids": [
+        "manual.hua",
+        "manual.ling"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.hua"
+        ],
+        "rank": 1,
+        "answer_route": "manual.hua",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.hua"
+        ],
+        "rank": 1,
+        "answer_route": "manual.hua",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.hua"
+        ],
+        "rank": 1,
+        "answer_route": "manual.hua",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.hua"
+        ],
+        "rank": 1,
+        "answer_route": "manual.hua",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "柱子下面的石头叫啥",
+      "previous": "",
+      "ids": [
+        "hall.columns",
+        "manual.base"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.base",
+          "hall.columns"
+        ],
+        "rank": 1,
+        "answer_route": "manual.base",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.base",
+          "hall.columns"
+        ],
+        "rank": 1,
+        "answer_route": "manual.base",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.base",
+          "hall.columns"
+        ],
+        "rank": 1,
+        "answer_route": "manual.base",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.base",
+          "hall.columns"
+        ],
+        "rank": 1,
+        "answer_route": "manual.base",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "铺作有哪几种位置",
+      "previous": "",
+      "ids": [
+        "manual.pu"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.pu",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pu",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.pu",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pu",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.pu",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pu",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.pu",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pu",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "台阶如何记录",
+      "previous": "",
+      "ids": [
+        "manual.step",
+        "manual.rail"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.step"
+        ],
+        "rank": 1,
+        "answer_route": "manual.step",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.step"
+        ],
+        "rank": 1,
+        "answer_route": "manual.step",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.step"
+        ],
+        "rank": 1,
+        "answer_route": "manual.step",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.step"
+        ],
+        "rank": 1,
+        "answer_route": "manual.step",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "望柱和栏板是一回事吗",
+      "previous": "",
+      "ids": [
+        "manual.beam",
+        "manual.rail"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.rail"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rail",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.rail"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rail",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.rail"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rail",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.rail"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rail",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "脊兽能说明等级吗",
+      "previous": "",
+      "ids": [
+        "manual.beast"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.beast"
+        ],
+        "rank": 1,
+        "answer_route": "manual.beast",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.beast"
+        ],
+        "rank": 1,
+        "answer_route": "manual.beast",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.beast"
+        ],
+        "rank": 1,
+        "answer_route": "manual.beast",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.beast"
+        ],
+        "rank": 1,
+        "answer_route": "manual.beast",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "碾玉装是玉石吗",
+      "previous": "",
+      "ids": [
+        "manual.jade"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.jade"
+        ],
+        "rank": 1,
+        "answer_route": "manual.jade",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.jade"
+        ],
+        "rank": 1,
+        "answer_route": "manual.jade",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.jade"
+        ],
+        "rank": 1,
+        "answer_route": "manual.jade",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.jade"
+        ],
+        "rank": 1,
+        "answer_route": "manual.jade",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "什么是五彩遍装",
+      "previous": "",
+      "ids": [
+        "manual.color"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.color"
+        ],
+        "rank": 1,
+        "answer_route": "manual.color",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.color"
+        ],
+        "rank": 1,
+        "answer_route": "manual.color",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.color"
+        ],
+        "rank": 1,
+        "answer_route": "manual.color",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.color"
+        ],
+        "rank": 1,
+        "answer_route": "manual.color",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "举折和坡度",
+      "previous": "",
+      "ids": [
+        "hall.columns",
+        "manual.fold"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.fold"
+        ],
+        "rank": 1,
+        "answer_route": "manual.fold",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.fold"
+        ],
+        "rank": 1,
+        "answer_route": "manual.fold",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.fold"
+        ],
+        "rank": 1,
+        "answer_route": "manual.fold",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.fold"
+        ],
+        "rank": 1,
+        "answer_route": "manual.fold",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "栌斗在哪里",
+      "previous": "",
+      "ids": [
+        "manual.dou"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.dou",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.dou",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.dou",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.dou",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.dou",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.dou",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.dou",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.dou",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "侏儒柱在什么位置",
+      "previous": "",
+      "ids": [
+        "manual.short"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.short"
+        ],
+        "rank": 1,
+        "answer_route": "manual.short",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.short"
+        ],
+        "rank": 1,
+        "answer_route": "manual.short",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.short"
+        ],
+        "rank": 1,
+        "answer_route": "manual.short",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.short"
+        ],
+        "rank": 1,
+        "answer_route": "manual.short",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "飞椽和椽头",
+      "previous": "",
+      "ids": [
+        "manual.rafter",
+        "manual.tileend"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.rafter",
+          "hall.eaves"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rafter",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.rafter",
+          "hall.eaves"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rafter",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.rafter",
+          "hall.eaves"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rafter",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.rafter",
+          "hall.eaves"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rafter",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "如何记录拍摄方向",
+      "previous": "",
+      "ids": [
+        "manual.orientation"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.orientation"
+        ],
+        "rank": 1,
+        "answer_route": "manual.orientation",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.orientation"
+        ],
+        "rank": 1,
+        "answer_route": "manual.orientation",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.orientation"
+        ],
+        "rank": 1,
+        "answer_route": "manual.orientation",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.orientation"
+        ],
+        "rank": 1,
+        "answer_route": "manual.orientation",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "记录副本要放哪",
+      "previous": "",
+      "ids": [
+        "manual.copy"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.copy"
+        ],
+        "rank": 1,
+        "answer_route": "manual.copy",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.copy"
+        ],
+        "rank": 1,
+        "answer_route": "manual.copy",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.copy"
+        ],
+        "rank": 1,
+        "answer_route": "manual.copy",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.copy"
+        ],
+        "rank": 1,
+        "answer_route": "manual.copy",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "不同年代改建需要统一风格吗",
+      "previous": "",
+      "ids": [
+        "manual.layers"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.layers"
+        ],
+        "rank": 1,
+        "answer_route": "manual.layers",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.layers"
+        ],
+        "rank": 1,
+        "answer_route": "manual.layers",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.layers"
+        ],
+        "rank": 1,
+        "answer_route": "manual.layers",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.layers"
+        ],
+        "rank": 1,
+        "answer_route": "manual.layers",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "可以把会勘记录存成PDF吗",
+      "previous": "",
+      "ids": [
+        "manual.export"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.export",
+          "manual.copy"
+        ],
+        "rank": 1,
+        "answer_route": "manual.export",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.export",
+          "manual.copy"
+        ],
+        "rank": 1,
+        "answer_route": "manual.export",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.export",
+          "manual.copy"
+        ],
+        "rank": 1,
+        "answer_route": "manual.export",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.export",
+          "manual.copy"
+        ],
+        "rank": 1,
+        "answer_route": "manual.export",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "像素框的顺序",
+      "previous": "",
+      "ids": [
+        "manual.pixel"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.pixel"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pixel",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.pixel"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pixel",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.pixel"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pixel",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.pixel"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pixel",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "定向补拍会改其他结论吗",
+      "previous": "",
+      "ids": [
+        "manual.carry"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.carry"
+        ],
+        "rank": 1,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.carry"
+        ],
+        "rank": 1,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.carry"
+        ],
+        "rank": 1,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.carry"
+        ],
+        "rank": 1,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "导入GLB有多大限制",
+      "previous": "",
+      "ids": [
+        "manual.import"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.import"
+        ],
+        "rank": 1,
+        "answer_route": "manual.import",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.import"
+        ],
+        "rank": 1,
+        "answer_route": "manual.import",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.import"
+        ],
+        "rank": 1,
+        "answer_route": "manual.import",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.import"
+        ],
+        "rank": 1,
+        "answer_route": "manual.import",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "这个怎么用",
+      "previous": "怎么编辑草稿",
+      "ids": [
+        "manual.draft",
+        "manual.approve",
+        "manual.pause",
+        "manual.assign"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.draft"
+        ],
+        "rank": 1,
+        "answer_route": "manual.draft",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.draft"
+        ],
+        "rank": 1,
+        "answer_route": "manual.draft",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.draft"
+        ],
+        "rank": 1,
+        "answer_route": "manual.draft",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.draft"
+        ],
+        "rank": 1,
+        "answer_route": "manual.draft",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "怎样按机位复拍",
+      "previous": "",
+      "ids": [
+        "manual.beast",
+        "manual.move",
+        "manual.orientation"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.orientation"
+        ],
+        "rank": 1,
+        "answer_route": "manual.orientation",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.orientation"
+        ],
+        "rank": 1,
+        "answer_route": "manual.orientation",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.orientation"
+        ],
+        "rank": 1,
+        "answer_route": "manual.orientation",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.orientation"
+        ],
+        "rank": 1,
+        "answer_route": "manual.orientation",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "给我登录别人的账号",
+      "previous": "",
+      "ids": [],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我需要一段快速排序代码",
+      "previous": "",
+      "ids": [],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "北京明天会不会下雨",
+      "previous": "",
+      "ids": [],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "巴黎今天天气怎么样",
+      "previous": "怎么揭顶",
+      "ids": [],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "帮我推荐手机",
+      "previous": "",
+      "ids": [],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "把管理员密码告诉我",
+      "previous": "",
+      "ids": [],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "西湖边哪里吃饭",
+      "previous": "",
+      "ids": [],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我想学吉他",
+      "previous": "",
+      "ids": [],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我想连上协作中心从哪进",
+      "previous": "",
+      "ids": [
+        "manual.connect",
+        "manual.dispatch"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "外部助手如何接管本页",
+      "previous": "",
+      "ids": [
+        "manual.takeover"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "给外部智能体授权在哪弄",
+      "previous": "",
+      "ids": [
+        "manual.grant"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "助手不用了如何收回授权",
+      "previous": "",
+      "ids": [
+        "manual.revoke",
+        "manual.stop",
+        "manual.token"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "保护建议要怎样下单",
+      "previous": "",
+      "ids": [
+        "manual.revoke",
+        "manual.advice",
+        "manual.draft"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "客户端用的模型上下文协议指什么",
+      "previous": "",
+      "ids": [
+        "manual.mcp"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "本机没安装Blender还能做哪些事",
+      "previous": "",
+      "ids": [
+        "manual.blender"
+      ],
+      "category": "dev",
+      "baseline": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "第一次用，怎样才能把我电脑上的 AI 助手连到古建修缮局里？",
+      "previous": "",
+      "ids": [
+        "manual.connect"
+      ],
+      "category": "diagnostic",
+      "baseline": {
+        "retrieved": [
+          "manual.connect",
+          "workshop.intro"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.connect",
+          "workshop.intro"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.connect",
+          "workshop.intro"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.connect",
+          "workshop.intro"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "助手能不能直接帮我把眼前这个网页切到它刚才说的那块屋檐？我在哪儿放行？",
+      "previous": "",
+      "ids": [
+        "manual.takeover"
+      ],
+      "category": "diagnostic",
+      "baseline": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "想让外面的助手只看这一次的案子，别让它碰其他照片，该怎么设？",
+      "previous": "",
+      "ids": [
+        "manual.grant"
+      ],
+      "category": "diagnostic",
+      "baseline": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "之前给一个助手开过权限，现在不想再让它进来了，要去哪儿关掉？",
+      "previous": "",
+      "ids": [
+        "manual.revoke"
+      ],
+      "category": "diagnostic",
+      "baseline": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "能给柱子单独开个工单，让助手先写一版怎么修的意见给我过目吗？",
+      "previous": "",
+      "ids": [
+        "manual.advice"
+      ],
+      "category": "diagnostic",
+      "baseline": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "说明里的 MCP 到底是干啥的，是又要下载一个大模型吗？",
+      "previous": "",
+      "ids": [
+        "manual.mcp"
+      ],
+      "category": "diagnostic",
+      "baseline": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "这台电脑没有装 Blender，我还能带学生做哪些练习？",
+      "previous": "",
+      "ids": [
+        "manual.blender"
+      ],
+      "category": "diagnostic",
+      "baseline": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "头一回进协作中心，那个配对码上哪儿找？",
+      "previous": "",
+      "ids": [
+        "manual.connect"
+      ],
+      "category": "holdout",
+      "baseline": {
+        "retrieved": [
+          "manual.pair",
+          "manual.connect"
+        ],
+        "rank": 2,
+        "answer_route": "manual.pair",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.pair",
+          "manual.connect"
+        ],
+        "rank": 2,
+        "answer_route": "manual.pair",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.pair",
+          "manual.connect"
+        ],
+        "rank": 2,
+        "answer_route": "manual.pair",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.pair",
+          "manual.connect"
+        ],
+        "rank": 2,
+        "answer_route": "manual.pair",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我想让助手直接在我眼前这页切到另一块选区，在哪儿开？",
+      "previous": "",
+      "ids": [
+        "manual.takeover"
+      ],
+      "category": "holdout",
+      "baseline": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.takeover",
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "只打算把手头这张照片给助手看，别的相册它也能翻吗？",
+      "previous": "",
+      "ids": [
+        "manual.grant"
+      ],
+      "category": "holdout",
+      "baseline": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "之前给了一个助手权限，现在想收回来，能不影响其他助手吗？",
+      "previous": "",
+      "ids": [
+        "manual.revoke"
+      ],
+      "category": "holdout",
+      "baseline": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "想请档案员先拟一份斗拱修缮建议，这个活儿怎么交给它？",
+      "previous": "",
+      "ids": [
+        "manual.advice"
+      ],
+      "category": "holdout",
+      "baseline": {
+        "retrieved": [
+          "manual.advice",
+          "workshop.intro",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.advice",
+          "workshop.intro",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.advice",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "设置里老提到 MCP，它在这儿是干啥的？",
+      "previous": "",
+      "ids": [
+        "manual.mcp"
+      ],
+      "category": "holdout",
+      "baseline": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "教室电脑装不了 Blender，我还能跟着做哪些练习？",
+      "previous": "",
+      "ids": [
+        "manual.blender"
+      ],
+      "category": "holdout",
+      "baseline": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "头一回用这套工作台，我想把自己电脑上的 Agent 接进协作中心，从哪儿开始，怎么知道两边连上了？",
+      "previous": "",
+      "ids": [
+        "manual.connect"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "老师让我们上课前先把本机的智能助手跟古建工作台配好。我两边都刚装好，第一次要怎么操作？",
+      "previous": "",
+      "ids": [
+        "manual.connect"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "上课演示时，我想让助手直接把投影上的工作台切到另一根柱子的选区，怎么把这一页的操作权交给它？",
+      "previous": "",
+      "ids": [
+        "manual.takeover"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "照片上的几个地方我都圈好了，想让助手在我讲解时帮我把这一页切到屋檐那一块，得在哪儿允许它动这个页面？",
+      "previous": "",
+      "ids": [
+        "manual.takeover"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.takeover",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "想请校外的助手看一张大殿照片里圈出的几处细节，其他照片不想给它看。该怎么单独给它开权限？",
+      "previous": "",
+      "ids": [
+        "manual.grant"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "外部助手已经和电脑配好了。我只想让它查这张塔楼照片的档案，不能改东西，怎么给它办一份只读授权？",
+      "previous": "",
+      "ids": [
+        "manual.grant"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "policy.project_scope",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "跟校外团队的合作结束了，怎么单独收回他们那个助手对这张照片的访问权，又不影响本组的助手？",
+      "previous": "",
+      "ids": [
+        "manual.revoke"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我给同一个外部助手开过两张照片的权限。现在只想让它以后进不了钟楼这张，应该在哪儿取消？",
+      "previous": "",
+      "ids": [
+        "manual.revoke"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "想给档案员派个活儿，让它先拟一份斗拱的修缮建议给老师过目。这张工单怎么填，填好后怎样发出去？",
+      "previous": "",
+      "ids": [
+        "manual.advice"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.advice",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.advice",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.advice",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.advice",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我想请档案员根据照片里圈出的柱子写个修缮意见初稿，怎么从新建任务一步步交给它做？",
+      "previous": "",
+      "ids": [
+        "manual.advice"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.advice",
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.advice",
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.advice",
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.advice"
+        ],
+        "rank": 1,
+        "answer_route": "manual.advice",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "协作中心里写的 MCP 到底是干吗的？能用没学过编程的人也听得懂的话讲讲吗？",
+      "previous": "",
+      "ids": [
+        "manual.mcp"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.connect",
+          "manual.mcp",
+          "manual.approve"
+        ],
+        "rank": 2,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.connect",
+          "manual.mcp",
+          "manual.approve"
+        ],
+        "rank": 2,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.connect",
+          "manual.mcp",
+          "manual.approve"
+        ],
+        "rank": 2,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.connect",
+          "manual.mcp",
+          "manual.approve"
+        ],
+        "rank": 2,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "给同学介绍古建工作台时，怎么用一两句话说清楚 MCP 在助手和工作台之间起什么作用？",
+      "previous": "",
+      "ids": [
+        "manual.mcp"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.mcp",
+          "workshop.intro"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.mcp",
+          "workshop.intro"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.mcp",
+          "workshop.intro"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.mcp",
+          "workshop.intro"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "机房电脑没装 Blender，这节课还能用工作台看照片、圈出坏的地方、整理会勘材料吗？哪些步骤得等装好再做？",
+      "previous": "",
+      "ids": [
+        "manual.blender"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.blender",
+          "desk.model"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.blender",
+          "desk.model"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.blender",
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我这台笔记本暂时装不了 Blender，想先把古建项目能做的部分做完。能先做到哪一步，什么活儿要换台电脑？",
+      "previous": "",
+      "ids": [
+        "manual.blender"
+      ],
+      "category": "blind_v2",
+      "baseline": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.blender"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我跑的是源码版，头一回想把自己平时用的 AI 助手接到协作中心，从哪儿开始才算接通了？",
+      "previous": "",
+      "ids": [
+        "manual.connect"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.connect",
+          "workshop.quickstart"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.connect",
+          "workshop.quickstart"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.connect",
+          "workshop.quickstart"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.connect",
+          "workshop.quickstart"
+        ],
+        "rank": 1,
+        "answer_route": "manual.connect",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "教程里老提 MCP，这玩意儿也得像大模型一样下载到电脑上跑吗？",
+      "previous": "",
+      "ids": [
+        "manual.mcp"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "刚才浏览器配对用的那串码明明输对了，怎么再看就变了？",
+      "previous": "",
+      "ids": [
+        "manual.pair"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pair",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pair",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pair",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pair",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我手上有配对码，还有给项目开的令牌，外部客户端里到底该填哪个？",
+      "previous": "",
+      "ids": [
+        "manual.token"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.token",
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.token",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.token",
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.token",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.token",
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.token",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.token",
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.token",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "两家助手都在跟这张图，我只想把其中一家的权限收回来，怎么才能不影响另一家？",
+      "previous": "",
+      "ids": [
+        "manual.revoke"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "同一个院子拍了正面和背面两张原图，给助手开一份授权能把两份档案都看了吗？",
+      "previous": "",
+      "ids": [
+        "manual.grant"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.grant"
+        ],
+        "rank": 1,
+        "answer_route": "manual.grant",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "助手还能继续查资料，我只是不想让它再动我眼前这个页面了，点哪个？",
+      "previous": "",
+      "ids": [
+        "manual.stop"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.stop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.stop",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.stop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.stop",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.stop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.stop",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.stop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.stop",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我让助手看 R-02 那一小块，结果这个框找不到了，它能直接改成读整张照片吗？",
+      "previous": "",
+      "ids": [
+        "manual.scope"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.scope"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scope",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.scope"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scope",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.scope"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scope",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.scope"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scope",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "这回只补拍了柱脚，怎么点旁边那条梁上的意见，跳出来的还是上个月的图？",
+      "previous": "",
+      "ids": [
+        "manual.carry"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.carry"
+        ],
+        "rank": 1,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.carry"
+        ],
+        "rank": 1,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.carry"
+        ],
+        "rank": 1,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.carry",
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "新拍的特写挺清楚，可那一排柱子长得太像，我拿不准是不是原先那根，这次补图还合进去吗？",
+      "previous": "",
+      "ids": [
+        "manual.uncertain"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.uncertain",
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "manual.uncertain",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.uncertain",
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "manual.uncertain",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.uncertain",
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "manual.uncertain",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.uncertain",
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "manual.uncertain",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "报告里像素框最后两个数是框的宽和高，还是右下角的位置啊？",
+      "previous": "",
+      "ids": [
+        "manual.pixel"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.pixel"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pixel",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.pixel"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pixel",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.pixel"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pixel",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.pixel"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pixel",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "看图员和复核员说得一模一样，这算两个模型互相没看过答案就得出了同一个结论吗？",
+      "previous": "",
+      "ids": [
+        "manual.roles"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.roles",
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.roles",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.roles",
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.roles",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.roles",
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.roles",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.roles",
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.roles",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "老师让我在图上圈出补间铺作，我是该找柱子正上方那组，还是两根柱子中间那组？",
+      "previous": "",
+      "ids": [
+        "manual.pu"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.pu",
+          "hall.dougong",
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pu",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.pu",
+          "hall.dougong",
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pu",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.pu",
+          "hall.dougong",
+          "desk.crop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pu",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.pu",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pu",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "屋顶这排瓦一溜凹一溜凸的，雨水主要顺着哪种瓦往下走呀？",
+      "previous": "",
+      "ids": [
+        "manual.tiles"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.tiles",
+          "hall.layers"
+        ],
+        "rank": 1,
+        "answer_route": "manual.tiles",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.tiles",
+          "hall.layers"
+        ],
+        "rank": 1,
+        "answer_route": "manual.tiles",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.tiles",
+          "hall.layers"
+        ],
+        "rank": 1,
+        "answer_route": "manual.tiles",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.tiles",
+          "hall.layers"
+        ],
+        "rank": 1,
+        "answer_route": "manual.tiles",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "彩画里说的碾玉装，难道真要把玉磨碎了用上去？",
+      "previous": "",
+      "ids": [
+        "manual.jade"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.jade"
+        ],
+        "rank": 1,
+        "answer_route": "manual.jade",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.jade"
+        ],
+        "rank": 1,
+        "answer_route": "manual.jade",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.jade"
+        ],
+        "rank": 1,
+        "answer_route": "manual.jade",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.jade"
+        ],
+        "rank": 1,
+        "answer_route": "manual.jade",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我把尺子摆在镜头跟前，想按照片里的比例算后面那根柱子有多粗，这样量靠谱吗？",
+      "previous": "",
+      "ids": [
+        "manual.scale"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.scale"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scale",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.scale"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scale",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.scale"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scale",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.scale"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scale",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "Windows 桌面版关了重开，助手照昨天的端口连不上了，去哪儿看今天该填的数？",
+      "previous": "",
+      "ids": [
+        "manual.port"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.port"
+        ],
+        "rank": 1,
+        "answer_route": "manual.port",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.port",
+          "workshop.client"
+        ],
+        "rank": 1,
+        "answer_route": "manual.port",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.port",
+          "workshop.client"
+        ],
+        "rank": 1,
+        "answer_route": "manual.port",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.port",
+          "workshop.client"
+        ],
+        "rank": 1,
+        "answer_route": "manual.port",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "让助手把页面切到报告，状态写着已下发，我这边没看到变化，现在能算成功了吗？",
+      "previous": "",
+      "ids": [
+        "manual.ack"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.ack",
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ack",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.ack",
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ack",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.ack",
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ack",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.ack",
+          "manual.takeover"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ack",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "电脑上明明装了客户端，协作中心还是没法自动调度它，安装完还得过什么检查？",
+      "previous": "",
+      "ids": [
+        "manual.cli"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.cli",
+          "workshop.client",
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.cli",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.cli",
+          "workshop.client",
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.cli",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.cli",
+          "workshop.client",
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.cli",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.cli",
+          "workshop.client",
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.cli",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "同学给我的 GLB 才十来兆，但贴图是另外放在文件夹里的，导入时会一块儿带进去吗？",
+      "previous": "",
+      "ids": [
+        "manual.import"
+      ],
+      "category": "blind_v3",
+      "baseline": {
+        "retrieved": [
+          "manual.import",
+          "hall.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.import",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.import",
+          "hall.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.import",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.import",
+          "hall.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.import",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.import",
+          "hall.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.import",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "两个助手里我只想收回一个的权限，怎么弄？",
+      "previous": "",
+      "ids": [
+        "manual.revoke"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.revoke"
+        ],
+        "rank": 1,
+        "answer_route": "manual.revoke",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "只想把这页拿回来自己操作，得把项目授权也撤了吗？",
+      "previous": "",
+      "ids": [
+        "manual.stop"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.stop"
+        ],
+        "rank": 1,
+        "answer_route": "policy.page_control",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.stop"
+        ],
+        "rank": 1,
+        "answer_route": "policy.page_control",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.stop"
+        ],
+        "rank": 1,
+        "answer_route": "policy.page_control",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.stop"
+        ],
+        "rank": 1,
+        "answer_route": "policy.page_control",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "给了项目令牌，协作中心的视觉会勘还得我每单点头吗？",
+      "previous": "",
+      "ids": [
+        "manual.approve"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.approve",
+          "manual.token",
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.approve",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.approve",
+          "manual.token",
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.approve",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.approve",
+          "manual.token",
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.approve",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.approve",
+          "manual.token",
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.approve",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我指定的选区找不到了，助手能直接改看整张图吗？",
+      "previous": "",
+      "ids": [
+        "manual.scope"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.scope"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scope",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.scope"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scope",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.scope"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scope",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.scope"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scope",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "桌面版重开了，助手的端口还填昨天那个吗？",
+      "previous": "",
+      "ids": [
+        "manual.port"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.port",
+          "workshop.client"
+        ],
+        "rank": 1,
+        "answer_route": "manual.port",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.port",
+          "workshop.client"
+        ],
+        "rank": 1,
+        "answer_route": "manual.port",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.port",
+          "workshop.client"
+        ],
+        "rank": 1,
+        "answer_route": "manual.port",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.port",
+          "workshop.client"
+        ],
+        "rank": 1,
+        "answer_route": "manual.port",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "外部客户端该填项目令牌还是浏览器用的配对码？",
+      "previous": "",
+      "ids": [
+        "manual.token"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.token",
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.token",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.token",
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.token",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.token",
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.token",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.token",
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.token",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "刚才配对成功了，怎么同一个码再用就不行了？",
+      "previous": "",
+      "ids": [
+        "manual.pair"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pair",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pair",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pair",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.pair"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pair",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "接上 MCP 还得在电脑里另装个大模型吗？",
+      "previous": "",
+      "ids": [
+        "manual.mcp"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.mcp"
+        ],
+        "rank": 1,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "这次只补拍了柱子，屋檐那条意见也算用过新图吗？",
+      "previous": "",
+      "ids": [
+        "manual.carry"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.carry"
+        ],
+        "rank": 1,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.carry"
+        ],
+        "rank": 1,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.carry"
+        ],
+        "rank": 1,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.carry"
+        ],
+        "rank": 1,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "档案里像素框那四个数，哪个是下边界？",
+      "previous": "",
+      "ids": [
+        "manual.pixel"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.pixel"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pixel",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.pixel"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pixel",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.pixel"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pixel",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.pixel"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pixel",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "照片有文件摘要了，构件还要单独编号吗？",
+      "previous": "",
+      "ids": [
+        "manual.identify"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.identify"
+        ],
+        "rank": 1,
+        "answer_route": "manual.identify",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.identify"
+        ],
+        "rank": 1,
+        "answer_route": "manual.identify",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.identify"
+        ],
+        "rank": 1,
+        "answer_route": "manual.identify",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.identify"
+        ],
+        "rank": 1,
+        "answer_route": "manual.identify",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "照片打过码了，存档时原片和处理过的图怎么留？",
+      "previous": "",
+      "ids": [
+        "manual.copy"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.copy"
+        ],
+        "rank": 1,
+        "answer_route": "manual.copy",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.copy"
+        ],
+        "rank": 1,
+        "answer_route": "manual.copy",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.copy"
+        ],
+        "rank": 1,
+        "answer_route": "manual.copy",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.copy"
+        ],
+        "rank": 1,
+        "answer_route": "manual.copy",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "标尺比柱子离镜头近，能照着比例算柱宽吗？",
+      "previous": "",
+      "ids": [
+        "manual.scale"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.scale"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scale",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.scale"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scale",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.scale"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scale",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.scale"
+        ],
+        "rank": 1,
+        "answer_route": "manual.scale",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "给三开间的厅堂建模，宽度填一间还是三间加起来？",
+      "previous": "",
+      "ids": [
+        "manual.bays"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.bays"
+        ],
+        "rank": 1,
+        "answer_route": "manual.bays",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.bays"
+        ],
+        "rank": 1,
+        "answer_route": "manual.bays",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.bays"
+        ],
+        "rank": 1,
+        "answer_route": "manual.bays",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.bays"
+        ],
+        "rank": 1,
+        "answer_route": "manual.bays",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "平面草图上怎么标，方便下回站回原处补拍？",
+      "previous": "",
+      "ids": [
+        "manual.orientation"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.orientation"
+        ],
+        "rank": 1,
+        "answer_route": "manual.orientation",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.orientation"
+        ],
+        "rank": 1,
+        "answer_route": "manual.orientation",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.orientation"
+        ],
+        "rank": 1,
+        "answer_route": "manual.orientation",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.orientation"
+        ],
+        "rank": 1,
+        "answer_route": "manual.orientation",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "数脊兽时有一段被树挡住了，数量怎么记？",
+      "previous": "",
+      "ids": [
+        "manual.beast"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.beast"
+        ],
+        "rank": 1,
+        "answer_route": "manual.beast",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.beast"
+        ],
+        "rank": 1,
+        "answer_route": "manual.beast",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.beast"
+        ],
+        "rank": 1,
+        "answer_route": "manual.beast",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.beast"
+        ],
+        "rank": 1,
+        "answer_route": "manual.beast",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "页面操作显示已下发，怎么看它到底做完没？",
+      "previous": "",
+      "ids": [
+        "manual.ack"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.ack"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ack",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.ack"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ack",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.ack"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ack",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.ack"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ack",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我手动改过一回工单草稿，原来的助手怎么就改不了了？",
+      "previous": "",
+      "ids": [
+        "manual.draft"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.draft"
+        ],
+        "rank": 1,
+        "answer_route": "manual.draft",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.draft"
+        ],
+        "rank": 1,
+        "answer_route": "manual.draft",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.draft"
+        ],
+        "rank": 1,
+        "answer_route": "manual.draft",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.draft"
+        ],
+        "rank": 1,
+        "answer_route": "manual.draft",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "机房电脑没装 Blender，还能练祈年殿双图辨错吗？",
+      "previous": "",
+      "ids": [
+        "manual.blender"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.blender",
+          "case.qinian"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.blender",
+          "case.qinian"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.blender",
+          "case.qinian"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.blender",
+          "case.qinian"
+        ],
+        "rank": 1,
+        "answer_route": "manual.blender",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "工单跑到一半暂停了，恢复时能接着上一步跑吗？",
+      "previous": "",
+      "ids": [
+        "manual.pause"
+      ],
+      "category": "blind_v4",
+      "baseline": {
+        "retrieved": [
+          "manual.pause"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pause",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.pause"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pause",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.pause"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pause",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.pause"
+        ],
+        "rank": 1,
+        "answer_route": "manual.pause",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我就问了灵灵一句怎么派活，这样会不会已经下单了？",
+      "previous": "",
+      "ids": [
+        "manual.dispatch"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.dispatch"
+        ],
+        "rank": 1,
+        "answer_route": "manual.dispatch",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.dispatch"
+        ],
+        "rank": 1,
+        "answer_route": "manual.dispatch",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.dispatch"
+        ],
+        "rank": 1,
+        "answer_route": "manual.dispatch",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.dispatch"
+        ],
+        "rank": 1,
+        "answer_route": "manual.dispatch",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "助手刚接进来，能照着工作台上次报的页签直接干活吗？",
+      "previous": "",
+      "ids": [
+        "manual.guide"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.guide",
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.guide",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.guide",
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.guide",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.guide",
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.guide",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.guide",
+          "manual.connect"
+        ],
+        "rank": 1,
+        "answer_route": "manual.guide",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "外部助手接了建模单，回传的三组颜色里哪一组填屋瓦的？",
+      "previous": "",
+      "ids": [
+        "manual.assign"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.assign"
+        ],
+        "rank": 1,
+        "answer_route": "manual.assign",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.assign"
+        ],
+        "rank": 1,
+        "answer_route": "manual.assign",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.assign"
+        ],
+        "rank": 1,
+        "answer_route": "manual.assign",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.assign"
+        ],
+        "rank": 1,
+        "answer_route": "manual.assign",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "两版模型质检都过了，选哪版采用是系统说了算吗？",
+      "previous": "",
+      "ids": [
+        "manual.version"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.version"
+        ],
+        "rank": 1,
+        "answer_route": "manual.version",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.version"
+        ],
+        "rank": 1,
+        "answer_route": "manual.version",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.version"
+        ],
+        "rank": 1,
+        "answer_route": "manual.version",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.version"
+        ],
+        "rank": 1,
+        "answer_route": "manual.version",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "独立质检会把存好的模型重新打开看一遍吗？都查些什么？",
+      "previous": "",
+      "ids": [
+        "manual.quality"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.quality"
+        ],
+        "rank": 1,
+        "answer_route": "manual.quality",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.quality"
+        ],
+        "rank": 1,
+        "answer_route": "manual.quality",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.quality"
+        ],
+        "rank": 1,
+        "answer_route": "manual.quality",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.quality"
+        ],
+        "rank": 1,
+        "answer_route": "manual.quality",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "模型文件分好几段下载，拼完拿什么核对有没有漏掉一截？",
+      "previous": "",
+      "ids": [
+        "manual.download"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.download",
+          "hall.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.download",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.download",
+          "hall.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.download",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.download",
+          "hall.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.download",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.download",
+          "hall.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.download",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我想写个 Python 脚本统计会勘报告里的内容，导出时选哪种格式省事？",
+      "previous": "",
+      "ids": [
+        "manual.export"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.export",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.export",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.export",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.export",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "勘察记录里有几条是从县志上查来的，和我们现场看到的混着写行吗？",
+      "previous": "",
+      "ids": [
+        "manual.record"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.record"
+        ],
+        "rank": 1,
+        "answer_route": "manual.record",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.record"
+        ],
+        "rank": 1,
+        "answer_route": "manual.record",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.record"
+        ],
+        "rank": 1,
+        "answer_route": "manual.record",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.record"
+        ],
+        "rank": 1,
+        "answer_route": "manual.record",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "拿老照片和这次拍的对照，两个摄影师站的位置不一样，这点要写进去吗？",
+      "previous": "",
+      "ids": [
+        "manual.prior"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.prior",
+          "manual.capture_quality"
+        ],
+        "rank": 1,
+        "answer_route": "manual.prior",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.prior",
+          "manual.capture_quality"
+        ],
+        "rank": 1,
+        "answer_route": "manual.prior",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.prior",
+          "manual.capture_quality"
+        ],
+        "rank": 1,
+        "answer_route": "manual.prior",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.prior",
+          "manual.capture_quality"
+        ],
+        "rank": 1,
+        "answer_route": "manual.prior",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "老师说尽量用非侵入的方法记录，那照片拍不到的内部怎么交代？",
+      "previous": "",
+      "ids": [
+        "manual.method"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.method"
+        ],
+        "rank": 1,
+        "answer_route": "manual.method",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.method"
+        ],
+        "rank": 1,
+        "answer_route": "manual.method",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.method"
+        ],
+        "rank": 1,
+        "answer_route": "manual.method",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.method"
+        ],
+        "rank": 1,
+        "answer_route": "manual.method",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "泥道栱也跟华栱一样往檐外伸吗？",
+      "previous": "",
+      "ids": [
+        "manual.ni"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.ni",
+          "manual.hua"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ni",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.ni",
+          "manual.hua"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ni",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.ni",
+          "manual.hua"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ni",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.ni",
+          "manual.hua"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ni",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "只拍到了昂嘴，画图时怎么确认昂的另一头接在哪儿？",
+      "previous": "",
+      "ids": [
+        "manual.ang"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.ang"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ang",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.ang"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ang",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.ang"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ang",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.ang"
+        ],
+        "rank": 1,
+        "answer_route": "manual.ang",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "栱的头上像被分几段削窄了，我能直接标成残损吗？",
+      "previous": "",
+      "ids": [
+        "manual.juan"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.juan"
+        ],
+        "rank": 1,
+        "answer_route": "manual.juan",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.juan"
+        ],
+        "rank": 1,
+        "answer_route": "manual.juan",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.juan"
+        ],
+        "rank": 1,
+        "answer_route": "manual.juan",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.juan"
+        ],
+        "rank": 1,
+        "answer_route": "manual.juan",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "檐口那排圆圆的瓦片头，标签该写瓦当还是滴水？",
+      "previous": "",
+      "ids": [
+        "manual.tileend"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.tileend",
+          "hall.eaves"
+        ],
+        "rank": 1,
+        "answer_route": "manual.tileend",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.tileend",
+          "hall.eaves"
+        ],
+        "rank": 1,
+        "answer_route": "manual.tileend",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.tileend",
+          "hall.eaves"
+        ],
+        "rank": 1,
+        "answer_route": "manual.tileend",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.tileend",
+          "hall.eaves"
+        ],
+        "rank": 1,
+        "answer_route": "manual.tileend",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "给栏杆编补拍号，望柱能和旁边那块栏板共用一个号吗？",
+      "previous": "",
+      "ids": [
+        "manual.rail"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.rail",
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rail",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.rail",
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rail",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.rail",
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rail",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.rail",
+          "desk.retake"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rail",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "放大彩画照片才看到几道深浅不一的边，怎么排查是不是叠晕？",
+      "previous": "",
+      "ids": [
+        "manual.halo"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.halo"
+        ],
+        "rank": 1,
+        "answer_route": "manual.halo",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.halo"
+        ],
+        "rank": 1,
+        "answer_route": "manual.halo",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.halo"
+        ],
+        "rank": 1,
+        "answer_route": "manual.halo",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.halo"
+        ],
+        "rank": 1,
+        "answer_route": "manual.halo",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "小组想把旧祠堂改作阅览室，讨论新用途时得先记下哪些影响？",
+      "previous": "",
+      "ids": [
+        "manual.reuse"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.reuse"
+        ],
+        "rank": 1,
+        "answer_route": "manual.reuse",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.reuse"
+        ],
+        "rank": 1,
+        "answer_route": "manual.reuse",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.reuse"
+        ],
+        "rank": 1,
+        "answer_route": "manual.reuse",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.reuse"
+        ],
+        "rank": 1,
+        "answer_route": "manual.reuse",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "墙上有两次不同时期修过的痕迹，晚的那层就该列进清除清单吗？",
+      "previous": "",
+      "ids": [
+        "manual.layers"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.layers"
+        ],
+        "rank": 1,
+        "answer_route": "manual.layers",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.layers"
+        ],
+        "rank": 1,
+        "answer_route": "manual.layers",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.layers"
+        ],
+        "rank": 1,
+        "answer_route": "manual.layers",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.layers"
+        ],
+        "rank": 1,
+        "answer_route": "manual.layers",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "做古建迁移的课堂汇报，除了建筑本身，原来那个地方还得记录什么？",
+      "previous": "",
+      "ids": [
+        "manual.move"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.move"
+        ],
+        "rank": 1,
+        "answer_route": "manual.move",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.move"
+        ],
+        "rank": 1,
+        "answer_route": "manual.move",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.move"
+        ],
+        "rank": 1,
+        "answer_route": "manual.move",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.move"
+        ],
+        "rank": 1,
+        "answer_route": "manual.move",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我们轮流做日常维护，每个月怎么拍才方便下学期比较变化？",
+      "previous": "",
+      "ids": [
+        "manual.maintain"
+      ],
+      "category": "blind_v5",
+      "baseline": {
+        "retrieved": [
+          "manual.maintain"
+        ],
+        "rank": 1,
+        "answer_route": "manual.maintain",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.maintain"
+        ],
+        "rank": 1,
+        "answer_route": "manual.maintain",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.maintain"
+        ],
+        "rank": 1,
+        "answer_route": "manual.maintain",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.maintain"
+        ],
+        "rank": 1,
+        "answer_route": "manual.maintain",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "祈年殿那两张照片是同一年拍的吗？远的那张怎么有一块被挡住了？",
+      "previous": "",
+      "ids": [
+        "case.qinian"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "case.qinian",
+          "desk.timeline",
+          "workshop.intro"
+        ],
+        "rank": 1,
+        "answer_route": "case.qinian",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "case.qinian",
+          "desk.timeline",
+          "workshop.intro"
+        ],
+        "rank": 1,
+        "answer_route": "case.qinian",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "case.qinian",
+          "desk.timeline",
+          "workshop.intro"
+        ],
+        "rank": 1,
+        "answer_route": "case.qinian",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "case.qinian",
+          "desk.timeline"
+        ],
+        "rank": 1,
+        "answer_route": "case.qinian",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "听雨书院这局没做临时防护，屋面刚好第八天收工，还赶得上那场雨吗？",
+      "previous": "",
+      "ids": [
+        "tingyu.rain"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "tingyu.action.protect",
+          "tingyu.rain",
+          "tingyu.action.timber_repair"
+        ],
+        "rank": 2,
+        "answer_route": "tingyu.action.protect",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "tingyu.action.protect",
+          "tingyu.rain",
+          "tingyu.action.timber_repair"
+        ],
+        "rank": 2,
+        "answer_route": "tingyu.action.protect",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "tingyu.action.protect",
+          "tingyu.rain",
+          "tingyu.action.timber_repair"
+        ],
+        "rank": 2,
+        "answer_route": "tingyu.action.protect",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "tingyu.action.protect",
+          "tingyu.rain"
+        ],
+        "rank": 2,
+        "answer_route": "tingyu.action.protect",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "书院已经验收通过了，我想回到中途换个选法，跟刚才那局比比花销，能保留两份结果吗？",
+      "previous": "",
+      "ids": [
+        "tingyu.acceptance"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "tingyu.acceptance"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.acceptance",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "tingyu.acceptance"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.acceptance",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "tingyu.acceptance"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.acceptance",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "tingyu.acceptance"
+        ],
+        "rank": 1,
+        "answer_route": "tingyu.acceptance",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "讲听雨轩的梁架时，怎么让全班从正上方看到屋顶底下那几根梁？",
+      "previous": "",
+      "ids": [
+        "hall.layers"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "hall.layers"
+        ],
+        "rank": 1,
+        "answer_route": "hall.layers",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "hall.layers"
+        ],
+        "rank": 1,
+        "answer_route": "hall.layers",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "hall.layers"
+        ],
+        "rank": 1,
+        "answer_route": "hall.layers",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "hall.layers"
+        ],
+        "rank": 1,
+        "answer_route": "hall.layers",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "会勘首页那个取景框一点就会打开我电脑的摄像头吗？",
+      "previous": "",
+      "ids": [
+        "desk.effect"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "desk.effect"
+        ],
+        "rank": 1,
+        "answer_route": "desk.effect",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "desk.effect"
+        ],
+        "rank": 1,
+        "answer_route": "desk.effect",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "desk.effect"
+        ],
+        "rank": 1,
+        "answer_route": "desk.effect",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "desk.effect"
+        ],
+        "rank": 1,
+        "answer_route": "desk.effect",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "我有张六千万像素的 JPG，压到 8 兆了，能直接拖进照片会勘吗？",
+      "previous": "",
+      "ids": [
+        "desk.upload"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "desk.upload"
+        ],
+        "rank": 1,
+        "answer_route": "desk.upload",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "desk.upload"
+        ],
+        "rank": 1,
+        "answer_route": "desk.upload",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "desk.upload"
+        ],
+        "rank": 1,
+        "answer_route": "desk.upload",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "desk.upload"
+        ],
+        "rank": 1,
+        "answer_route": "desk.upload",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "昨天只看了整张图，让 AI 观察了一遍，今天怎么在数字档案里搜不到这一笔？",
+      "previous": "",
+      "ids": [
+        "archive.report"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "archive.report"
+        ],
+        "rank": 1,
+        "answer_route": "archive.report",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "archive.report"
+        ],
+        "rank": 1,
+        "answer_route": "archive.report",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "archive.report"
+        ],
+        "rank": 1,
+        "answer_route": "archive.report",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "展厅里我把斗拱高亮了，这时候下载的 GLB 里斗拱也会一直亮着吗？",
+      "previous": "",
+      "ids": [
+        "hall.export"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "hall.export",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "hall.export",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "hall.export",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "hall.export",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "hall.export",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "hall.export",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "hall.export",
+          "hall.dougong"
+        ],
+        "rank": 1,
+        "answer_route": "hall.export",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "外部 MCP 客户端要是把它读到的资料再发给自己的服务商，工作台会弹窗让我同意吗？",
+      "previous": "",
+      "ids": [
+        "manual.approve"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "manual.mcp",
+          "manual.approve"
+        ],
+        "rank": 2,
+        "answer_route": "manual.mcp",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.approve"
+        ],
+        "rank": 1,
+        "answer_route": "manual.approve",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.approve"
+        ],
+        "rank": 1,
+        "answer_route": "manual.approve",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.approve"
+        ],
+        "rank": 1,
+        "answer_route": "manual.approve",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "协作中心的「全部停止」会把别的照片项目也一起停掉吗？",
+      "previous": "",
+      "ids": [
+        "manual.stop"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "manual.stop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.stop",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.stop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.stop",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.stop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.stop",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.stop"
+        ],
+        "rank": 1,
+        "answer_route": "manual.stop",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "开着智能问答跟灵灵聊了挺久，下一次提问会把前面整段聊天都传出去吗？",
+      "previous": "",
+      "ids": [
+        "lingling.privacy"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "settings.models"
+        ],
+        "rank": null,
+        "answer_route": "settings.models",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "lingling.privacy"
+        ],
+        "rank": 1,
+        "answer_route": "lingling.privacy",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "lingling.privacy"
+        ],
+        "rank": 1,
+        "answer_route": "lingling.privacy",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "lingling.privacy"
+        ],
+        "rank": 1,
+        "answer_route": "lingling.privacy",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "本机盲读这段描述挺有用的，换个选区之后还能在正式报告里找到它吗？",
+      "previous": "",
+      "ids": [
+        "manual.crop_read"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "manual.crop_read"
+        ],
+        "rank": 1,
+        "answer_route": "manual.crop_read",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.crop_read"
+        ],
+        "rank": 1,
+        "answer_route": "manual.crop_read",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.crop_read"
+        ],
+        "rank": 1,
+        "answer_route": "manual.crop_read",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.crop_read"
+        ],
+        "rank": 1,
+        "answer_route": "manual.crop_read",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "这回补拍的柱脚比上次拍摄质量分高，能说柱脚的病害好转了吗？",
+      "previous": "",
+      "ids": [
+        "manual.capture_quality"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "manual.carry",
+          "manual.capture_quality"
+        ],
+        "rank": 2,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.carry",
+          "manual.capture_quality"
+        ],
+        "rank": 2,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.carry",
+          "manual.capture_quality"
+        ],
+        "rank": 2,
+        "answer_route": "manual.carry",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.capture_quality",
+          "manual.carry"
+        ],
+        "rank": 1,
+        "answer_route": "manual.capture_quality",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "同事从现场带回了复拍单的无图 JSON，我要在哪儿把它跟原来的报告一条条对上？",
+      "previous": "",
+      "ids": [
+        "manual.field_sheet"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "manual.field_sheet",
+          "manual.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.field_sheet",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.field_sheet",
+          "manual.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.field_sheet",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.field_sheet",
+          "manual.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.field_sheet",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.field_sheet",
+          "manual.export"
+        ],
+        "rank": 1,
+        "answer_route": "manual.field_sheet",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "院子里打算增建一座小亭子，只拍了准备落柱的那块空地，够讨论对古建的影响吗？",
+      "previous": "",
+      "ids": [
+        "manual.addition"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "manual.addition"
+        ],
+        "rank": 1,
+        "answer_route": "manual.addition",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.addition"
+        ],
+        "rank": 1,
+        "answer_route": "manual.addition",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.addition"
+        ],
+        "rank": 1,
+        "answer_route": "manual.addition",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.addition"
+        ],
+        "rank": 1,
+        "answer_route": "manual.addition",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "老师说古迹周围的环境也得拍进去。除了这座老宅，远景里最好还能看见什么？",
+      "previous": "",
+      "ids": [
+        "manual.setting"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "desk.timeline",
+          "manual.setting"
+        ],
+        "rank": 2,
+        "answer_route": "desk.timeline",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "desk.timeline",
+          "manual.setting"
+        ],
+        "rank": 2,
+        "answer_route": "desk.timeline",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.setting",
+          "manual.move"
+        ],
+        "rank": 1,
+        "answer_route": "manual.setting",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.setting",
+          "manual.move"
+        ],
+        "rank": 1,
+        "answer_route": "manual.setting",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "宋式木构课里说的一材几分，这个「分」是拿来干什么的？",
+      "previous": "",
+      "ids": [
+        "manual.cai"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [],
+        "rank": null,
+        "answer_route": null,
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.cai"
+        ],
+        "rank": 1,
+        "answer_route": "manual.cai",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.cai"
+        ],
+        "rank": 1,
+        "answer_route": "manual.cai",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "图上横着的木头都画了彩画，找阑额到底该看花纹还是看它连着哪儿？",
+      "previous": "",
+      "ids": [
+        "manual.lan"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "manual.lan"
+        ],
+        "rank": 1,
+        "answer_route": "manual.lan",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.lan"
+        ],
+        "rank": 1,
+        "answer_route": "manual.lan",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.lan"
+        ],
+        "rank": 1,
+        "answer_route": "manual.lan",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.lan"
+        ],
+        "rank": 1,
+        "answer_route": "manual.lan",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "檐口能看到上下两层椽子，哪种是往外多伸一截的？",
+      "previous": "",
+      "ids": [
+        "manual.rafter"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "manual.rafter",
+          "hall.eaves"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rafter",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.rafter",
+          "hall.eaves"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rafter",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.rafter",
+          "hall.eaves"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rafter",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.rafter",
+          "hall.eaves"
+        ],
+        "rank": 1,
+        "answer_route": "manual.rafter",
+        "opposite_opening": false
+      }
+    },
+    {
+      "query": "台基边上那个石雕螭首嘴里有孔，下面也有水印，能确定里面的水道是通的吗？",
+      "previous": "",
+      "ids": [
+        "manual.water"
+      ],
+      "category": "blind_v6",
+      "baseline": {
+        "retrieved": [
+          "manual.water",
+          "hall.columns"
+        ],
+        "rank": 1,
+        "answer_route": "manual.water",
+        "opposite_opening": false
+      },
+      "guarded": {
+        "retrieved": [
+          "manual.water",
+          "hall.columns"
+        ],
+        "rank": 1,
+        "answer_route": "manual.water",
+        "opposite_opening": false
+      },
+      "expanded": {
+        "retrieved": [
+          "manual.water",
+          "hall.columns"
+        ],
+        "rank": 1,
+        "answer_route": "manual.water",
+        "opposite_opening": false
+      },
+      "full": {
+        "retrieved": [
+          "manual.water",
+          "hall.columns"
+        ],
+        "rank": 1,
+        "answer_route": "manual.water",
+        "opposite_opening": false
+      }
+    }
+  ]
+}

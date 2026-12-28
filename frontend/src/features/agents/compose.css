@@ -1,0 +1,25 @@
+.ac .ac-compose .modal-head {padding:11px 22px}
+.ac .ac-compose .ac-editor-fields .ac-stack {gap:12px;min-width:0}
+.ac-compose .ac-editor-fields .field {gap:5px;min-width:0}
+.ac-compose .ac-editor-fields .field :is(input,select) {min-height:38px;min-width:0}
+.ac-compose .ac-editor-fields .ac-evidence img {max-height:88px;width:auto;height:auto}
+.ac-compose .ac-check {min-height:34px}
+@media(min-width:760px) {
+  .ac dialog.modal.ac-modal.ac-compose {width:min(920px,calc(100vw - 56px))}
+  .ac .ac-compose .ac-editor-fields {grid-template-columns:minmax(0,.94fr) minmax(0,1fr);gap:14px 24px;align-items:start}
+  .ac-compose .ac-editor-fields .ac-note {grid-column:1/-1}
+}
+@media(max-width:759px) {
+  .ac .ac-compose .modal-head {padding:6px 14px}
+  .ac .ac-compose .modal-body {padding:10px 12px}
+  .ac .ac-compose .modal-body .ac-stack {gap:8px}
+  .ac .ac-compose .ac-editor-fields .field {gap:2px;font-size:14px}
+  .ac .ac-compose .field textarea {min-height:52px;padding-block:6px}
+  .ac .ac-compose .ac-check {min-height:32px}
+  .ac .ac-compose .ac-fields {gap:6px}
+  .ac .ac-compose .ac-fields>label {flex-basis:78px}
+  .ac .ac-compose .ac-fields>label:nth-child(2):not(:last-child) {flex-basis:110px}
+  .ac .ac-compose .ac-editor-fields .field :is(input,select) {padding:4px 6px;height:38px}
+  .ac .ac-compose .ac-editor-fields .ac-note {padding:8px 10px;font-size:13px;line-height:1.45}
+  .ac .ac-compose .ac-actions {padding-bottom:0}
+}

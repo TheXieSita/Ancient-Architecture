@@ -1,0 +1,10 @@
+{
+  "title": "听雨轩 · 宋式园林书斋（Blender 精修）",
+  "source": "原创教学设计，非文物测绘。基于高清模型在 Blender 中精修，非照片重建。",
+  "script": "work/tingyu-refinement/assemble.py",
+  "base": "song-hall-ultra.glb",
+  "quality": "blender",
+  "file": "song-hall-blender.glb",
+  "sha256": "5b99106353f782e784d76626e06508dcca4fca9e57a443b205e2acc3dcc7da8c",
+  "bytes": 38723460
+}

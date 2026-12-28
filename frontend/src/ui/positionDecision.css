@@ -1,0 +1,33 @@
+/* The choice is always explicit. A check is not a positive model prediction. */
+.match-decide{min-inline-size:0;margin:12px 0 0;padding:0;border:0;container-type:inline-size}
+.match-decide legend{padding:0;font-size:16px;line-height:1.55;color:inherit;font-weight:600}
+.match-decide small{display:block;color:var(--muted,var(--ink-3));font-size:13px;margin-top:5px;line-height:1.55}
+.match-segments{
+  background:var(--choice-track,#e9eef0);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  padding:4px;border-radius:17px;margin-top:10px;
+}
+.match-segments button,.match-segments button[aria-pressed]{
+  position:relative;isolation:isolate;box-shadow:none;min-width:0;border:0;border-radius:13px;
+  font-size:14px;font-weight:500;line-height:1.4;color:var(--choice-label,#304249);background:none;
+  min-height:44px;gap:5px;padding:8px 2px;touch-action:manipulation;opacity:1;
+}
+.match-segments button:disabled{color:var(--choice-disabled,#657277)}
+.match-segments button[aria-pressed=true],.match-segments button[aria-pressed=true]:hover:not(:disabled){
+  color:var(--choice-current,#086359);font-weight:600;background:none;
+}
+.match-segments .match-highlight{
+  position:absolute;inset:0;z-index:-1;background:var(--choice-thumb,#fff);border-radius:13px;
+  box-shadow:0 1px 2px #11262c18,0 3px 7px #11262c0c,inset 0 0 0 1px #11262c0c;pointer-events:none;
+}
+.match-segments button:focus-visible{outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){
+  .match-segments button[aria-pressed=false]:enabled:hover{background-color:var(--choice-hover,#ffffff85)}
+}
+@container (max-width:335px){
+  .match-segments button[aria-pressed]{gap:3px;padding-inline:0}
+  .match-segments button svg{width:14px;height:14px}
+}
+@container (max-width:290px){.match-segments button svg{display:none}}
+@media(forced-colors:active){
+  .match-segments button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+}

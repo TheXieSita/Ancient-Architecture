@@ -1,0 +1,182 @@
+{
+  "mode": "reader_offline",
+  "options": [
+    "--offline",
+    "--device",
+    "none",
+    "--no-mmproj-offload",
+    "-ngl",
+    "0",
+    "--no-warmup",
+    "-t",
+    "8",
+    "-c",
+    "3072",
+    "--temp",
+    "0",
+    "--seed",
+    "42",
+    "-n",
+    "256",
+    "--image-max-tokens",
+    "384"
+  ],
+  "network_calls": 0,
+  "results": [
+    {
+      "id": "wide-mask",
+      "source": "fffbe162eb9aae5a5f3040ad8dbbbde003c7e6c81a574fd80bcf30fa03741567",
+      "result": {
+        "crop": "fffbe162eb9aae5a5f3040ad8dbbbde003c7e6c81a574fd80bcf30fa03741567",
+        "width": 519,
+        "height": 232,
+        "ran": false,
+        "note": "画面几乎只有一种颜色，请核对遮挡或重新框选。"
+      }
+    },
+    {
+      "id": "near",
+      "source": "354a5c85faef934a395853e32726198d227d0ea0f0ad18db03d70d4ed39f41d5",
+      "result": {
+        "crop": "354a5c85faef934a395853e32726198d227d0ea0f0ad18db03d70d4ed39f41d5",
+        "width": 1070,
+        "height": 584,
+        "ran": true,
+        "seconds": 12.39,
+        "model": "Qwen3-VL-2B",
+        "statements": [
+          "图中可见一个蓝色的竖立牌匾，上面有金色的汉字，牌匾被金色的雕花边框包围。"
+        ],
+        "guesses": [
+          "牌匾上竖向排列的汉字为“祈年殿”",
+          "该建筑为祈年殿，是古代中国皇家祭祀建筑的代表。"
+        ],
+        "limits": [
+          "图像裁剪区域仅包含建筑的上部，无法看到完整的建筑结构。"
+        ]
+      }
+    },
+    {
+      "id": "near-blur",
+      "source": "e8b375d4a34c815a7fb497af6c0c3c7aa0383d6de56d078e21c7d0183ebc461e",
+      "result": {
+        "crop": "e8b375d4a34c815a7fb497af6c0c3c7aa0383d6de56d078e21c7d0183ebc461e",
+        "width": 1069,
+        "height": 584,
+        "ran": true,
+        "seconds": 12.79,
+        "model": "Qwen3-VL-2B",
+        "statements": [
+          "图像中心有一个模糊的蓝色矩形区域，被一个模糊的黄色框架包围。",
+          "图像的上部和下部有模糊的色带，上部为浅色，下部为深色。"
+        ],
+        "guesses": [
+          "图像可能显示一个建筑的门或窗户，其颜色和形状在模糊中被识别。"
+        ],
+        "limits": [
+          "由于图像模糊，无法确定具体物体或其细节。"
+        ]
+      }
+    },
+    {
+      "id": "jintang",
+      "source": "d8582556c61003a3c302a75e7b621a7928e6c5b92a5ca3a1e1cc54145ab86521",
+      "result": {
+        "crop": "39a2d21e94a591ed67c99b8ef20f544285be8628b632f26e3ae193118070d2e4",
+        "width": 1280,
+        "height": 621,
+        "ran": true,
+        "seconds": 14.88,
+        "model": "Qwen3-VL-2B",
+        "statements": [
+          "图中可见一个传统的中式屋顶，由深灰色的瓦片构成，瓦片呈弧形排列。",
+          "屋顶下方是红色的木制门窗，门板上带有格栅，门框为黑色。"
+        ],
+        "guesses": [
+          "图中可能有未被完全显示的建筑结构或物体。"
+        ],
+        "limits": [
+          "图中未显示完整的建筑结构，无法判断其具体用途或功能。"
+        ]
+      }
+    },
+    {
+      "id": "flat",
+      "source": "21f555dcbb6ce6283663fa27eda34760f0024efa1fa04a672cf8b9c8d72f71dd",
+      "result": {
+        "crop": "21f555dcbb6ce6283663fa27eda34760f0024efa1fa04a672cf8b9c8d72f71dd",
+        "width": 80,
+        "height": 48,
+        "ran": false,
+        "note": "画面几乎只有一种颜色，请核对遮挡或重新框选。"
+      }
+    },
+    {
+      "id": "jintang-eave",
+      "source": "8b2d33803bef0455b39b768b3c7aedbf3b4b3a5482589fbce44815ae0ce519bf",
+      "result": {
+        "crop": "8b2d33803bef0455b39b768b3c7aedbf3b4b3a5482589fbce44815ae0ce519bf",
+        "width": 835,
+        "height": 340,
+        "ran": true,
+        "seconds": 14.25,
+        "model": "Qwen3-VL-2B",
+        "statements": [
+          "图中可见一排排深灰色的瓦片，呈弧形排列，形成整齐的波浪状图案。"
+        ],
+        "guesses": [
+          "瓦片之间有明显的缝隙，缝隙中填充着深色的物质，可能是瓦片之间的灰泥或水渍。",
+          "图中瓦片的排列方式可能与建筑的结构设计有关。"
+        ],
+        "limits": [
+          "图中无法看到瓦片的完整结构，仅能观察到其表面和部分边缘。"
+        ]
+      }
+    },
+    {
+      "id": "jintang-door",
+      "source": "61349a8b5896ba7ac0030611a2c2345fc43e0505213aa839c6b6129d15967e55",
+      "result": {
+        "crop": "61349a8b5896ba7ac0030611a2c2345fc43e0505213aa839c6b6129d15967e55",
+        "width": 710,
+        "height": 415,
+        "ran": true,
+        "seconds": 12.61,
+        "model": "Qwen3-VL-2B",
+        "statements": [
+          "图中显示一个红色的木制门板，由多个矩形面板组成，呈现出格状图案。",
+          "门板上有一个黑色的把手，位于中间的面板上。"
+        ],
+        "guesses": [
+          "该门板可能是一个车库门或类似建筑的门。"
+        ],
+        "limits": [
+          "由于图像分辨率较低，无法确定门板的具体功能或材质。"
+        ]
+      }
+    },
+    {
+      "id": "qinian-finial",
+      "source": "c9f82b437388db76fedad1be7b0645637ee5daf6dbd0a3cc949e881a5987f142",
+      "result": {
+        "crop": "c9f82b437388db76fedad1be7b0645637ee5daf6dbd0a3cc949e881a5987f142",
+        "width": 235,
+        "height": 225,
+        "ran": true,
+        "seconds": 9.56,
+        "model": "Qwen3-VL-2B",
+        "statements": [
+          "图像显示一个蓝色的圆锥形物体，其顶部有一个金色的球形顶盖。",
+          "蓝色物体表面有细密的线条纹理，金色顶盖位于蓝色圆锥体的顶端。"
+        ],
+        "guesses": [
+          "该物体可能是一个建筑的屋顶或装饰性结构。"
+        ],
+        "limits": [
+          "图像裁剪区域仅包含物体的顶部，无法判断其完整形态或周围环境。"
+        ]
+      }
+    }
+  ],
+  "scope": "本机工作台同一推理实现，Pillow 将预览长边限为 1280。浏览器重采样可能有差异。单色预判先于调用，按例保留错误。复用前一对照组输入，不能与盲核合并计分。"
+}

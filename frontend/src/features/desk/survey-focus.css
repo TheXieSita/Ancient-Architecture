@@ -1,0 +1,315 @@
+/* The photo is also a coordinate plane. Only the light moves. */
+/* Keep late replies and failures reachable while a region draft has focus.
+   A compact excerpt never replaces the form, its pending coordinates or notes. */
+.survey-desk:not([data-phase="0"],[data-phase="1"]) .survey-inspector:has(.region-cards,.region-editor) .findings:has(.filled) {
+  padding:10px 14px;
+  gap:6px;
+  background:var(--paper-solid);
+}
+.survey-desk .findings:has(.findings-open) .sheet-head {padding:0;gap:8px;border:0}
+.survey-desk .findings:has(.findings-open) h2 {font-size:15px}
+.survey-desk .findings:has(.findings-open) .findings-list {padding:0;border:0;gap:0}
+.survey-desk .findings:has(.findings-open) .findings-list article:first-child {display:block;padding:0;border:0;background:none}
+.survey-desk .findings:has(.findings-open) .findings-list p {
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  margin:0;
+}
+.survey-desk .findings:has(.findings-open) :is(.analysis-actions,.finding-symbol,h3,article:not(:first-child)){display:none}
+.survey-desk .findings .findings-open {margin-inline-start:auto;order:1;flex:none}
+.survey-desk .observation-detail {padding:0}
+@media(max-width:600px) {
+  .survey-desk .findings:has(.findings-open) .sheet-head small {display:none}
+}
+.survey-desk .photo-stage[data-busy=true]::after {content:none;animation:none}
+.survey-desk .detail-plane:not(.selecting) {touch-action:pan-y pinch-zoom}
+.survey-desk .detail-viewport {animation:none}
+.observation-sweep,.observation-corners {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-power=low]):not([data-motion=off]) .observation-sweep {
+    display:block;position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(to right,#ffdf89,#fff9d8 49%,#fffdf5 50%,#fff9d8 51%,#ffdf89)
+        center / 100% 2px no-repeat,
+      linear-gradient(to bottom,transparent,#f3ad331f 32%,#ec99209e 49%,#ffd66b9e 51%,#f3ad331f 68%,transparent)
+        center / 100% 38px no-repeat;
+    animation:survey-sweep 2.9s cubic-bezier(.39,.02,.61,.98) infinite alternate;
+  }
+  html:not([data-power=low]):not([data-motion=off]) .survey-desk[data-effect=camera] {
+    .observation-sweep {
+      background:linear-gradient(90deg,transparent,#af8b48 35%,#f6df9d 50%,#af8b48 65%,transparent) center / 100% 2px no-repeat;
+      filter:drop-shadow(0 0 6px #fff7bc) drop-shadow(0 0 2px #593911ba);
+      animation:aperture-scan 3s ease-in-out infinite alternate;
+    }
+    .observation-sweep::before,.observation-sweep::after {content:none}
+    .observation-corners {display:block;inset:3%}
+  }
+  .observation-sweep::before,.observation-sweep::after {
+    content:"";position:absolute;top:calc(50% - 7px);
+    width:4px;height:14px;background:#fff9de;box-shadow:0 0 10px #fbc755;
+  }
+  .observation-sweep::before {left:0}
+  .observation-sweep::after {right:0}
+}
+@keyframes survey-sweep {
+  from {transform:translate3d(0,-47%,0)}
+  to {transform:translate3d(0,47%,0)}
+}
+
+.survey-desk .photo-meta {justify-content:space-between;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.survey-desk .photo-meta strong {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.survey-desk .photo-meta span {flex:none}
+.survey-desk .findings .sheet-head small {font-size:var(--text-sm);color:var(--ink-2)}
+.survey-desk .survey-inspector .findings-list article {align-items:start;column-gap:12px}
+.survey-desk .finding-symbol {color:var(--lacquer);margin:2px auto 0}
+.survey-desk .finding-copy h3 {font-size:17px}
+.survey-desk .finding-copy {gap:6px}
+.survey-desk .finding-copy p {overflow-wrap:anywhere}
+.survey-desk .findings-list p.waiting {color:var(--ink-2);font-size:var(--text-sm)}
+.survey-desk .analysis-actions small {color:var(--ink-2)}
+.survey-desk .elapsed {color:var(--ink-2);font-size:var(--text-sm);font-variant-numeric:tabular-nums}
+.survey-desk .stop-observation {color:var(--ink);border-color:var(--line-2);white-space:nowrap}
+.survey-desk .card-tools {gap:6px}
+.survey-desk .card-tools button,.survey-desk .region-card-actions button {padding-inline:5px;color:var(--ink-2)}
+.survey-desk .card-tools button:last-child:not(:only-child):hover,
+.survey-desk .region-card-actions button[aria-label="清除这张观察卡"]:hover {color:var(--cinnabar-ink)}
+.survey-desk .region-cards-head h3 small {color:var(--ink-2);font:400 var(--text-sm) var(--sans)}
+.survey-desk .region-card-shell.chosen {box-shadow:inset 3px 0 0 var(--lacquer)}
+.survey-desk .region-card-body>.fold>summary {font-size:var(--text-sm)}
+.survey-desk .region-card-body>.repair-panel>div:first-child button {width:100%}
+
+@media (min-width:961px) {
+  .survey-desk .desk-records:empty {display:none}
+  .survey-desk .survey-inspector .analysis-actions {gap:10px;padding-top:14px}
+  .survey-desk .survey-inspector .region-cards {padding:14px 16px;gap:10px}
+  .survey-desk .region-card-body>.fold>summary {padding-block:10px}
+}
+@media (max-width:960px) {
+  .app-main .page.survey-desk {padding-block:12px}
+  .survey-desk .desk-grid.has-photo {gap:12px}
+  .survey-desk .desk-grid.has-photo .photo-stage {min-height:0;padding:8px}
+  .survey-desk .region-studio {--photo-height:clamp(220px,45svh,460px)}
+  .survey-desk .detail-viewport {min-height:0}
+  .survey-desk .photo-sheet .sheet-head {gap:6px;padding:8px 12px}
+  .survey-desk .photo-sheet .sheet-head .row {gap:8px}
+  .survey-desk .photo-sheet .sheet-head button {padding-inline:9px;min-height:44px}
+  .survey-desk .region-toolbar button {min-height:44px}
+  .survey-desk .photo-foot {padding:8px 12px}
+  .survey-desk .photo-meta {flex-wrap:nowrap;gap:6px}
+  .survey-desk .survey-inspector,.survey-desk .desk-records-inner {gap:10px}
+  .survey-desk .survey-inspector .report-intro {gap:8px;padding:10px 12px}
+  .survey-desk .report-intro h3 {font-size:17px}
+  .survey-desk .report-panel:not(:has(.report-body)) .report-intro small {display:none}
+  .survey-desk .survey-inspector .region-cards {gap:10px;padding:12px}
+  .survey-desk .region-cards-head {gap:6px}
+  .survey-desk .survey-inspector .findings-list article {padding-block:10px;column-gap:6px}
+  .survey-desk .survey-inspector .findings .sheet-head {padding-block:10px}
+  .survey-desk .finding-copy {gap:3px}
+  .survey-desk .analysis-actions {gap:8px;padding-top:10px}
+  .survey-desk .survey-rail .stop-observation {width:100%;margin-top:6px}
+}
+
+.survey-desk .findings-toggle,
+.survey-desk:not(:has(.region-cards,.region-editor)) .survey-rail .stop-observation {display:none}
+@media (max-width:600px) {
+  .survey-desk .survey-inspector .findings {padding:0 12px 12px}
+  .survey-desk .survey-inspector .findings .sheet-head {gap:6px;padding-block:4px;min-height:52px}
+  .survey-desk .findings .sheet-head :is(h2,small) {white-space:nowrap}
+  .survey-desk .findings .sheet-head h2 {font-size:17px}
+  .survey-desk .findings .sheet-head small {font-size:12px}
+  .survey-desk .findings-toggle {
+    display:inline-flex;align-items:center;gap:2px;min-height:44px;
+    margin-right:auto;color:var(--lacquer);font-size:13px;
+  }
+  .survey-desk .findings-toggle[aria-expanded=true] svg {transform:rotate(180deg)}
+  .survey-desk .findings-list[data-expanded=false] {display:none}
+  .survey-desk .survey-inspector .analysis-actions {padding-top:8px;gap:6px;border-top:none}
+  .survey-desk .analysis-actions button {min-height:44px}
+  .survey-desk .survey-inspector .report-intro button {font-size:14px;padding-inline:8px}
+  .survey-desk .region-cards-head h3 {font-size:17px;gap:6px}
+  .survey-desk .card-tools {gap:4px}
+  .survey-desk .card-tools button {padding-inline:3px}
+}
+
+/* Keep controls outside the photograph's unpadded coordinate plane. */
+.survey-desk .photo-sheet,.survey-desk .findings,.survey-desk .survey-inspector {
+  border-radius:var(--r-lg);box-shadow:none;
+}
+.survey-desk .photo-heading {flex-wrap:nowrap;gap:var(--space-2)}
+.survey-desk .photo-heading h2 {font-size:var(--text-md);white-space:nowrap}
+.survey-desk .photo-tools {margin-inline-start:auto}
+.survey-desk .region-toolbar,.survey-desk .photo-options .row {flex-wrap:nowrap;gap:var(--space-2)}
+.survey-desk .photo-heading button {min-height:36px;white-space:nowrap;font-size:var(--text-caption)}
+.survey-desk .photo-heading button:not([aria-pressed=true]){
+  border-color:transparent;background:var(--choice-track);box-shadow:none;color:var(--button-fg);
+}
+@media(hover:hover) and (pointer:fine){
+  .survey-desk .photo-heading button:enabled:not([aria-pressed=true]):hover{background:var(--action-soft);color:var(--action)}
+}
+@media(pointer:coarse){
+  .survey-desk .photo-heading button.small{min-width:44px;min-height:44px}
+}
+.survey-desk .photo-heading .region-toolbar button[aria-pressed=true] {
+  color:var(--on-action);background:var(--action);border-color:var(--action);
+}
+.photo-options {position:relative;z-index:2}
+.survey-desk .photo-sheet:has(.photo-more[aria-expanded=true]) {overflow:visible}
+.photo-more,.photo-options .file-details {display:none}
+.survey-desk .photo-sheet .photo-foot {justify-content:flex-end;gap:var(--space-3)}
+.sweep-note,.effect-caption {font-size:var(--text-caption);color:var(--ink-2);white-space:nowrap}
+.sweep-note {display:inline-flex;align-items:center;gap:var(--space-1);margin-inline-end:auto;color:var(--action)}
+@container print (max-width:660px) {
+  .photo-options .photo-more {display:inline-flex;min-width:36px;padding-inline:var(--space-2)}
+  .photo-options .row[data-expanded=false] {display:none}
+  .survey-desk .photo-options .row[data-expanded=true] {
+    position:absolute;right:0;top:calc(100% + var(--space-1));padding:var(--space-2);
+    max-height:clamp(140px,calc(100svh - 404px),230px);overflow:auto;
+    min-width:142px;background:var(--paper-solid);box-shadow:var(--shadow-lg);
+    display:grid;gap:var(--space-1);border:1px solid var(--line);border-radius:var(--r-lg);
+  }
+  .photo-options .row button {width:100%;min-height:40px}
+  .photo-options .file-details {
+    display:block;width:176px;max-height:4.65em;overflow:auto;overflow-wrap:anywhere;
+    padding-inline:var(--space-1);color:var(--ink-2);font-size:var(--text-xs);line-height:1.55;
+  }
+}
+@container print (max-width:430px) {
+  .survey-desk .photo-heading h2 svg,.survey-desk .photo-heading .region-toolbar svg {display:none}
+  .survey-desk .photo-heading h2{font-size:var(--text-base)}
+  .survey-desk .region-toolbar{gap:var(--space-1)}
+  .survey-desk .photo-sheet .photo-heading {padding-inline:var(--space-2)}
+  .survey-desk .photo-foot:has(.sweep-note) .effect-caption {display:none}
+  .survey-desk .photo-sheet .photo-foot {gap:var(--space-1);justify-content:space-between;padding-inline:var(--space-2)}
+  .survey-desk .photo-foot .photo-effects .effect-option {padding-inline:var(--space-2);font-size:var(--text-xs)}
+  .sweep-note {font-size:var(--text-xs)}
+}
+@container print (max-width:335px) {
+  .survey-desk .photo-sheet .photo-heading button {padding-inline:var(--space-1)}
+  .survey-desk .photo-foot svg {display:none}
+}
+
+/* Compact observation preview and real request state. */
+.survey-desk .findings .finding-copy h3 {font:600 var(--text-base)/1.45 var(--sans)}
+.survey-desk .findings-list:not(:has(.filled),[aria-busy=true]) {
+  grid-template-columns:repeat(3,minmax(0,1fr));padding-block:var(--space-4);
+}
+.survey-desk .findings-list:not(:has(.filled),[aria-busy=true]) article {
+  grid-template-columns:1fr;justify-items:center;align-content:start;text-align:center;
+  padding:var(--space-2) var(--space-1);border:0;gap:var(--space-2);
+}
+.survey-desk .findings-list:not(:has(.filled),[aria-busy=true]) article+article {border-inline-start:1px solid var(--line)}
+.survey-desk .findings-list:not(:has(.filled),[aria-busy=true]) h3 {font-size:var(--text-sm)}
+.survey-desk .findings-list p.waiting {font-size:var(--text-caption)}
+.observation-head {display:contents}
+.observation-submit {display:grid;gap:var(--space-3)}
+.observation-cost {
+  display:flex;align-items:flex-start;gap:var(--space-2);font-size:var(--text-caption);line-height:1.55;
+  color:var(--ink-2);padding:var(--space-3);background:var(--action-soft);border-radius:var(--r-md);
+}
+.observation-cost svg {flex:none;color:var(--action);margin-top:2px}
+.observation-cost span {display:block;margin-top:var(--space-1)}
+.observation-cost a {color:var(--action);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.crop-guide:empty {display:none}
+.crop-guide .bare {
+  display:flex;width:100%;text-align:left;align-items:center;gap:var(--space-3);margin-top:var(--space-4);
+  border-top:1px solid var(--line);padding-top:var(--space-4);color:var(--action);font-size:var(--text-sm);font-weight:600;
+}
+.crop-guide .bare:hover {color:var(--action-hover)}
+.crop-guide .bare>svg {margin-left:auto}
+.crop-guide small {display:block;margin-top:var(--space-1);font-weight:400;color:var(--ink-2);font-size:var(--text-xs)}
+.crop-preview {position:relative;display:block;width:84px;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-md);flex:none}
+.crop-preview img {display:block;width:100%;height:100%;object-fit:cover}
+.crop-preview::after {content:"";position:absolute;inset:16% 22% 28% 30%;border:1px dashed white;box-shadow:0 0 0 60px #0c201f66}
+.survey-desk .bare.stop-observation {
+  min-height:32px;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);
+  background:none;font-size:var(--text-caption);color:var(--ink-2);padding-inline:var(--space-2);
+}
+.survey-desk .survey-rail .bare.stop-observation {grid-column:1/-1;justify-self:end;width:auto;margin:0}
+.survey-desk .bare.stop-observation:hover {color:var(--danger);background:var(--cinnabar-soft)}
+.observation-wait {display:grid;gap:var(--space-2);padding:var(--space-4) 0 var(--space-3)}
+.observation-wait ol {display:flex;align-items:center;gap:var(--space-2);list-style:none}
+.observation-wait li {display:flex;flex:1;align-items:center;white-space:nowrap;gap:var(--space-1);color:var(--ink-2);font-size:var(--text-caption)}
+.observation-wait li:first-child {color:var(--success)}
+.observation-wait li:last-child {flex:none}
+.observation-wait li:not(:last-child)::after {content:"";flex:1;background:var(--line-2);height:1px}
+.observation-wait li[aria-current]{font-weight:600;color:var(--action)}
+.observation-wait progress {width:100%;height:4px;border:0;appearance:none;background:var(--line);border-radius:4px}
+.observation-wait progress::-webkit-progress-bar {background:transparent}
+.finding-skeleton {display:grid;gap:var(--space-2);padding-block:var(--space-1)}
+.finding-skeleton i {display:block;height:10px;background:var(--paper-2);border-radius:4px}
+.finding-skeleton i:last-child {width:68%}
+@keyframes observation-pending {from{background-position:160% 0}to{background-position:-60% 0}}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-power=low],[data-motion=off]) :is(.finding-skeleton i,.observation-wait progress) {
+    background:linear-gradient(100deg,var(--paper-2) 25%,var(--action-soft) 50%,var(--paper-2) 75%) 0 0/220% 100%;
+    animation:observation-pending 1.8s linear infinite;
+  }
+  html:not([data-power=low],[data-motion=off]) .observation-wait progress {
+    background-image:linear-gradient(100deg,var(--action-soft) 37%,var(--action) 50%,var(--action-soft) 63%);
+  }
+}
+/* The one-column desk keeps consent and its action together. On short screens
+   the active request and stop control occupy this same space while waiting. */
+@media(max-width:960px) {
+  .survey-desk:is([data-phase="0"],[data-phase="1"]):has(.observation-submit):not(:has(.filled)) {padding-bottom:140px}
+  .survey-desk:is([data-phase="0"],[data-phase="1"]) .findings:not(:has(.filled)) .observation-submit {
+    position:fixed;z-index:4;bottom:var(--bottom-nav-height);inset-inline:0;
+    padding:var(--space-2) var(--gutter) var(--space-3);gap:var(--space-2);
+    border-top:1px solid var(--line);background:var(--paper-solid);
+  }
+  .observation-cost {padding:0;background:none;gap:var(--space-1)}
+  .observation-cost span {margin:0}
+  .observation-cost svg {margin-top:1px}
+}
+@media(min-width:641px) and (max-width:960px) {
+  .survey-desk .region-studio {--photo-height:clamp(174px,calc(100svh - 476px),44svh)}
+  .survey-desk:is([data-phase="0"],[data-phase="1"]) .findings:not(:has(.filled)) .observation-submit {
+    grid-template-columns:minmax(0,1fr) minmax(184px,30%);align-items:center;
+    padding-block:var(--space-3);
+  }
+}
+@media(max-width:640px) {
+  .survey-desk .photo-sheet .photo-heading {padding-block:var(--space-1)}
+  .survey-desk .photo-sheet .photo-foot {padding-block:var(--space-1)}
+  .survey-desk .survey-inspector .findings:has([data-expanded=false]) {padding-block-end:var(--space-2)}
+  .survey-desk .survey-inspector .findings:has([data-expanded=false]) .sheet-head {padding-block:0;min-height:44px;border:0}
+  .survey-desk .findings:has([data-expanded=false]) .crop-guide .bare {margin-top:0}
+  .survey-desk .findings:has([data-expanded=false]) .crop-preview {width:56px}
+  .survey-desk .region-studio {--photo-height:clamp(150px,calc(100svh - 608px),40svh)}
+  .survey-desk .region-studio[data-portrait=true] {--photo-height:clamp(150px,calc(100svh - 480px),45svh)}
+  .survey-desk .survey-inspector .findings:not(:has(.filled)) .analysis-actions {padding-top:0;border:none}
+  .survey-desk .observation-wait {padding-top:var(--space-2)}
+  .survey-desk .observation-wait li {font-size:var(--text-xs)}
+  .survey-desk .observation-wait .elapsed {font-size:var(--text-caption)}
+  .survey-desk .crop-guide .bare {margin-top:var(--space-2);padding-top:var(--space-2)}
+  .survey-desk .crop-preview {width:64px}
+  .observation-cost {font-size:var(--text-xs)}
+}
+@media(max-width:640px) and (max-height:620px) {
+  .app-main .page.survey-desk {padding-top:var(--space-2)}
+  .survey-desk .survey-rail {margin-bottom:var(--space-2)}
+  /* The same guidance remains available when the step selector opens. */
+  .survey-desk[data-phase="1"] .workflow[data-expanded=false] p[data-locked=false] {
+    position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;padding:0;
+  }
+}
+@media(max-width:640px) and (max-height:688px), (min-width:641px) and (max-width:960px) and (max-height:950px) {
+  .survey-desk[data-phase="1"]:has(.findings[data-waiting=true]) {padding-bottom:120px}
+  .survey-desk[data-phase="1"] .findings[data-waiting=true] .observation-head {
+    display:block;position:fixed;z-index:4;bottom:var(--bottom-nav-height);inset-inline:0;
+    padding:0 var(--gutter) var(--space-3);
+    border-top:1px solid var(--line);background:var(--paper-solid);
+  }
+  .survey-desk[data-phase="1"] .findings[data-waiting=true] .observation-head .sheet-head {padding:0;min-height:44px;border:0}
+  .survey-desk[data-phase="1"] .observation-wait {padding:0;gap:var(--space-1)}
+  .survey-desk[data-phase="1"] .observation-wait .elapsed {position:absolute;top:12px;left:50%;transform:translateX(-50%)}
+  .survey-desk[data-phase="1"] .bare.stop-observation {min-height:44px}
+}
+@media(min-width:961px) and (max-height:640px) {
+  .survey-desk .survey-inspector .findings .sheet-head {padding-block:var(--space-2)}
+  .survey-desk .findings-list:not(:has(.filled),[aria-busy=true]) {padding-block:var(--space-2)}
+  .survey-desk .crop-guide .bare {margin-top:var(--space-2);padding-top:var(--space-2)}
+  .survey-desk .crop-preview {width:60px}
+}

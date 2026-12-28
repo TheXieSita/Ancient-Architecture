@@ -1,0 +1,108 @@
+/* Keep workbench navigation in the main shell. Each ledger pages its own snapshot. */
+.ac .ac-records.ac-register {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:clamp(14px,1.4vw,24px);
+  --entry:clamp(58px,7.5dvh,78px);
+  --inset:clamp(14px,1.35vw,22px);
+  --interval:clamp(10px,1.5dvh,18px);
+}
+.ac .ac-records.ac-access {grid-template-columns:minmax(0,1.09fr) minmax(0,1fr)}
+.ac .ac-records.ac-register>section {
+  display:flex; flex-direction:column; gap:var(--interval); padding:var(--inset);
+  font:400 14px/1.5 var(--sans); color:var(--ink-2);
+}
+.ac .ac-register-head,.ac .ac-turn,.ac .ac-register-line {display:flex; align-items:center; gap:12px}
+.ac .ac-register-head {justify-content:space-between; flex-wrap:wrap}
+.ac .ac-register-head h2 {font:650 clamp(18px,1.44vw,22px)/1.4 var(--serif)}
+.ac .ac-register-head h2 svg,.ac .ac-guide h3 svg {color:var(--pine)}
+.ac .ac-register-head h2 small {font-size:13px}
+.ac .ac-register-head button {padding-inline:12px}
+.ac .ac-register .bare {color:var(--ink); text-align:left; font:inherit; border:0; padding:0; background:none; min-width:0; cursor:pointer}
+.ac .ac-register .bare:hover {background:var(--soft); color:var(--pine)}
+.ac .ac-register .ac-record-switch {display:none}
+.ac .ac-roster {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(12px,1.6vw,28px)}
+.ac .ac-roster button.bare {
+  display:flex; justify-content:space-between; align-items:center; gap:5px;
+  min-height:clamp(44px,5.95dvh,61px); padding:4px 9px; border-top:1px solid var(--line);
+  font-weight:550; border-radius:0;
+}
+.ac .ac-roster button.bare[aria-pressed=true] {background:var(--soft); box-shadow:inset 3px 0 var(--pine); color:var(--pine)}
+.ac .ac-roster .ac-tag {font-size:12px; white-space:nowrap; flex:none; padding:3px 6px}
+.ac .ac-roster [aria-pressed=true] .ac-tag {background:var(--sheet)}
+.ac .ac-operator,.ac .ac-register .ac-guide {
+  padding-top:var(--interval); border-top:1px solid var(--line-2); margin-top:auto;
+}
+.ac .ac-operator {display:grid; gap:4px; overflow-wrap:anywhere}
+.ac .ac-operator h3,.ac .ac-guide h3 {font:600 17px/1.4 var(--serif)}
+.ac .ac-guide {display:grid; gap:8px; color:var(--ink-2); font:400 14px/1.5 var(--sans)}
+.ac .ac-register .ac-guide {gap:7px}
+.ac .ac-register .ac-guide-actions {gap:4px 12px}
+.ac .ac-register .ac-guide-actions button {padding-inline:10px}
+.ac .ac-register .ac-note {padding:12px 14px}
+.ac .ac-register .ac-note pre {font-size:13px; padding:7px 9px}
+.ac .ac-register-line {min-height:var(--entry); border-top:1px solid var(--line); flex-wrap:wrap; gap:0 10px}
+.ac .ac-register-line .ac-register-main {flex:1; display:grid; gap:2px; min-height:calc(var(--entry) - 2px); align-content:center}
+.ac .ac-register-line .ac-register-main strong,.ac .ac-register-line .ac-register-main small,
+.ac .ac-ledger button>span>:first-child {display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+.ac .ac-register-line .quiet {padding-inline:6px; font-size:13px}
+.ac .ac-register-line [role=alert] {flex-basis:100%}
+.ac .ac-register .ac-turn,.ac .ac-modal .ac-turn {border-top:1px solid var(--line); padding-top:6px; gap:4px}
+.ac .ac-turn small {margin-right:auto}
+.ac .ac-turn select {width:auto; font-size:13px; padding-inline:6px; font-variant-numeric:tabular-nums; cursor:pointer}
+.ac .ac-turn button {min-width:44px}
+.ac .ac-ledger-filter {
+  display:flex; align-items:center; flex-wrap:nowrap; gap:8px; font-size:13px;
+  color:var(--ink-2); white-space:nowrap; min-width:0;
+}
+.ac .ac-ledger-filter select {cursor:pointer; width:clamp(150px,17vw,280px); font-size:14px; text-overflow:ellipsis}
+.ac .ac-register section>.ac-timeline.ac-ledger {max-height:none; overflow:visible; padding:6px 0 0 6px}
+.ac .ac-register .ac-ledger li {padding:0 0 0 13px}
+.ac .ac-register .ac-ledger li::before {top:17px}
+.ac .ac-register .ac-ledger li::after {top:13px}
+.ac .ac-ledger button.bare {display:grid; align-content:center; gap:2px; min-height:var(--entry); padding-inline:8px; width:100%}
+.ac .ac-ledger button>span {display:flex; align-items:center; justify-content:space-between; gap:6px; color:var(--ink-2)}
+.ac .ac-ledger button>span>:last-child {flex:none}
+.ac .ac-ledger button>span>:only-child {flex:1}
+.ac .ac-ledger button time,.ac .ac-ledger button small {font-variant-numeric:tabular-nums}
+.ac dialog.modal.ac-modal.ac-permissions {width:min(770px,calc(100% - 24px))}
+.ac .ac-permissions .ac-stack {gap:12px; font:400 14px/1.5 var(--sans)}
+.ac .ac-permissions fieldset {min-width:0; padding:6px 12px; border:1px solid var(--line-2); border-radius:var(--r-md)}
+.ac .ac-permissions .ac-privileges {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px}
+.ac .ac-permissions .ac-check {min-height:40px; gap:8px}
+.ac .ac-permissions .ac-note {padding:10px 12px}
+.ac .ac-permissions .ac-fields label {flex-basis:170px}
+@media(max-width:1100px) {
+  .ac .ac-roster {column-gap:8px}
+  .ac .ac-roster button.bare {font-size:13px; padding-inline:6px}
+  .ac .ac-register .ac-guide-actions {gap:2px 8px}
+  .ac .ac-register .ac-guide-actions button {padding-inline:7px}
+}
+@media(max-width:959px) {
+  .ac .ac-records.ac-register {grid-template-columns:minmax(0,1fr); gap:10px}
+  .ac .ac-register .ac-record-switch {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+  .ac .ac-records.ac-register>section[data-shown=false] {display:none}
+}
+@media(max-width:599px) {
+  .ac .ac-register-head {gap:6px}
+  .ac .ac-register-head h2 {font-size:16px; gap:5px}
+  .ac .ac-register-head h2 small {font-size:12px}
+  .ac .ac-register-head button {font-size:13px; padding-inline:8px}
+  .ac .ac-register-head button svg {display:none}
+  .ac .ac-register-line {gap:0 5px}
+  .ac .ac-register-line .ac-tag {padding:2px 4px; font-size:12px}
+  .ac .ac-roster,.ac .ac-permissions .ac-privileges {grid-template-columns:minmax(0,1fr)}
+  .ac .ac-ledger-filter,.ac .ac-ledger-filter select {width:100%}
+  .ac .ac-ledger button.bare {padding-inline:2px}
+  .ac .ac-turn button {min-width:36px}
+  .ac .ac-turn small {font-size:12px}
+  .ac .ac-register .ac-note pre {font-size:12px}
+  .ac .ac-permissions .ac-stack {gap:8px; font-size:13px}
+  .ac .ac-permissions .ac-check {min-height:44px}
+  .ac .ac-permissions .ac-fields {display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px}
+  .ac .ac-permissions .ac-fields label {font-size:13px}
+  .ac .ac-permissions .ac-fields input {padding-inline:7px;font-size:14px}
+  .ac .ac-permissions .modal-head {padding-block:6px}
+  .ac .ac-permissions .modal-body {padding-block:10px}
+  .ac .ac-permissions .ac-note {padding:7px 10px}
+}

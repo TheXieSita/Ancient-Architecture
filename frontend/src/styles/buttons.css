@@ -1,0 +1,206 @@
+/* ============================================================
+   工作台按钮。主操作用墨青色，辅助操作用轻底色，文字动作不投影。
+   ============================================================ */
+:where(button:not(.bare), .btn, a[role='button'], input[type='submit'], input[type='button']) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--control);
+  padding: 8px 16px;
+  border: 1px solid var(--action-edge);
+  border-radius: var(--r-md);
+  background: var(--action-paper);
+  color: var(--button-fg);
+  font-family: var(--sans);
+  font-weight: 520;
+  font-size: 14px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--press-depth);
+  touch-action: manipulation;
+  transition:
+    background-color var(--press),
+    color var(--press),
+    border-color var(--press),
+    box-shadow var(--press),
+    scale 155ms cubic-bezier(.22,.75,.2,1);
+}
+:where(button, .btn) > svg {
+  flex: none;
+  stroke-width: 1.7;
+  transition: transform var(--press);
+}
+:where(button:not(.bare), .btn, a[role='button'], input[type='submit'], input[type='button']):hover:where(
+    :not(:disabled)
+  ) {
+  background: var(--action-paper-hover);
+  color: var(--button-fg);
+  border-color: var(--line-2);
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion=off]):not([data-power=low]) :where(button:not(.bare), .btn, a[role=button], input[type=submit], input[type=button]):active:not(:disabled) {
+    scale: .976;
+    transition-duration: 75ms;
+    transition-timing-function: ease-out;
+  }
+}
+
+.primary,
+:where(button:not(.bare))[aria-pressed='true'],
+.btn.primary {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--action-fg);
+  box-shadow: var(--primary-depth);
+}
+.primary:hover:not(:disabled),
+:where(button:not(.bare))[aria-pressed='true']:hover:not(:disabled),
+.btn.primary:hover {
+  background: var(--action-hover);
+  color: var(--action-fg);
+  border-color: var(--action-hover);
+}
+.secondary {
+  background: var(--action-paper);
+  border-color: var(--action-edge);
+}
+.outline {
+  background: transparent;
+  border-color: var(--line-2);
+  box-shadow: none;
+}
+.accent {
+  background: var(--action);
+  color: var(--on-action);
+  border-color: transparent;
+}
+.accent:hover:not(:disabled) {
+  background: var(--action-hover);
+  color: var(--on-action);
+}
+.quiet,
+.ghost,
+.text-action {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding-inline: 10px;
+}
+.text-action {
+  padding-inline: 3px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:is(button, .btn):is(.danger, [data-state='error']) {
+  background: var(--cinnabar-soft);
+  color: var(--cinnabar-ink);
+  border-color: var(--cinnabar-border);
+}
+:is(button, .btn):is(.danger, [data-state='error']):hover:not(:disabled) {
+  background: var(--cinnabar-fill);
+  color: #fffaf5;
+  border-color: var(--cinnabar-fill);
+}
+:is(button, .btn)[data-state='success'] {
+  background: var(--malachite-soft);
+  color: var(--malachite-ink);
+  border-color: var(--malachite-border);
+}
+
+.small {
+  min-height: var(--control-small);
+  padding: 5px 12px;
+  font-size: 13px;
+  border-radius: var(--r-md);
+}
+.block {
+  width: 100%;
+}
+.bare {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
+  box-shadow: none;
+}
+button:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.56;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+button.primary:disabled,
+.btn.primary[aria-disabled='true'] {
+  background: var(--choice-track);
+  border-color: transparent;
+  color: var(--choice-disabled);
+  opacity: 1;
+  box-shadow: none;
+}
+button[aria-busy='true'] {
+  cursor: progress;
+  opacity: 1;
+}
+button[aria-busy='true']:not(:has(.spin))::before {
+  content: '';
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+}
+.icon-action {
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-grid;
+  place-items: center;
+}
+.icon-action:hover:not(:disabled) {
+  color: var(--button-fg);
+  background: var(--action-paper-hover);
+}
+button:has(> svg:only-child):where(.quiet) {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+:where(button, .btn, summary):focus-visible {
+  outline: 2.5px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-halo);
+}
+
+@media (pointer: coarse), (max-width: 768px) {
+  :where(button:not(.bare), .btn),
+  .small {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button[aria-busy='true']::before,
+  .spin {
+    animation: none;
+  }
+  :where(button, .btn):active:not(:disabled) {
+    transform: none;
+  }
+}

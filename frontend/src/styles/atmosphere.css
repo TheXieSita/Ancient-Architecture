@@ -1,0 +1,90 @@
+/* ============================================================
+   各页山水背景。画面与文字底色分开，昼夜切换保留景物细节。
+   ============================================================ */
+.atmo-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  contain: strict;
+}
+
+.atmo-paintings {
+  position: absolute;
+  inset: 0;
+}
+
+.atmo-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.atmo-scene.active {
+  opacity: 1;
+}
+.atmo-scene + .atmo-scene.active {
+  animation: revealScenery 520ms ease-out;
+}
+@keyframes revealScenery {
+  from { opacity: 0; transform: scale(1.018); }
+}
+.atmo-scene:has(+ .active) { animation: leaveScenery 520ms ease-out; }
+@keyframes leaveScenery {
+  0%, 60% { opacity: 1; }
+  to { opacity: 0; }
+}
+.atmo-mist {
+  position: absolute;
+  inset: 0;
+}
+[data-weather="clear"]:not([data-time="night"]) > .atmo-mist {
+  background: radial-gradient(ellipse at 75% 0%, #fff7ca66, transparent 40%);
+}
+[data-weather="cloud"] > .atmo-mist {
+  background: linear-gradient(180deg, #23364c38, #5b778f20 56%, transparent);
+}
+[data-weather="mist"] > .atmo-mist {
+  background: linear-gradient(180deg, transparent, #d9e9ee40 66%, transparent);
+}
+[data-weather="rain"] > .atmo-mist {
+  background: linear-gradient(165deg, #3657693d, transparent 65%);
+}
+[data-weather="snow"] > .atmo-mist {
+  background: linear-gradient(180deg, #58738c35, transparent 72%, #e4f3ff4d);
+}
+
+.atmo-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #f6f5f121, transparent 55%, #f6f5f111);
+}
+.atmo-root[data-time="night"] .atmo-wash { background: none; }
+
+.atmo-weather-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* 大图已绘制同一天气，隐藏底层画布并由 ResizeObserver 停止其逐帧绘制。 */
+.app-layout:has(.scenery-preview[open]) > .atmo-root .atmo-weather-canvas {
+  display: none;
+}
+
+/* 暗场步骤条与局部微调 */
+html[data-time="night"] .steps li[aria-current="step"] {
+  background: var(--paper-elevated);
+  color: var(--ink);
+  border-color: var(--line-2);
+}
+html[data-time="night"] :where(.viewer-stage) {
+  background: #171817;
+}
+
+html[data-motion=off] :is(.atmo-root, .folio) * { animation: none !important; transition: none !important; }

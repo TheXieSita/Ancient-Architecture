@@ -1,0 +1,67 @@
+/* Loaded only by the one-file lesson. The app continues to own the five chapter layouts. */
+.lesson-app{--mast-height:60px;--bottom-nav-height:0px}
+.lesson-app .lesson-mast{display:flex;align-items:center;justify-content:space-between;padding-inline:var(--gutter)}
+.lesson-mast .sidebar-brand{display:inline-flex;align-items:center;flex:none}
+.lesson-mast .seal svg{display:block;width:100%;height:100%}
+.lesson-mast .offline-tag{font-weight:600;color:var(--action);font-size:15px;letter-spacing:.08em}
+.lesson-app :is(.lesson-archive,.lesson-extra,.lesson-record){line-height:1.7;overflow-wrap:anywhere}
+.lesson-app :is(.lesson-archive,.lesson-receipt) summary{cursor:pointer;color:var(--action);font-weight:600}
+.lesson-archive .modal-body{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.lesson-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lesson-files section{display:grid;gap:8px;justify-items:start;align-content:start;padding:14px;border:1px solid var(--line);border-radius:var(--r-md)}
+.lesson-files :is(h3,.btn){font-size:15px}
+.lesson-archive code{font-size:12px;overflow-wrap:anywhere;color:var(--ink-2)}
+.lesson-archive .lesson-call button{display:flex;width:100%;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;text-align:left;min-height:46px}
+.lesson-archive .lesson-call p{margin-top:8px}
+.lesson-archive .lesson-failed{color:var(--cinnabar)}
+.lesson-archive summary{padding:9px 0}
+.lesson-extra{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.lesson-extra>div,.lesson-record{display:grid;align-content:start;gap:12px;min-width:0}
+.lesson-extra figure img{width:100%;border-radius:var(--r-sm)}
+.lesson-extra figcaption{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;padding-block:8px;color:var(--ink-2)}
+.lesson-extra blockquote{margin:0;padding:9px 14px;background:var(--gamboge-soft);border-left:3px solid var(--gamboge-ink)}
+.lesson-answer>button{justify-self:start}
+.lesson-receipt{display:block}
+.lesson-receipt summary{min-height:44px;padding-block:8px}
+.lesson-record section{display:grid;grid-template-columns:minmax(140px,18%) 1fr;gap:18px;padding-block:14px;border-top:1px solid var(--line)}
+.lesson-record section img{display:block;width:100%;max-height:120px;object-fit:contain;background:var(--case-tint)}
+.lesson-record section h3{font-size:17px}
+.lesson-record section h3 span{font-family:var(--sans);font-size:14px;color:var(--ink-2)}
+.lesson-record-actions{display:flex;gap:10px;flex-wrap:wrap}
+.lesson-paper-note,.lesson-print,.lesson-paper-questions{display:none}
+@media (max-width:760px) {
+  .lesson-app{--mast-height:54px}
+  .lesson-mast .offline-tag{font-size:14px}
+  .lesson-files,.lesson-extra{grid-template-columns:minmax(0,1fr)}
+  .lesson-record section{gap:10px;grid-template-columns:1fr}
+  .lesson-record section img{max-width:200px}
+  .lesson-archive .modal-body{padding:14px}
+  .lesson-app .lesson-files .btn{padding-inline:8px;font-size:14px;min-height:44px}
+  .lesson-app .case-title h1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .lesson-app .case-subtitle{margin-top:0}
+  .lesson-app .case-title .case-context{column-gap:10px}
+  .lesson-app .case-title .case-context:has(button){display:grid;grid-template-columns:1fr max-content;flex:1 0 100%;row-gap:0}
+  .lesson-app .case-context button{grid-column:2;grid-row:1 / 3}
+}
+@media(max-width:370px){
+  .lesson-mast .sidebar-brand{gap:6px}
+  .lesson-mast .brand-name{font-size:16px}
+  .lesson-mast .offline-tag{font-size:13px;letter-spacing:0}
+  .lesson-app .case-title .case-context{column-gap:4px}
+  .lesson-app .case-title .case-context>span{gap:3px}
+}
+@media print{
+  @page{size:A4;margin:15mm}
+  html,body,#root,.lesson-app{height:auto;min-height:0;display:block;background:white!important;font:11pt/1.65 "Microsoft YaHei",sans-serif}
+  .lesson-app:has(.lesson-print) :is(.lesson-mast,.app-main),.lesson-record-actions,.lesson-record small,.lesson-screen-note{display:none!important}
+  .lesson-print,.lesson-paper-note,.lesson-paper-questions{display:block}
+  .lesson-print h2{font:700 19pt/1.5 SimSun,serif;border-bottom:2pt solid #235e56;padding-bottom:8pt}
+  .lesson-print h2::before{display:block;font-size:11pt;content:"古建修缮局　/　教学练习　/　R-01"}
+  .lesson-print .lesson-record section{grid-template-columns:45mm 1fr;break-inside:avoid;gap:6mm}
+  .lesson-print .lesson-record {display:grid;gap:4mm}
+  .lesson-print .lesson-paper-note{font-size:9pt;color:var(--ink-2)}
+  .lesson-paper-questions h3{font:700 13pt/1.6 SimSun,serif;color:var(--action);padding-top:3mm;border-top:1pt solid #235e56}
+  .lesson-paper-questions blockquote{margin:2mm 0;padding-left:4mm;border-left:2pt solid #877248}
+  .lesson-paper-questions p{margin-top:3mm}
+  .lesson-paper-questions>div{height:10mm;border-bottom:1px solid #91a39e}
+}

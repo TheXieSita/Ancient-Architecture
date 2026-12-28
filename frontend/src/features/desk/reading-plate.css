@@ -1,0 +1,322 @@
+/* Both studies sit in the same opening. The active plate never displaces the title. */
+.welcome-scene {isolation:isolate; overflow:clip}
+.reading-plate {
+  --rp-ivory:#fbf8ed;
+  --rp-ink:#1e514c;
+  --rp-copper:#af793b;
+  --rp-width:min(50%,calc(var(--hero-h) * 1.55));
+  --tool-h:clamp(18px,3.5dvh,40px);
+  --frame-gap:60px;
+  position:absolute;
+  margin:0;
+  bottom:0;
+  left:calc(69% - var(--rp-width) / 2);
+  width:var(--rp-width);
+  height:var(--hero-h);
+  isolation:isolate;
+  color:var(--rp-ink);
+  display:flex;
+  flex-direction:column;
+}
+.reading-plate::before,.reading-plate::after {
+  content:"";
+  position:absolute;
+  inset:-15% -21% -20%;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(ellipse, #f7f5eade 12%, #f5f7eee3 48%, transparent 71%);
+}
+.reading-plate::after {
+  inset:0 -7%;
+  background:linear-gradient(90deg, #21584a12 1px,transparent 1px),
+             linear-gradient(#21584a12 1px,transparent 1px);
+  background-size:6% auto,auto 11%;
+  mask-image:radial-gradient(ellipse,black 29%,transparent 73%);
+}
+.rp-stage {
+  position:relative;
+  aspect-ratio:1080/662;
+  width:min(100%,calc((var(--hero-h) - var(--tool-h)) * 1.625));
+  margin:auto;
+  --reveal:55%;
+  user-select:none;
+}
+.rp-stage>svg,.rp-photo,.rp-photo svg,.rp-stage input,.rp-bar {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.rp-drawing {filter:drop-shadow(0 9px 12px #1d392b19)}
+.rp-photo {clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+.rp-photo[data-ready=false]{opacity:0}
+.rp-labels {color:#173934;filter:drop-shadow(0 1px 3px #fffff5)}
+.rp-labels text {paint-order:stroke;stroke:#f1f4eacf;stroke-width:6px;stroke-linejoin:round}
+.rp-stage input[type=range] {
+  margin:0;
+  padding:0;
+  border:none;
+  opacity:0;
+  cursor:ew-resize;
+  pointer-events:auto;
+  touch-action:pan-y;
+}
+.rp-stage input::-webkit-slider-thumb {width:1px;height:100%}
+.rp-bar {
+  display:grid;
+  justify-items:center;
+  align-items:end;
+  transform:translateX(calc(var(--reveal) - 50%));
+}
+.rp-bar::before {
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:linear-gradient(transparent,#ffdd81 10%,#fff4b8 50%,#ffe39b 92%, transparent);
+  box-shadow:0 0 3px #e39322,0 0 10px #ef9d1d,0 0 23px 3px #f6be5099;
+  mask-image:linear-gradient(transparent,#000 14%,#000 91%,transparent);
+}
+.rp-bar>svg {
+  position:relative;
+  width:34px;
+  height:34px;
+  padding:6px;
+  margin-bottom:9%;
+  border-radius:50%;
+  background:#fff8e5;
+  border:1px solid #c4954f;
+  box-shadow:0 3px 12px #2a190e36,0 0 8px 2px #ffd88499;
+  color:#754414;
+}
+.rp-stage:has(input:is(:hover,:focus-visible)) .rp-bar>svg {outline:2px solid var(--focus-ring);outline-offset:3px}
+/* The camera frames the current scenery. The photograph itself remains on disk
+   until the user chooses one. There is no simulated analysis or camera feed. */
+.reading-plate[data-effect=camera]::before,.reading-plate[data-effect=camera]::after {content:none}
+.reading-plate :is(.rp-stage,.camera-frame)[inert] {visibility:hidden;pointer-events:none}
+.reading-plate .camera-frame {
+  position:absolute;inset:var(--tool-h) 0 0;
+  margin:0 0 var(--frame-gap);
+  min-height:0;min-width:0;
+  display:grid;place-items:center;
+  isolation:isolate;
+  color:#fffdf0;
+  border-radius:3px;
+  background:linear-gradient(#203d380d,#1a342f1a);
+  outline:1px solid #fffefa70;
+  outline-offset:-1px;
+}
+.camera-frame::before,.observation-corners {
+  --corner:clamp(18px,2vw,34px);
+  --bar:linear-gradient(#fffef1,#fffef1);
+  position:absolute;
+  pointer-events:none;
+  inset:0;
+  background:
+    var(--bar) left top, var(--bar) right top, var(--bar) right bottom, var(--bar) left bottom,
+    var(--bar) left top, var(--bar) right top, var(--bar) right bottom, var(--bar) left bottom;
+  background-size:var(--corner) 2px,var(--corner) 2px,var(--corner) 2px,var(--corner) 2px,
+      2px var(--corner),2px var(--corner),2px var(--corner),2px var(--corner);
+  background-repeat:no-repeat;
+  filter:drop-shadow(0 1px 2px #102b2b9c);
+}
+.camera-frame::before {content:""}
+.camera-frame::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 33.15%,#fffef149 33.15% 33.33%,transparent 33.33% 66.66%,#fffef149 66.66% 66.84%,transparent 66.84%),
+    linear-gradient(transparent calc(33.33% - 1px),#fffef149 calc(33.33% - 1px) 33.33%,transparent 33.33% calc(66.66% - 1px),#fffef149 calc(66.66% - 1px) 66.66%,transparent 66.66%);
+}
+.camera-frame .camera-focus {
+  display:grid;place-items:center;
+  width:100%;height:100%;
+  background:radial-gradient(circle at center,#f8f9eeb8 0,#f9f6e88c 40px, transparent 104px);
+}
+.camera-frame .reticle {
+  width:58px;height:56px;margin:0;color:#183f3b;
+  filter:drop-shadow(0 1px 2px #fffdeeab);
+}
+.camera-frame .reticle .corner {width:14px;height:14px;border-color:currentColor}
+.camera-frame .reticle :is(.tl,.tr) {border-top-width:2px}
+.camera-frame .reticle :is(.bl,.br) {border-bottom-width:2px}
+.camera-frame .reticle :is(.tl,.bl) {border-left-width:2px}
+.camera-frame .reticle :is(.tr,.br) {border-right-width:2px}
+.camera-frame .reticle svg {width:30px;height:30px;stroke-width:1.3}
+.camera-frame:focus-visible {outline:3px solid var(--focus-ring);outline-offset:5px}
+.camera-frame:hover .reticle {color:var(--lacquer)}
+.camera-sweep {
+  position:absolute;inset:0;pointer-events:none;
+  transform:translate3d(0,-45%,0);
+  background:linear-gradient(90deg,transparent 0%,#f9dc8b 14%,#fff4bf 48%,#ffefb9 52%,#f9dc8b 86%,transparent) center/100% 2px no-repeat;
+  filter:drop-shadow(0 0 4px #a46a13) drop-shadow(0 0 10px #fff7bc);
+}
+/* f19a5f4 used a 3s sweep from 5 to 94 percent. Transform, never change image geometry. */
+@keyframes aperture-scan {
+  from {transform:translate3d(0,-45%,0)}
+  to {transform:translate3d(0,44%,0)}
+}
+.reading-plate figcaption {
+  position:absolute;
+  top:calc(var(--tool-h) + 8%);
+  left:3%;
+  color:#183c36;
+  text-shadow:0 0 5px #fffff6,0 0 10px #fffff6;
+  font:500 clamp(12px,.92vw,16px)/1.5 var(--sans);
+  letter-spacing:.05em;
+  max-width:9em;
+  pointer-events:none;
+}
+.reading-plate figcaption b {display:block;font:600 clamp(16px,1.22vw,20px)/1.55 var(--serif);letter-spacing:.1em}
+.study-settings {position:absolute;z-index:2;right:0;bottom:var(--space-3)}
+.study-settings .study-trigger {
+  min-height:36px;padding-inline:var(--space-3);gap:var(--space-2);
+  font:500 var(--text-sm)/1 var(--sans);color:var(--ink);
+  background:color-mix(in srgb,var(--paper-solid) 94%,transparent);border-color:var(--line);
+}
+.study-settings .study-trigger[aria-expanded=true]{background:var(--action);color:var(--on-action)}
+.study-tools:not([hidden]) {
+  position:absolute;bottom:calc(100% + var(--space-2));right:0;
+  display:grid;gap:var(--space-2);width:min(274px,calc(100vw - var(--gutter) * 2));
+  padding:var(--space-3);background:var(--paper-solid);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-lg);color:var(--ink);
+}
+.study-controls {display:flex;gap:var(--space-2);align-items:center}
+.study-tools .scape-control button {min-height:40px;padding-inline:var(--space-2)}
+.study-tools .scape-control span {font-size:var(--text-sm)}
+.photo-effects,.study-motion {
+  display:flex;align-items:center;flex:none;
+  background:color-mix(in srgb,var(--paper-solid) 88%,transparent);
+  border:1px solid color-mix(in srgb,var(--lacquer) 18%,transparent);
+  color:var(--lacquer);
+}
+.photo-effects {
+  --effect-pad:3px;
+  --effect-radius:var(--r-md);
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  padding:var(--effect-pad);
+  border-radius:var(--effect-radius);
+}
+.photo-effects .effect-option {
+  position:relative;display:flex;align-items:center;justify-content:center;
+  padding-inline:13px;
+  gap:6px;
+  border-radius:var(--effect-radius);
+  font:500 clamp(13px,.9vw,16px)/1 var(--sans);
+  min-height:34px;
+  white-space:nowrap;
+}
+.photo-effects .bare {color:var(--ink-2)}
+.photo-effects .bare:hover {color:var(--lacquer);background:var(--tint)}
+.photo-effects .bare[aria-pressed=true] {background:transparent}
+/* Clip the fill and its lettering as one layer, including when frames are dropped. */
+.photo-effects .effect-highlight {
+  position:absolute;inset:var(--effect-pad);display:grid;
+  grid-template-columns:inherit;
+  background:var(--action);color:var(--on-action,var(--action-fg));
+  pointer-events:none;
+  clip-path:inset(0 50% 0 0 round var(--effect-radius));
+}
+.photo-effects .effect-label[data-caption]::before {content:attr(data-caption)}
+.photo-effects[data-effect=camera] .effect-highlight {clip-path:inset(0 0 0 50% round var(--effect-radius))}
+@media (forced-colors:active) {
+  .photo-effects .effect-highlight {display:none}
+  .photo-effects [aria-pressed=true] {outline:2px solid Highlight;outline-offset:-2px}
+}
+.study-tools .study-motion {
+  justify-content:center;gap:var(--space-1);
+  min-height:40px;padding-inline:var(--space-2);
+  font-size:var(--text-sm);border-radius:var(--r-md);
+}
+.study-tools .study-motion:hover {color:var(--on-action);background:var(--action)}
+.study-tools .study-motion svg {width:15px;height:15px;fill:currentColor}
+html[data-time=night] .camera-frame .camera-focus {background:radial-gradient(circle at center,#0a2422a1 0,transparent 106px)}
+html[data-time=night] .camera-frame .reticle {color:#f7eac8;filter:drop-shadow(0 1px 2px #0e1918)}
+html[data-time=night] .reading-plate {--rp-ivory:#193e39;--rp-ink:#b4d5c8;--rp-copper:#ddb779}
+html[data-time=night] .reading-plate::before {background:radial-gradient(ellipse,#133632ef 25%,#15342ec9 48%,transparent 71%)}
+html[data-time=night] .rp-labels {color:#fff6d7;filter:drop-shadow(0 1px 3px #132924)}
+html[data-time=night] .rp-labels text {stroke:#0c2822bd}
+html[data-time=night] .reading-plate figcaption {color:#effaf4;text-shadow:0 1px 4px #0b1c19,0 0 9px #0b1c19}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-power=low]):not([data-motion=off]) {
+    .reading-plate .camera-sweep {animation:aperture-scan 3s ease-in-out infinite alternate paused}
+    .reading-plate[data-effect=camera][data-running=true] .camera-sweep {animation-play-state:running}
+    .photo-effects .effect-highlight {transition:clip-path .29s var(--ease)}
+    .reading-plate :is(.camera-frame,.rp-stage):not([inert]) {animation:study-appear .38s var(--ease)}
+    .camera-frame .reticle svg {transition:transform .45s var(--ease)}
+    .camera-frame:hover .reticle svg {transform:rotate(-25deg)}
+    .camera-frame:is(:hover,:focus-visible) .tl {transform:translate(3px,3px)}
+    .camera-frame:is(:hover,:focus-visible) .tr {transform:translate(-3px,3px)}
+    .camera-frame:is(:hover,:focus-visible) .bl {transform:translate(3px,-3px)}
+    .camera-frame:is(:hover,:focus-visible) .br {transform:translate(-3px,-3px)}
+  }
+}
+@keyframes study-appear {from {opacity:0;transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce) {
+  .camera-sweep {display:none}
+}
+html:is([data-power=low],[data-motion=off]) .camera-sweep {display:none}
+/* The photo toolbar shares the mode control. Neither mode resizes the plane. */
+.survey-desk .photo-sheet {container:print / inline-size}
+.survey-desk .photo-foot {flex-wrap:nowrap;gap:16px;padding-block:5px}
+.survey-desk .photo-effects {--effect-pad:3px;--effect-radius:11px;border:0;border-radius:14px;background:var(--choice-track)}
+.survey-desk .photo-effects .effect-highlight {background:var(--choice-thumb);color:var(--choice-current)}
+.survey-desk .effect-highlight .effect-option {font-weight:650}
+.survey-desk .photo-effects .effect-option {font-size:13px;min-height:34px;padding-inline:11px;border-radius:var(--effect-radius)}
+.survey-desk .photo-effects svg {width:15px;height:15px}
+@container print (max-width:630px) {
+  .survey-desk .photo-effects .effect-option {padding-inline:9px}
+  .survey-desk .photo-effects .effect-option .effect-label {display:inline}
+}
+@container print (max-width:420px) {
+  .survey-desk .photo-foot {gap:8px}
+  .survey-desk .photo-effects .effect-option {min-height:40px;min-width:40px}
+}
+@media (max-width:1180px) {
+  .reading-plate {--rp-width:min(49%,calc(var(--hero-h) * 1.48));left:calc(71% - var(--rp-width) / 2)}
+  .welcome-intro .welcome-file {max-width:36vw;font-size:12px}
+  .welcome-scene .welcome-cta button {padding-inline:16px}
+  .study-tools .photo-effects .effect-option {padding-inline:10px}
+}
+@media (max-width:980px) {
+  .welcome-scene .welcome-intro h1 {font-size:clamp(33px,4.45vw,45px)}
+  .welcome-scene .welcome-intro p {font-size:14px}
+  .welcome-cta button {padding-inline:14px}
+  .reading-plate {--rp-width:min(50%,calc(var(--hero-h) * 1.3));left:auto;right:3%}
+  .study-tools {gap:5px}
+  .study-tools .scape-control button {padding-inline:4px}
+  .study-tools .scape-control span {font-size:12px}
+}
+@media (max-width:780px) {
+  .welcome-scene {display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "study";align-items:start;padding:24px var(--gutter) 0;gap:12px}
+  .welcome-intro {grid-area:intro;max-width:100%}
+  .welcome-intro .welcome-file {max-width:none;margin-top:10px}
+  .welcome-scene .welcome-intro p {margin:10px 0 14px;line-height:1.65}
+  .reading-plate {position:relative;grid-area:study;right:auto;justify-self:center;width:min(100%,490px);height:auto;--tool-h:0px}
+  .rp-stage {width:100%}
+  .reading-plate .camera-frame {
+    margin:0 0 var(--space-3);
+    background:linear-gradient(transparent 68%,#0b221e7a),var(--camera-scene) center/cover no-repeat;
+    box-shadow:inset 0 0 80px #14383150;
+  }
+  .reading-plate .camera-frame[inert] {background:none}
+  .study-settings{bottom:var(--space-5);right:var(--space-2)}
+  .reading-plate figcaption b {font-size:14px}
+  .reading-plate figcaption {left:0;font-size:11px;top:calc(var(--tool-h) + 6px)}
+  .study-tools .photo-effects .effect-option {min-height:38px;padding-inline:9px}
+  .study-tools .scape-control button {min-height:40px}
+  .study-tools .study-motion {min-height:40px}
+}
+@media(max-width:430px) {
+  .study-tools .photo-effects .effect-option svg {display:none}
+  .study-tools .photo-effects .effect-option {padding-inline:8px}
+}
+@media (max-width:390px) {
+  .welcome-scene .welcome-cta {gap:8px}
+  .welcome-scene .welcome-cta button {padding-inline:10px;gap:6px}
+  .study-tools .scape-control {gap:0}
+  .study-tools .scape-control span {letter-spacing:0}
+}

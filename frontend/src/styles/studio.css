@@ -1,0 +1,79 @@
+/* ============================================================
+   工作区防溢出约束、异步展开态与低功耗/减少动态总闸门
+   ============================================================ */
+.route-loading {
+  margin: 4vh auto;
+  max-width: var(--page);
+  padding: 5vh var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 17px / 1.5 var(--serif);
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--line-gold);
+  border-radius: var(--r-lg);
+  animation: routeLoadingReveal 220ms var(--ease) 160ms backwards;
+}
+@keyframes routeLoadingReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.route-loading::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--action);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.app-layout .report-body,
+.app-layout .findings article.filled,
+.app-layout details[open] > .fold-body {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pageReveal 0.22s var(--ease);
+  }
+}
+
+.app-main .page,
+.app-main .page * {
+  overflow-wrap: anywhere;
+}
+.app-main :is(.row, .spread, .stack, .stack-lg, .page-head, .fields, .field) > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .app-layout .page-head {
+    padding-top: 0;
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 500px) {
+  :root {
+    --gutter: 12px;
+  }
+  .app-main .page {
+    padding-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html:is([data-power="low"], [data-motion="off"]) .app-layout,
+html:is([data-power="low"], [data-motion="off"]) .app-layout *,
+html:is([data-power="low"], [data-motion="off"]) .app-layout *::before,
+html:is([data-power="low"], [data-motion="off"]) .app-layout *::after {
+  animation: none !important;
+  transition: none !important;
+}

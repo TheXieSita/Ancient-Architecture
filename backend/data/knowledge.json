@@ -1,0 +1,29 @@
+[
+  {
+    "id": "k-9",
+    "title": "修复以原材料与可靠资料为依据",
+    "kind": "真实保护原则",
+    "text": "《威尼斯宪章》第 9 条强调尊重原有材料和可靠文献，推测开始的地方应停止修复。本卡为教学释义，不是施工规范。",
+    "source": "ICOMOS，《威尼斯宪章》（1964），第 9 条",
+    "url": "https://www.icomos.org/images/DOCUMENTS/Charters/venice_e.pdf",
+    "verified": "2026-11-02"
+  },
+  {
+    "id": "k-12",
+    "title": "补配应尊重整体并可辨识",
+    "kind": "真实保护原则",
+    "text": "《威尼斯宪章》第 12 条要求补配与整体协调，同时可与原作区别，避免混淆历史证据。教学释义。",
+    "source": "ICOMOS，《威尼斯宪章》（1964），第 12 条",
+    "url": "https://www.icomos.org/images/DOCUMENTS/Charters/venice_e.pdf",
+    "verified": "2026-11-02"
+  },
+  {
+    "id": "k-16",
+    "title": "保护过程需要记录",
+    "kind": "真实保护原则",
+    "text": "《威尼斯宪章》第 16 条要求以分析、照片和图示等记录保护及修复工作。教学释义。",
+    "source": "ICOMOS，《威尼斯宪章》（1964），第 16 条",
+    "url": "https://www.icomos.org/images/DOCUMENTS/Charters/venice_e.pdf",
+    "verified": "2026-11-02"
+  }
+]

@@ -1,0 +1,102 @@
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-padding-block: calc(var(--mast-height, 64px) + 8px) calc(var(--bottom-nav-height) + 12px);
+}
+
+/* 纯净生宣建筑图录底幕（去彩色光斑装饰，全站统一单色温） */
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+  font-size: var(--text-base);
+  line-height: 1.66;
+  color: var(--ink);
+  background-color: var(--wall);
+}
+html[data-time="dusk"] body {
+  background-color: var(--wall);
+}
+html[data-time="night"] body {
+  background-color: var(--wall);
+}
+@media (max-width: 768px) {
+  body { font-size: 1rem; }
+}
+
+img, svg { max-width: 100%; }
+img { display: block; }
+h1, h2, h3, h4, h5, p, figure, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--azurite); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:where(a):hover { color: var(--ink); }
+small { font-size: var(--text-xs); line-height: 1.5; color: var(--ink-3); }
+pre {
+  font-family: var(--mono); font-size: 12.5px; line-height: 1.58;
+  background: var(--paper-2-solid); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  padding: var(--space-3) var(--space-4); overflow: auto; overscroll-behavior: contain;
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px;
+}
+hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-6) 0; }
+::selection { background: var(--action-soft); color: var(--ink); }
+
+/* 模数化宋刻标题层级与行宽控制 */
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+h1 { font-size: var(--text-display); letter-spacing: 0.04em; }
+h2 { font-size: var(--text-lg); }
+h3 { font-family: var(--sans); font-size: var(--text-md); letter-spacing: 0; }
+h4 { font-size: 0.96875rem; font-weight: 650; line-height: 1.38; }
+h5 { font-size: var(--text-sm); font-weight: 650; color: var(--ink-2); }
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+[id], section, article, button, a, input, select, textarea, summary { scroll-margin-block: 4px; }
+
+/* 等宽表格数字：用于预算、工期、坐标、SHA 编号与标尺 */
+.num { font-family: var(--sans); font-variant-numeric: tabular-nums lining-nums; }
+.mono { font-family: var(--mono); font-size: 0.8125rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.muted { color: var(--ink-3); }
+.prose { max-inline-size: var(--measure); line-height: 1.74; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.stack > * + * { margin-top: var(--space-3); }
+.stack-lg > * + * { margin-top: var(--space-5); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; }
+.spread { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; justify-content: space-between; }
+.wrap-any { overflow-wrap: anywhere; }
+
+/* 卷宗展开与面板切换动效（仅合成层 opacity + transform，满帧且严格兼容减弱动效） */
+.panel-flip {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: panelReveal 310ms cubic-bezier(.2,.82,.18,1) both;
+    transform-origin: 30% 4%;
+  }
+}
+@keyframes panelReveal {
+  from { opacity: 0; transform: translateY(7px) scale(.988); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pageReveal {
+  0% { opacity: 0; transform: translate3d(0, 6px, 0); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* 全屏轻量微芒画布 */
+.sparkle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-sparkle);
+}

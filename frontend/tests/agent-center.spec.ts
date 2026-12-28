@@ -1,0 +1,183 @@
+import {test, expect} from '@playwright/test';
+import {readFileSync, realpathSync} from 'node:fs';
+import {join, resolve, sep} from 'node:path';
+
+// Opt-in. A dedicated test server and throwaway archive are required for all writes.
+const root = process.env.GUJIAN_AGENT_TEST_ROOT;
+test.skip(!root || !process.env.BASE_URL, '需要独立测试服务和测试数据目录');
+
+test('协作中心 · 配对、选区、编辑、分派、审阅、授权与审计', async ({page, baseURL}) => {
+  test.setTimeout(300000);
+  page.setDefaultTimeout(12000);
+  expect(baseURL).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
+  expect(['18437', '18438', '8000', '8216', '8236', '8256']).not.toContain(new URL(baseURL!).port);
+  const dir = realpathSync(root!);
+  const work = realpathSync(resolve('../work'));
+  expect(dir.startsWith(work + sep)).toBeTruthy();
+  for (const folder of ['center', 'agent-center', 'agent-preview']) {
+    const production = join(work, folder).toLowerCase();
+    expect(dir.toLowerCase()).not.toBe(production);
+    expect(dir.toLowerCase().startsWith(production + sep)).toBeFalsy();
+  }
+  const errors: string[] = [];
+  const contexts: {section:string; region:number|null; version:string|null}[] = [];
+  page.on('response', response => {
+    if (!response.url().endsWith('/context')) return;
+    if (response.ok()) contexts.push(response.request().postDataJSON());
+    else errors.push('Context request failed ' + response.status());
+  });
+  page.on('pageerror', e => errors.push(e.message));
+  const button = (name: string) => page.getByRole('button', {name, exact: true});
+  const click = (name: string) => button(name).click({timeout: 14000});
+  const status = page.locator('.ac-task-title .ac-tag');
+  const dialog = page.getByRole('dialog');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const service = await (await page.request.get('/api/agent/instance')).json();
+  expect(service.instance).toBe(readFileSync(join(dir, 'instance.txt'), 'utf8').trim());
+  if (service.integrated) {
+    await page.goto('/?archive=1');
+    const entry = page.getByRole('link', {name: 'Agent 协作中心'});
+    await expect(entry).toHaveAttribute('href', baseURL + '/?agents=1');
+    await entry.click();
+    await expect(entry).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByLabel('本机配对码')).toBeVisible();
+  } else {
+    await page.goto('/?agents=1');
+  }
+  const codeInput = page.getByLabel('本机配对码');
+  await expect(codeInput).toHaveAttribute('type','password');
+  await expect(page.getByRole('button',{name:'复制路径'})).toBeVisible();
+  await expect(page.locator('.ac-pair-guide li')).toHaveCount(4);
+  await codeInput.fill('example-only');
+  await click('显示配对码');
+  await expect(codeInput).toHaveAttribute('type','text');
+  await expect(codeInput).toHaveValue('example-only');
+  await click('隐藏配对码');
+  await expect(codeInput).toHaveAttribute('type','password');
+  await codeInput.fill(readFileSync(join(dir, 'pair.txt'), 'utf8').trim());
+  await click('配对并进入');
+  await page.locator('.ac input[type=file]').setInputFiles(resolve('public/examples/qinian/near.jpg'));
+  await expect(page.locator('.ac-board')).toBeVisible();
+  await expect(page.locator('.ac-project option:checked')).toContainText('·');
+  await page.locator('.ac-reference').click();
+  await click('新增选区');
+  await page.getByLabel('选区名称').fill('檐口');
+  await page.getByLabel('左（%）').fill('30');
+  await click('保存并选用');
+  await expect(page.locator('.ac-reference')).toContainText('檐口');
+  await click('新建任务');
+  await page.getByLabel('任务名称').fill('试建');
+  await page.getByRole('combobox',{name:'构件',exact:true}).selectOption('dougong');
+  await click('保存草稿');
+  await expect(status).toHaveText('草稿');
+  await click('编辑');
+  await page.getByLabel('任务名称').fill('斗拱复验');
+  await click('保存更改');
+  await expect(page.locator('.ac-task-title')).toContainText('斗拱复验');
+  await expect(status).toHaveText('草稿');
+  await expect(page.locator('.ac-job h3 small')).toHaveText('1');
+  await click('运行');
+  await click('暂停');
+  await expect(status).toHaveText('已暂停');
+  await click('恢复');
+  await expect(status).toHaveText('已完成', {timeout: 105000});
+  await expect(page.locator('.ac-model[data-ready=true]')).toBeVisible({timeout: 18000});
+  await click('查看大图');
+  await expect(button('退出大图')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(button('查看大图')).toBeFocused();
+  await click('侧面');
+  await expect(button('侧面')).toHaveAttribute('aria-pressed','true');
+  await click('审阅与下载');
+  await expect(dialog.getByRole('link')).toHaveCount(4);
+  for (const [width, height] of [[1280,720], [390,844], [360,800]]) {
+    await page.setViewportSize({width, height});
+    await expect(button('采用此版本')).toBeInViewport({ratio: .98});
+    await expect(button('拒绝')).toBeInViewport({ratio: .98});
+    if (width < 800) {
+      await click('参数与下载');
+      await expect(dialog.getByRole('link')).toHaveCount(4);
+      await expect(dialog.getByRole('link', {name: 'GLB 模型'})).toBeInViewport();
+      await click('检查与审阅');
+    }
+  }
+  await page.setViewportSize({width: 1366, height: 768});
+  await click('采用此版本');
+  await click('确认采用');
+  await expect(page.locator('.ac-scene-content')).toContainText('已采用');
+  await click('新建任务');
+  await page.getByRole('combobox',{name:'构件',exact:true}).selectOption('column');
+  await click('创建并运行');
+  await expect(page.locator('.ac-task-title')).toContainText('立柱初模');
+  await expect(status).toHaveText('已完成', {timeout: 105000});
+  await click('版本对比');
+  await expect(page.locator('.ac-compare img')).toHaveCount(2);
+  await click('审阅与下载');
+  await click('拒绝');
+  await click('确认拒绝');
+  await expect(page.locator('.ac-film [aria-pressed=true]')).toContainText('已拒绝');
+  await click('现场照片');
+  await click('全部任务');
+  await dialog.getByRole('button', {name: /斗拱复验/}).click();
+  await click('费用与审计');
+  await expect.poll(() => contexts.some(row => row.region && row.version && row.section === 'audit')).toBeTruthy();
+  await click('协作工作台');
+  await expect(page.locator('.ac-task-title')).toContainText('斗拱复验');
+  await page.getByText('分派详情与结果', {exact: true}).click();
+  await expect(dialog).toContainText('斗拱复验');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await click('查看 V1');
+  await expect(page.locator('.ac-scene-content')).toContainText('已采用');
+  await page.reload();
+  await expect(page.locator('.ac-film [aria-pressed=true]')).toContainText('已采用');
+  await page.route('**/state', route => route.abort('failed'), {times: 1});
+  await click('刷新项目');
+  await expect(button('新建任务')).toBeDisabled();
+  await click('重新读取');
+  await expect(button('新建任务')).toBeEnabled();
+  await click('连接与授权');
+  await click('新建授权');
+  await page.getByLabel('接入方名称').fill('回归验证');
+  await page.locator('input[value=models]').check();
+  await page.locator('input[value=tasks]').check();
+  await click('生成访问令牌');
+  await click('完成');
+  await click('协作工作台');
+  await click('新建任务');
+  const delegate = page.locator('option[value^="mcp/"]').first();
+  const assignee = (await delegate.getAttribute('value'))!;
+  await page.getByLabel('分派给').selectOption(assignee);
+  await page.getByLabel('任务名称').fill('外部待办草稿');
+  await click('保存草稿');
+  await expect(status).toHaveText('草稿');
+  await click('新建任务');
+  await page.getByLabel('分派给').selectOption(assignee);
+  await click('提交分派');
+  await expect(status).toHaveText('待接单');
+  await click('全部停止');
+  await expect(status).toHaveText('已停止');
+  await click('全部任务');
+  await dialog.getByRole('button', {name: /外部待办草稿/}).click();
+  await expect(button('运行')).toBeDisabled();
+  await expect(button('编辑')).toBeEnabled();
+  await expect(page.locator('.ac-job')).toContainText('原授权已失效');
+  await click('连接与授权');
+  await expect(page.locator('.ac-records')).toContainText('已撤销');
+  await click('费用与审计');
+  await expect(page.locator('.ac-timeline')).toContainText('停止全部');
+  await click('协作工作台');
+  for (const [width, height] of [[360,800], [375,812], [390,844], [430,932], [844,390], [1280,840]]) {
+    await page.setViewportSize({width,height});
+    if (width <= 960) await page.locator('.ac-pane-toggle').getByText('任务分派').click();
+    await button('新建任务').press('Enter');
+    await expect(dialog).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
+      [...document.querySelectorAll('dialog')].every(d => d.scrollWidth <= d.clientWidth + 1))).toBeTruthy();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(button('新建任务')).toBeFocused();
+  }
+  expect(contexts.some(row => row.region && row.version && row.section === 'audit')).toBeTruthy();
+  expect(errors).toEqual([]);
+});

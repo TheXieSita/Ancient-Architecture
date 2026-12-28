@@ -1,0 +1,8 @@
+{
+  "width": 192, "height": 254, "columns": 18, "rows": 15,
+  "turn": {"count": 10, "ms": 180},
+  "walk": {"count": 40, "ms": 960},
+  "run": {"count": 22, "ms": 580},
+  "wave": {"count": 54, "ms": 1800},
+  "stretch": {"count": 51, "ms": 2200}
+}

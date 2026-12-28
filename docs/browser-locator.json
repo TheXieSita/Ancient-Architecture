@@ -1,0 +1,6981 @@
+{
+  "format": "browser-locator-v1",
+  "edge": "159.0.4402.78",
+  "code": {
+    "caseFiles.ts": "d0683687917b0fdc09fed2a6d7b9173edd3a45b6265d90d8563ad6034f10052e",
+    "FindArea.tsx": "d818f11a6ea3b72e3f92e817f8c6bdc40d797c11449f8c2325fd843c003509cc",
+    "locator.worker.ts": "ae2465df37c78afc8cc51137f39d6ec8e20ecb5e27d30269d7f03a1df591df42",
+    "locator.js": "6cf5ef51b10ab3de799a4616b742dd47411ed30d96e6fc08400f7617a3457292",
+    "groupGeometry.js": "bfd0d709f8ce1da3d9ace8030fcc2b507387900b5511aaa7ec27bb6c85a3b641",
+    "locatorModel.json": "a54f220a294635e9d4b4755a431c9efd4fed6fb2f000d65244047951dd77792f",
+    "RetakeMatch.tsx": "64504f1b1cbbbdbe4e8595ce21740da32075b2a4f59ce8fa97faf13ad51b6451",
+    "photo.ts": "bbbeeae3afece4f6ee7398272344361646e33bb591831d2eaaddfc319ccae31d",
+    "locator_pairs.json": "e92937ab71072501deef8f1eed81bfcc367fffc6b9ca45cdf212f4690c96a7b0",
+    "locator_castle.json": "2abcb725fa9697bec943f4417bff9acc167a2b74f1d7cdb5b7d1a57aa1e48340",
+    "locator-eval.json": "f31694f2c7951ea4a53a81374740893dbcb16fbb648f840ab9d0b43a61682174",
+    "locator-transfer.json": "a72a8339b1b2c55325de5d8a26f41efa3fa8e03beabd90086d6c906c2229d6b6",
+    "group-geometry.json": "a39b9f2021fa0b3b0f8a59fbd36d1095a5d37b680f5fbfbae01d902b6045ebd3"
+  },
+  "photos": {
+    "wide": {
+      "sha256": "4e365b83d59941d9dd0f70d8c4bfad986c4ea68f3f162e03daa0399292cd4e38",
+      "size": [
+        3000,
+        2000
+      ],
+      "grid": [
+        512,
+        341
+      ]
+    },
+    "near": {
+      "sha256": "cb0560d46e5200cf4547a55b7e807fc0a087561aca372d0edf71b821fc81f8fe",
+      "size": [
+        3888,
+        2592
+      ],
+      "grid": [
+        512,
+        341
+      ]
+    },
+    "old": {
+      "sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c",
+      "size": [
+        3072,
+        1728
+      ],
+      "grid": [
+        512,
+        288
+      ]
+    },
+    "A": {
+      "sha256": "05de696ef02054a3d22af94f48fa3cb88df801cfe48561ad82010a130f408723",
+      "size": [
+        2832,
+        2128
+      ],
+      "grid": [
+        512,
+        385
+      ]
+    },
+    "B": {
+      "sha256": "e67d29ccf210fab3227fec99e5a32862d3266f81bf4694eeb30cbe984a0b309f",
+      "size": [
+        2832,
+        2128
+      ],
+      "grid": [
+        512,
+        385
+      ]
+    }
+  },
+  "stats": {
+    "qinian": {
+      "n": 28,
+      "pillow": {
+        "single": {
+          "shown": 10,
+          "top1": 10,
+          "top3": 10
+        },
+        "guided": {
+          "shown": 11,
+          "top1": 11,
+          "top3": 11
+        },
+        "guidedElseSingle": {
+          "shown": 12,
+          "top1": 12,
+          "top3": 12
+        }
+      },
+      "edge": {
+        "single": {
+          "shown": 10,
+          "top1": 10,
+          "top3": 10
+        },
+        "guided": {
+          "shown": 9,
+          "top1": 9,
+          "top3": 9
+        },
+        "guidedElseSingle": {
+          "shown": 11,
+          "top1": 11,
+          "top3": 11
+        }
+      },
+      "changed": {
+        "single": [
+          "wide-08",
+          "wide-13",
+          "near-08",
+          "near-11",
+          "near-12",
+          "near-13"
+        ],
+        "guided": [
+          "wide-08",
+          "wide-13",
+          "near-08",
+          "near-10",
+          "near-11",
+          "near-12",
+          "near-13"
+        ],
+        "firstGained": [],
+        "firstLost": [
+          "near-10"
+        ]
+      },
+      "edgeOnly": {
+        "guidedAddsHit": [
+          "wide-10"
+        ],
+        "guidedOverridesHit": [],
+        "guidedWrong": [],
+        "singleOtherRank": [],
+        "neitherShown": 17,
+        "neitherHit": 17,
+        "filledPixelDifference": []
+      }
+    },
+    "castle": {
+      "n": 32,
+      "pillow": {
+        "single": {
+          "shown": 18,
+          "top1": 13,
+          "top3": 15
+        },
+        "guided": {
+          "shown": 9,
+          "top1": 8,
+          "top3": 8
+        },
+        "guidedElseSingle": {
+          "shown": 21,
+          "top1": 16,
+          "top3": 17
+        }
+      },
+      "edge": {
+        "single": {
+          "shown": 16,
+          "top1": 12,
+          "top3": 14
+        },
+        "guided": {
+          "shown": 9,
+          "top1": 9,
+          "top3": 9
+        },
+        "guidedElseSingle": {
+          "shown": 19,
+          "top1": 16,
+          "top3": 17
+        }
+      },
+      "changed": {
+        "single": [
+          "castle-A-02",
+          "castle-A-03",
+          "castle-A-06",
+          "castle-A-10",
+          "castle-A-14",
+          "castle-B-02",
+          "castle-B-06",
+          "castle-B-08",
+          "castle-B-09",
+          "castle-B-10",
+          "castle-B-13"
+        ],
+        "guided": [
+          "castle-A-07",
+          "castle-A-10",
+          "castle-A-12",
+          "castle-B-09",
+          "castle-B-10"
+        ],
+        "firstGained": [
+          "castle-A-12"
+        ],
+        "firstLost": [
+          "castle-B-08"
+        ]
+      },
+      "edgeOnly": {
+        "guidedAddsHit": [
+          "castle-A-12",
+          "castle-B-09",
+          "castle-B-11",
+          "castle-B-14"
+        ],
+        "guidedOverridesHit": [],
+        "guidedWrong": [],
+        "singleOtherRank": [
+          "castle-A-06",
+          "castle-B-09"
+        ],
+        "neitherShown": 13,
+        "neitherHit": 15,
+        "filledPixelDifference": []
+      }
+    },
+    "positive": {
+      "n": 60,
+      "pillow": {
+        "single": {
+          "shown": 28,
+          "top1": 23,
+          "top3": 25
+        },
+        "guided": {
+          "shown": 20,
+          "top1": 19,
+          "top3": 19
+        },
+        "guidedElseSingle": {
+          "shown": 33,
+          "top1": 28,
+          "top3": 29
+        }
+      },
+      "edge": {
+        "single": {
+          "shown": 26,
+          "top1": 22,
+          "top3": 24
+        },
+        "guided": {
+          "shown": 18,
+          "top1": 18,
+          "top3": 18
+        },
+        "guidedElseSingle": {
+          "shown": 30,
+          "top1": 27,
+          "top3": 28
+        }
+      },
+      "changed": {
+        "single": [
+          "wide-08",
+          "wide-13",
+          "near-08",
+          "near-11",
+          "near-12",
+          "near-13",
+          "castle-A-02",
+          "castle-A-03",
+          "castle-A-06",
+          "castle-A-10",
+          "castle-A-14",
+          "castle-B-02",
+          "castle-B-06",
+          "castle-B-08",
+          "castle-B-09",
+          "castle-B-10",
+          "castle-B-13"
+        ],
+        "guided": [
+          "wide-08",
+          "wide-13",
+          "near-08",
+          "near-10",
+          "near-11",
+          "near-12",
+          "near-13",
+          "castle-A-07",
+          "castle-A-10",
+          "castle-A-12",
+          "castle-B-09",
+          "castle-B-10"
+        ],
+        "firstGained": [
+          "castle-A-12"
+        ],
+        "firstLost": [
+          "near-10",
+          "castle-B-08"
+        ]
+      },
+      "edgeOnly": {
+        "guidedAddsHit": [
+          "wide-10",
+          "castle-A-12",
+          "castle-B-09",
+          "castle-B-11",
+          "castle-B-14"
+        ],
+        "guidedOverridesHit": [],
+        "guidedWrong": [],
+        "singleOtherRank": [
+          "castle-A-06",
+          "castle-B-09"
+        ],
+        "neitherShown": 30,
+        "neitherHit": 32,
+        "filledPixelDifference": []
+      }
+    },
+    "negative": {
+      "n": 60,
+      "pillow": {
+        "single": {
+          "shown": 0,
+          "top1": 0,
+          "top3": 0
+        },
+        "guided": {
+          "shown": 0,
+          "top1": 0,
+          "top3": 0
+        },
+        "guidedElseSingle": {
+          "shown": 0,
+          "top1": 0,
+          "top3": 0
+        }
+      },
+      "edge": {
+        "single": {
+          "shown": 0,
+          "top1": 0,
+          "top3": 0
+        },
+        "guided": {
+          "shown": 0,
+          "top1": 0,
+          "top3": 0
+        },
+        "guidedElseSingle": {
+          "shown": 0,
+          "top1": 0,
+          "top3": 0
+        }
+      },
+      "changed": {
+        "single": [],
+        "guided": [],
+        "firstGained": [],
+        "firstLost": []
+      },
+      "edgeOnly": {
+        "guidedAddsHit": [],
+        "guidedOverridesHit": [],
+        "guidedWrong": [],
+        "singleOtherRank": [],
+        "neitherShown": 60,
+        "neitherHit": 60,
+        "filledPixelDifference": []
+      }
+    }
+  },
+  "timing": {
+    "single": {
+      "n": 120,
+      "medianMs": 62.5,
+      "p95Ms": 88,
+      "maxMs": 97
+    },
+    "guided": {
+      "n": 120,
+      "medianMs": 384.5,
+      "p95Ms": 487,
+      "maxMs": 518
+    }
+  },
+  "records": [
+    {
+      "id": "wide-01",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 1,
+      "source": [
+        1458,
+        205,
+        1535,
+        308
+      ],
+      "expected": [
+        245.86008,
+        11.57716,
+        272.72428,
+        38.8098
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 79,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 301,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-02",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 1,
+      "source": [
+        1419,
+        463,
+        1565,
+        611
+      ],
+      "expected": [
+        230.1893,
+        45.25617,
+        295.90123,
+        101.95795
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 77,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 301,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-03",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 1,
+      "source": [
+        1202,
+        438,
+        1790,
+        614
+      ],
+      "expected": [
+        140.90535,
+        32.62654,
+        378.73251,
+        117.08719
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 41,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 311,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-04",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 1,
+      "source": [
+        1392,
+        718,
+        1606,
+        783
+      ],
+      "expected": [
+        210.5679,
+        145.3723,
+        323.42387,
+        179.18287
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 43,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 322,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-05",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 1,
+      "source": [
+        1107,
+        644,
+        1890,
+        813
+      ],
+      "expected": [
+        87.7037,
+        93.66975,
+        431.93416,
+        203.9159
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "size",
+          "support": 0,
+          "ms": 12,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 302,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-06",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 1,
+      "source": [
+        1041,
+        854,
+        1159,
+        962
+      ],
+      "expected": [
+        40.2963,
+        203.9159,
+        99.16049,
+        278.90432
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 74,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 305,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-07",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 1,
+      "source": [
+        1838,
+        852,
+        1955,
+        962
+      ],
+      "expected": [
+        422.71605,
+        204.31057,
+        481.0535,
+        281.27238
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 78,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 305,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-01",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 1,
+      "source": [
+        1458,
+        205,
+        1535,
+        308
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 76,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 271,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-02",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 1,
+      "source": [
+        1419,
+        463,
+        1565,
+        611
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 72,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 272,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-03",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 1,
+      "source": [
+        1202,
+        438,
+        1790,
+        614
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 36,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 271,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-04",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 1,
+      "source": [
+        1392,
+        718,
+        1606,
+        783
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 37,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 272,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-05",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 1,
+      "source": [
+        1107,
+        644,
+        1890,
+        813
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "size",
+          "support": 0,
+          "ms": 10,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 269,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-06",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 1,
+      "source": [
+        1041,
+        854,
+        1159,
+        962
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 63,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 269,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-07",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 1,
+      "source": [
+        1838,
+        852,
+        1955,
+        962
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 66,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 279,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-08",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 2,
+      "source": [
+        1203,
+        890,
+        1398,
+        967
+      ],
+      "expected": [
+        99.29218,
+        227.46489,
+        208.85597,
+        277.45718
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              108,
+              230,
+              212,
+              278
+            ]
+          ],
+          "iou": [
+            0.84221992703399
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              108,
+              230,
+              212,
+              278
+            ]
+          ],
+          "iou": [
+            0.84221992703399
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              106,
+              230,
+              208,
+              278
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 97,
+          "iou": [
+            0.8749112564062734
+          ],
+          "filledIou": [
+            0.875315585551806
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              106,
+              230,
+              208,
+              278
+            ]
+          ],
+          "reason": "guided",
+          "support": 5,
+          "ms": 221,
+          "iou": [
+            0.8749112564062734
+          ],
+          "filledIou": [
+            0.875315585551806
+          ]
+        }
+      }
+    },
+    {
+      "id": "wide-09",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 2,
+      "source": [
+        1378,
+        886,
+        1619,
+        955
+      ],
+      "expected": [
+        196.0823,
+        225.49151,
+        343.96708,
+        267.8534
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              195,
+              223,
+              346,
+              273
+            ]
+          ],
+          "iou": [
+            0.8297587792098281
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              195,
+              223,
+              346,
+              273
+            ]
+          ],
+          "iou": [
+            0.8297587792098281
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              195,
+              223,
+              346,
+              273
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 40,
+          "iou": [
+            0.8297587792098281
+          ],
+          "filledIou": [
+            0.8267396453492094
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              195,
+              223,
+              346,
+              273
+            ]
+          ],
+          "reason": "guided",
+          "support": 5,
+          "ms": 217,
+          "iou": [
+            0.8297587792098281
+          ],
+          "filledIou": [
+            0.8267396453492094
+          ]
+        }
+      }
+    },
+    {
+      "id": "wide-10",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 2,
+      "source": [
+        1597,
+        890,
+        1796,
+        967
+      ],
+      "expected": [
+        330.2716,
+        228.25424,
+        429.16872,
+        278.50965
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [
+            [
+              338,
+              235,
+              418,
+              280
+            ]
+          ],
+          "iou": [
+            0.6839334243422254
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 47,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [
+            [
+              338,
+              235,
+              418,
+              280
+            ]
+          ],
+          "reason": "guided",
+          "support": 5,
+          "ms": 227,
+          "iou": [
+            0.6839334243422254
+          ],
+          "filledIou": [
+            0.6852000407899657
+          ]
+        }
+      }
+    },
+    {
+      "id": "wide-11",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 2,
+      "source": [
+        1222,
+        951,
+        1375,
+        1038
+      ],
+      "expected": [
+        107.45679,
+        268.24807,
+        192,
+        327.71258
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              104,
+              267,
+              189,
+              324
+            ],
+            [
+              212,
+              262,
+              331,
+              325
+            ]
+          ],
+          "iou": [
+            0.8535638448889714,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              104,
+              267,
+              189,
+              324
+            ]
+          ],
+          "iou": [
+            0.8535638448889714
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              104,
+              267,
+              189,
+              324
+            ],
+            [
+              212,
+              262,
+              331,
+              325
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 61,
+          "iou": [
+            0.8535638448889714,
+            0
+          ],
+          "filledIou": [
+            0.8532239323340971,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              104,
+              267,
+              189,
+              324
+            ]
+          ],
+          "reason": "guided",
+          "support": 5,
+          "ms": 214,
+          "iou": [
+            0.8535638448889714
+          ],
+          "filledIou": [
+            0.8532239323340971
+          ]
+        }
+      }
+    },
+    {
+      "id": "wide-12",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 2,
+      "source": [
+        1403,
+        947,
+        1593,
+        1031
+      ],
+      "expected": [
+        209.77778,
+        265.48534,
+        330.53498,
+        323.10802
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              207,
+              265,
+              332,
+              319
+            ],
+            [
+              350,
+              277,
+              426,
+              314
+            ]
+          ],
+          "iou": [
+            0.8918321009218554,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              207,
+              265,
+              332,
+              319
+            ]
+          ],
+          "iou": [
+            0.8918321009218554
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              207,
+              265,
+              332,
+              319
+            ],
+            [
+              350,
+              277,
+              426,
+              314
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 51,
+          "iou": [
+            0.8918321009218554,
+            0
+          ],
+          "filledIou": [
+            0.8901256415637938,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              207,
+              265,
+              332,
+              319
+            ]
+          ],
+          "reason": "guided",
+          "support": 5,
+          "ms": 212,
+          "iou": [
+            0.8918321009218554
+          ],
+          "filledIou": [
+            0.8901256415637938
+          ]
+        }
+      }
+    },
+    {
+      "id": "wide-13",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 2,
+      "source": [
+        1619,
+        950,
+        1776,
+        1037
+      ],
+      "expected": [
+        344.62551,
+        268.11651,
+        422.97942,
+        327.3179
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              350,
+              272,
+              424,
+              321
+            ],
+            [
+              205,
+              268,
+              334,
+              318
+            ]
+          ],
+          "iou": [
+            0.7626880314085951,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              350,
+              272,
+              424,
+              321
+            ]
+          ],
+          "iou": [
+            0.7626880314085951
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              348,
+              272,
+              428,
+              322
+            ],
+            [
+              205,
+              268,
+              334,
+              318
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 58,
+          "iou": [
+            0.7667094380917662,
+            0
+          ],
+          "filledIou": [
+            0.7684468647495303,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              348,
+              272,
+              428,
+              322
+            ]
+          ],
+          "reason": "guided",
+          "support": 5,
+          "ms": 204,
+          "iou": [
+            0.7667094380917662
+          ],
+          "filledIou": [
+            0.7684468647495303
+          ]
+        }
+      }
+    },
+    {
+      "id": "wide-14",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "near",
+      "group": 2,
+      "source": [
+        1200,
+        946,
+        1798,
+        1026
+      ],
+      "expected": [
+        97.31687,
+        264.56443,
+        429.4321,
+        318.37191
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "size",
+          "support": 0,
+          "ms": 10,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 210,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-08",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 2,
+      "source": [
+        1203,
+        890,
+        1398,
+        967
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 41,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 189,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-09",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 2,
+      "source": [
+        1378,
+        886,
+        1619,
+        955
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 33,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 191,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-10",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 2,
+      "source": [
+        1597,
+        890,
+        1796,
+        967
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 40,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 190,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-11",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 2,
+      "source": [
+        1222,
+        951,
+        1375,
+        1038
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 50,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 191,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-12",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 2,
+      "source": [
+        1403,
+        947,
+        1593,
+        1031
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 44,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 202,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-13",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 2,
+      "source": [
+        1619,
+        950,
+        1776,
+        1037
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 54,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 195,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-wide-14",
+      "dataset": "qinian",
+      "start": "wide",
+      "target": "old",
+      "group": 2,
+      "source": [
+        1200,
+        946,
+        1798,
+        1026
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "size",
+          "support": 0,
+          "ms": 10,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 193,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "near-01",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        1867,
+        88,
+        2071,
+        295
+      ],
+      "expected": [
+        248.832,
+        34.9525,
+        261.97333,
+        52.514
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 77,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 334,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "near-02",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        1748,
+        344,
+        2247,
+        775
+      ],
+      "expected": [
+        242.176,
+        78.9415,
+        267.09333,
+        104.1755
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              242,
+              79,
+              268,
+              96
+            ]
+          ],
+          "iou": [
+            0.654534467454922
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              242,
+              79,
+              268,
+              96
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 76,
+          "iou": [
+            0.654534467454922
+          ],
+          "filledIou": [
+            0.6578336902212705
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 309,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "near-03",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        1070,
+        248,
+        2876,
+        890
+      ],
+      "expected": [
+        205.14133,
+        74.679,
+        305.49333,
+        104.687
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 40,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 308,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "near-04",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        1599,
+        1105,
+        2456,
+        1362
+      ],
+      "expected": [
+        237.568,
+        122.419,
+        274.09067,
+        133.5015
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 37,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 315,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "near-05",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        666,
+        712,
+        3280,
+        1550
+      ],
+      "expected": [
+        188.928,
+        109.802,
+        322.56,
+        138.6165
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 38,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 315,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "near-06",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        306,
+        1550,
+        753,
+        2120
+      ],
+      "expected": [
+        177.664,
+        145.607,
+        197.80267,
+        164.021
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 72,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 323,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "near-07",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        3210,
+        1553,
+        3653,
+        2138
+      ],
+      "expected": [
+        313.68533,
+        145.266,
+        333.65333,
+        164.021
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 70,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 310,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-01",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 1,
+      "source": [
+        1867,
+        88,
+        2071,
+        295
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 74,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 307,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-02",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 1,
+      "source": [
+        1748,
+        344,
+        2247,
+        775
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 62,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 291,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-03",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 1,
+      "source": [
+        1070,
+        248,
+        2876,
+        890
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 37,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 292,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-04",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 1,
+      "source": [
+        1599,
+        1105,
+        2456,
+        1362
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 34,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 295,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-05",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 1,
+      "source": [
+        666,
+        712,
+        3280,
+        1550
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 36,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 297,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-06",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 1,
+      "source": [
+        306,
+        1550,
+        753,
+        2120
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 69,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 297,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-07",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 1,
+      "source": [
+        3210,
+        1553,
+        3653,
+        2138
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 67,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 300,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "near-08",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        754,
+        1729,
+        1586,
+        2109
+      ],
+      "expected": [
+        205.312,
+        151.745,
+        238.592,
+        164.8735
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              197,
+              150,
+              240,
+              166
+            ]
+          ],
+          "iou": [
+            0.6350530232558141
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              197,
+              150,
+              240,
+              166
+            ]
+          ],
+          "iou": [
+            0.6350530232558141
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              198,
+              150,
+              241,
+              166
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 54,
+          "iou": [
+            0.6350530232558141
+          ],
+          "filledIou": [
+            0.6247139588100686
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              198,
+              150,
+              241,
+              166
+            ]
+          ],
+          "reason": "guided",
+          "support": 3,
+          "ms": 254,
+          "iou": [
+            0.6350530232558141
+          ],
+          "filledIou": [
+            0.6247139588100686
+          ]
+        }
+      }
+    },
+    {
+      "id": "near-09",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1489,
+        1714,
+        2612,
+        2036
+      ],
+      "expected": [
+        235.17867,
+        151.063,
+        276.30933,
+        162.8275
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 36,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 239,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "near-10",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        2508,
+        1735,
+        3259,
+        2117
+      ],
+      "expected": [
+        272.55467,
+        151.745,
+        306.51733,
+        164.8735
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [
+            [
+              268,
+              149,
+              318,
+              165
+            ]
+          ],
+          "iou": [
+            0.5573484772625006
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 50,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 250,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "near-11",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        816,
+        2039,
+        1458,
+        2491
+      ],
+      "expected": [
+        208.55467,
+        162.1455,
+        234.66667,
+        176.979
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              210,
+              162,
+              236,
+              178
+            ]
+          ],
+          "iou": [
+            0.8364430157690185
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              210,
+              162,
+              236,
+              178
+            ]
+          ],
+          "iou": [
+            0.8364430157690185
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              211,
+              162,
+              235,
+              178
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 68,
+          "iou": [
+            0.8353135090131322
+          ],
+          "filledIou": [
+            0.8356135986733002
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              211,
+              162,
+              235,
+              178
+            ]
+          ],
+          "reason": "guided",
+          "support": 3,
+          "ms": 247,
+          "iou": [
+            0.8353135090131322
+          ],
+          "filledIou": [
+            0.8356135986733002
+          ]
+        }
+      }
+    },
+    {
+      "id": "near-12",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1593,
+        2018,
+        2510,
+        2456
+      ],
+      "expected": [
+        239.44533,
+        161.4635,
+        271.872,
+        175.7855
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              238,
+              161,
+              273,
+              177
+            ],
+            [
+              275,
+              162,
+              304,
+              178
+            ],
+            [
+              205,
+              163,
+              237,
+              179
+            ]
+          ],
+          "iou": [
+            0.8293120852500002,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              238,
+              161,
+              273,
+              177
+            ]
+          ],
+          "iou": [
+            0.8293120852500002
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              240,
+              161,
+              272,
+              177
+            ],
+            [
+              275,
+              162,
+              304,
+              178
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 54,
+          "iou": [
+            0.8779230037754614,
+            0
+          ],
+          "filledIou": [
+            0.8672703180212014,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              240,
+              161,
+              272,
+              177
+            ]
+          ],
+          "reason": "guided",
+          "support": 3,
+          "ms": 246,
+          "iou": [
+            0.8779230037754614
+          ],
+          "filledIou": [
+            0.8672703180212014
+          ]
+        }
+      }
+    },
+    {
+      "id": "near-13",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        2617,
+        2038,
+        3212,
+        2488
+      ],
+      "expected": [
+        276.30933,
+        161.975,
+        303.104,
+        176.8085
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              274,
+              161,
+              302,
+              178
+            ]
+          ],
+          "iou": [
+            0.7739662595967491
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              274,
+              161,
+              302,
+              178
+            ]
+          ],
+          "iou": [
+            0.7739662595967491
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              274,
+              161,
+              302,
+              177
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 72,
+          "iou": [
+            0.8206332852009497
+          ],
+          "filledIou": [
+            0.8110761252083719
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 257,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "near-14",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        739,
+        2011,
+        3261,
+        2420
+      ],
+      "expected": [
+        204.8,
+        161.293,
+        306.85867,
+        174.933
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "size",
+          "support": 0,
+          "ms": 11,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 249,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-08",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 2,
+      "source": [
+        754,
+        1729,
+        1586,
+        2109
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 42,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 220,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-09",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 2,
+      "source": [
+        1489,
+        1714,
+        2612,
+        2036
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 33,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 226,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-10",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 2,
+      "source": [
+        2508,
+        1735,
+        3259,
+        2117
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 49,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 234,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-11",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 2,
+      "source": [
+        816,
+        2039,
+        1458,
+        2491
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 54,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 221,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-12",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 2,
+      "source": [
+        1593,
+        2018,
+        2510,
+        2456
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 43,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 237,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-13",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 2,
+      "source": [
+        2617,
+        2038,
+        3212,
+        2488
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 68,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 238,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "other-near-14",
+      "dataset": "qinian",
+      "start": "near",
+      "target": "old",
+      "group": 2,
+      "source": [
+        739,
+        2011,
+        3261,
+        2420
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "size",
+          "support": 0,
+          "ms": 11,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 238,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-01",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 1,
+      "source": [
+        164,
+        316,
+        632,
+        847
+      ],
+      "expected": [
+        38.14689,
+        90.82237,
+        104.67797,
+        172.23684
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 83,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 491,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-02",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 1,
+      "source": [
+        195,
+        878,
+        582,
+        1226
+      ],
+      "expected": [
+        40.49718,
+        178.75,
+        92.74576,
+        229.04605
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              44,
+              180,
+              89,
+              221
+            ],
+            [
+              400,
+              177,
+              452,
+              229
+            ],
+            [
+              145,
+              188,
+              190,
+              238
+            ]
+          ],
+          "iou": [
+            0.7020822601204227,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              42,
+              181,
+              89,
+              221
+            ],
+            [
+              400,
+              177,
+              452,
+              229
+            ],
+            [
+              145,
+              190,
+              190,
+              238
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 88,
+          "iou": [
+            0.7154008937812438,
+            0,
+            0
+          ],
+          "filledIou": [
+            0.7211919046078017,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 481,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-03",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 1,
+      "source": [
+        268,
+        1241,
+        481,
+        1636
+      ],
+      "expected": [
+        48.0904,
+        230.85526,
+        78.46328,
+        288.93092
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              49,
+              231,
+              77,
+              288
+            ],
+            [
+              410,
+              179,
+              442,
+              231
+            ],
+            [
+              125,
+              195,
+              149,
+              231
+            ]
+          ],
+          "iou": [
+            0.9048003474406097,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              49,
+              231,
+              76,
+              288
+            ],
+            [
+              124,
+              193,
+              149,
+              236
+            ],
+            [
+              410,
+              179,
+              442,
+              231
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 67,
+          "iou": [
+            0.8724860493177308,
+            0,
+            0
+          ],
+          "filledIou": [
+            0.8789497107254116,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 473,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-04",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 1,
+      "source": [
+        300,
+        1679,
+        440,
+        1785
+      ],
+      "expected": [
+        50.25989,
+        295.08224,
+        70.68927,
+        310.64145
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              51,
+              294,
+              70,
+              311
+            ]
+          ],
+          "iou": [
+            0.8562882916241762
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              51,
+              294,
+              70,
+              311
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 89,
+          "iou": [
+            0.8562882916241762
+          ],
+          "filledIou": [
+            0.8627673670263108
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 518,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-05",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 1,
+      "source": [
+        1084,
+        514,
+        1190,
+        735
+      ],
+      "expected": [
+        222.0113,
+        104.39145,
+        235.57062,
+        141.29934
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 59,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 488,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-06",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 1,
+      "source": [
+        822,
+        807,
+        981,
+        979
+      ],
+      "expected": [
+        157.64972,
+        158.66776,
+        183.14124,
+        186.16776
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              318,
+              158,
+              344,
+              186
+            ],
+            [
+              158,
+              159,
+              183,
+              185
+            ],
+            [
+              285,
+              159,
+              312,
+              185
+            ]
+          ],
+          "iou": [
+            0,
+            0.9272245686551303,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              318,
+              158,
+              344,
+              186
+            ],
+            [
+              158,
+              159,
+              183,
+              185
+            ],
+            [
+              189,
+              159,
+              213,
+              184
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 88,
+          "iou": [
+            0,
+            0.9272245686551303,
+            0
+          ],
+          "filledIou": [
+            0,
+            0.9471817842478537,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 480,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-07",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 1,
+      "source": [
+        626,
+        978,
+        1179,
+        1645
+      ],
+      "expected": [
+        120.22599,
+        185.08224,
+        211.88701,
+        293.45395
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [
+            [
+              153,
+              186,
+              249,
+              299
+            ]
+          ],
+          "iou": [
+            0.4377833667230271
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 81,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 487,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-08",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 1,
+      "source": [
+        1210,
+        338,
+        1369,
+        620
+      ],
+      "expected": [
+        241.17514,
+        70.37829,
+        266.66667,
+        119.04605
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 59,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 472,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-01",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        164,
+        316,
+        632,
+        847
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 70,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 416,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-02",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        195,
+        878,
+        582,
+        1226
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 70,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 416,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-03",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        268,
+        1241,
+        481,
+        1636
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 52,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 399,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-04",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        300,
+        1679,
+        440,
+        1785
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 68,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 392,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-05",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        1084,
+        514,
+        1190,
+        735
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 47,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 395,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-06",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        822,
+        807,
+        981,
+        979
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 68,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 412,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-07",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        626,
+        978,
+        1179,
+        1645
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 75,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 413,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-08",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        1210,
+        338,
+        1369,
+        620
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 55,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 412,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-09",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 2,
+      "source": [
+        1272,
+        738,
+        1516,
+        995
+      ],
+      "expected": [
+        226.53107,
+        140.21382,
+        270.28249,
+        183.63487
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              231,
+              142,
+              268,
+              181
+            ]
+          ],
+          "iou": [
+            0.7595805870262513
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              231,
+              142,
+              268,
+              181
+            ]
+          ],
+          "iou": [
+            0.7595805870262513
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              231,
+              142,
+              268,
+              181
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 89,
+          "iou": [
+            0.7595805870262513
+          ],
+          "filledIou": [
+            0.7696625344352617
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              231,
+              142,
+              268,
+              181
+            ]
+          ],
+          "reason": "guided",
+          "support": 3,
+          "ms": 457,
+          "iou": [
+            0.7595805870262513
+          ],
+          "filledIou": [
+            0.7696625344352617
+          ]
+        }
+      }
+    },
+    {
+      "id": "castle-A-10",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 2,
+      "source": [
+        1183,
+        990,
+        1605,
+        1307
+      ],
+      "expected": [
+        211.88701,
+        183.09211,
+        284.56497,
+        237.91118
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              207,
+              185,
+              284,
+              236
+            ]
+          ],
+          "iou": [
+            0.8687541012617567
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              207,
+              185,
+              284,
+              236
+            ]
+          ],
+          "iou": [
+            0.8687541012617567
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              207,
+              186,
+              284,
+              236
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 81,
+          "iou": [
+            0.8527040689195625
+          ],
+          "filledIou": [
+            0.8530510489186645
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              207,
+              186,
+              284,
+              236
+            ]
+          ],
+          "reason": "guided",
+          "support": 3,
+          "ms": 450,
+          "iou": [
+            0.8527040689195625
+          ],
+          "filledIou": [
+            0.8530510489186645
+          ]
+        }
+      }
+    },
+    {
+      "id": "castle-A-11",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 2,
+      "source": [
+        1316,
+        1354,
+        1497,
+        1663
+      ],
+      "expected": [
+        229.9661,
+        245.50987,
+        262.14689,
+        298.33882
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 67,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 466,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-12",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 2,
+      "source": [
+        1158,
+        1594,
+        1730,
+        1776
+      ],
+      "expected": [
+        195.43503,
+        287.66447,
+        289.08475,
+        317.33553
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 42,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [
+            [
+              200,
+              288,
+              300,
+              319
+            ]
+          ],
+          "reason": "guided",
+          "support": 4,
+          "ms": 463,
+          "iou": [
+            0.8003300951338888
+          ],
+          "filledIou": [
+            0.8001095235724598
+          ]
+        }
+      }
+    },
+    {
+      "id": "castle-A-13",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 2,
+      "source": [
+        1863,
+        895,
+        2002,
+        1038
+      ],
+      "expected": [
+        350.55367,
+        158.66776,
+        374.23729,
+        186.34868
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 85,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 473,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-14",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 2,
+      "source": [
+        1744,
+        1326,
+        1885,
+        1633
+      ],
+      "expected": [
+        319.27684,
+        240.44408,
+        344.58757,
+        295.26316
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              414,
+              231,
+              445,
+              294
+            ],
+            [
+              350,
+              239,
+              379,
+              296
+            ]
+          ],
+          "iou": [
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 52,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 450,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-15",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 2,
+      "source": [
+        2271,
+        822,
+        2428,
+        982
+      ],
+      "expected": [
+        409.85311,
+        140.03289,
+        440.58757,
+        171.15132
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 83,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 447,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-A-16",
+      "dataset": "castle",
+      "start": "A",
+      "target": "B",
+      "group": 2,
+      "source": [
+        2213,
+        979,
+        2563,
+        1622
+      ],
+      "expected": [
+        386.71186,
+        169.70395,
+        466.80226,
+        297.97697
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              391,
+              171,
+              467,
+              302
+            ]
+          ],
+          "iou": [
+            0.9076643205893463
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              391,
+              171,
+              467,
+              302
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 61,
+          "iou": [
+            0.9076643205893463
+          ],
+          "filledIou": [
+            0.9066504303545235
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 466,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-09",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1272,
+        738,
+        1516,
+        995
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 80,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 394,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-10",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1183,
+        990,
+        1605,
+        1307
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 70,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 390,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-11",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1316,
+        1354,
+        1497,
+        1663
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 57,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 380,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-12",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1158,
+        1594,
+        1730,
+        1776
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 38,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 377,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-13",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1863,
+        895,
+        2002,
+        1038
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 71,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 372,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-14",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1744,
+        1326,
+        1885,
+        1633
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 47,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 388,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-15",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        2271,
+        822,
+        2428,
+        982
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 75,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 389,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-A-16",
+      "dataset": "castle",
+      "start": "A",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        2213,
+        979,
+        2563,
+        1622
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 55,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 390,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-B-01",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 1,
+      "source": [
+        211,
+        502,
+        579,
+        952
+      ],
+      "expected": [
+        29.64972,
+        57.17105,
+        114.25989,
+        153.24013
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 82,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 472,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-B-02",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 1,
+      "source": [
+        224,
+        988,
+        513,
+        1266
+      ],
+      "expected": [
+        35.25424,
+        158.84868,
+        105.22034,
+        221.80921
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              34,
+              163,
+              105,
+              221
+            ],
+            [
+              32,
+              225,
+              102,
+              296
+            ],
+            [
+              137,
+              184,
+              185,
+              234
+            ]
+          ],
+          "iou": [
+            0.9033923182604772,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              34,
+              163,
+              105,
+              221
+            ]
+          ],
+          "iou": [
+            0.9033923182604772
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              34,
+              163,
+              105,
+              221
+            ],
+            [
+              32,
+              225,
+              102,
+              295
+            ],
+            [
+              137,
+              184,
+              185,
+              234
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 92,
+          "iou": [
+            0.9033923182604772,
+            0,
+            0
+          ],
+          "filledIou": [
+            0.90770466661798,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              34,
+              163,
+              105,
+              221
+            ]
+          ],
+          "reason": "guided",
+          "support": 4,
+          "ms": 478,
+          "iou": [
+            0.9033923182604772
+          ],
+          "filledIou": [
+            0.90770466661798
+          ]
+        }
+      }
+    },
+    {
+      "id": "castle-B-03",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 1,
+      "source": [
+        266,
+        1276,
+        434,
+        1597
+      ],
+      "expected": [
+        48.45198,
+        224.52303,
+        86.96045,
+        295.98684
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              47,
+              229,
+              89,
+              286
+            ],
+            [
+              51,
+              159,
+              91,
+              224
+            ]
+          ],
+          "iou": [
+            0.7438150681836702,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              47,
+              229,
+              89,
+              286
+            ],
+            [
+              51,
+              159,
+              91,
+              224
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 63,
+          "iou": [
+            0.7438150681836702,
+            0
+          ],
+          "filledIou": [
+            0.741514360313316,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 491,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-B-04",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 1,
+      "source": [
+        278,
+        1631,
+        391,
+        1717
+      ],
+      "expected": [
+        54.23729,
+        303.76645,
+        79.54802,
+        322.94408
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              53,
+              304,
+              81,
+              323
+            ]
+          ],
+          "iou": [
+            0.8913894823678136
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              53,
+              304,
+              81,
+              323
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 85,
+          "iou": [
+            0.8913894823678136
+          ],
+          "filledIou": [
+            0.8815063564403934
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 503,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-B-05",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 1,
+      "source": [
+        1228,
+        577,
+        1303,
+        781
+      ],
+      "expected": [
+        195.9774,
+        92.99342,
+        215.14124,
+        132.97697
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 45,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 508,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-B-06",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 1,
+      "source": [
+        872,
+        877,
+        1013,
+        1029
+      ],
+      "expected": [
+        148.61017,
+        146.00329,
+        177.35593,
+        177.12171
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              148,
+              146,
+              178,
+              177
+            ],
+            [
+              184,
+              149,
+              210,
+              178
+            ],
+            [
+              311,
+              159,
+              336,
+              186
+            ]
+          ],
+          "iou": [
+            0.9544994948181817,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              148,
+              146,
+              178,
+              177
+            ],
+            [
+              183,
+              149,
+              211,
+              178
+            ],
+            [
+              311,
+              159,
+              336,
+              186
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 88,
+          "iou": [
+            0.9544994948181817,
+            0,
+            0
+          ],
+          "filledIou": [
+            0.9465923644041397,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 476,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-B-07",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 1,
+      "source": [
+        665,
+        1023,
+        1172,
+        1622
+      ],
+      "expected": [
+        113.17514,
+        176.94079,
+        213.15254,
+        297.61513
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 82,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 477,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-B-08",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 1,
+      "source": [
+        1334,
+        389,
+        1475,
+        658
+      ],
+      "expected": [
+        218.75706,
+        61.15132,
+        247.50282,
+        112.17105
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              218,
+              62,
+              245,
+              112
+            ]
+          ],
+          "iou": [
+            0.872174938643791
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 57,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 485,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-01",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        211,
+        502,
+        579,
+        952
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 74,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 416,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-02",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        224,
+        988,
+        513,
+        1266
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 75,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 393,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-03",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        266,
+        1276,
+        434,
+        1597
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 52,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 399,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-04",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        278,
+        1631,
+        391,
+        1717
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 68,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 416,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-05",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        1228,
+        577,
+        1303,
+        781
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 40,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 398,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-06",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        872,
+        877,
+        1013,
+        1029
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 72,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 403,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-07",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        665,
+        1023,
+        1172,
+        1622
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 70,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 399,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-08",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 1,
+      "source": [
+        1334,
+        389,
+        1475,
+        658
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 52,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 394,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-B-09",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 2,
+      "source": [
+        1253,
+        775,
+        1495,
+        1015
+      ],
+      "expected": [
+        229.9661,
+        133.51974,
+        274.0791,
+        180.01645
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              179,
+              145,
+              214,
+              179
+            ],
+            [
+              308,
+              155,
+              339,
+              187
+            ],
+            [
+              228,
+              133,
+              272,
+              180
+            ]
+          ],
+          "iou": [
+            0,
+            0,
+            0.902272187466062
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              228,
+              133,
+              272,
+              180
+            ]
+          ],
+          "iou": [
+            0.902272187466062
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              179,
+              145,
+              214,
+              179
+            ],
+            [
+              308,
+              155,
+              339,
+              187
+            ],
+            [
+              228,
+              134,
+              272,
+              179
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 95,
+          "iou": [
+            0,
+            0,
+            0.8840623301038399
+          ],
+          "filledIou": [
+            0,
+            0,
+            0.889883589477222
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              228,
+              134,
+              272,
+              179
+            ]
+          ],
+          "reason": "guided",
+          "support": 4,
+          "ms": 474,
+          "iou": [
+            0.8840623301038399
+          ],
+          "filledIou": [
+            0.889883589477222
+          ]
+        }
+      }
+    },
+    {
+      "id": "castle-B-10",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 2,
+      "source": [
+        1172,
+        1012,
+        1574,
+        1315
+      ],
+      "expected": [
+        213.87571,
+        179.11184,
+        290.16949,
+        236.46382
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              225,
+              179,
+              283,
+              236
+            ]
+          ],
+          "iou": [
+            0.7529549240465758
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              225,
+              179,
+              283,
+              236
+            ]
+          ],
+          "iou": [
+            0.7529549240465758
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              226,
+              179,
+              282,
+              236
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 84,
+          "iou": [
+            0.7270280717018571
+          ],
+          "filledIou": [
+            0.7282748128039139
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              226,
+              179,
+              282,
+              236
+            ]
+          ],
+          "reason": "guided",
+          "support": 4,
+          "ms": 466,
+          "iou": [
+            0.7270280717018571
+          ],
+          "filledIou": [
+            0.7282748128039139
+          ]
+        }
+      }
+    },
+    {
+      "id": "castle-B-11",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 2,
+      "source": [
+        1272,
+        1357,
+        1450,
+        1649
+      ],
+      "expected": [
+        237.9209,
+        244.96711,
+        270.64407,
+        300.87171
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [
+            [
+              239,
+              242,
+              269,
+              302
+            ]
+          ],
+          "iou": [
+            0.8590849232071224
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 67,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [
+            [
+              239,
+              242,
+              269,
+              302
+            ]
+          ],
+          "reason": "guided",
+          "support": 4,
+          "ms": 468,
+          "iou": [
+            0.8590849232071224
+          ],
+          "filledIou": [
+            0.8609540017017869
+          ]
+        }
+      }
+    },
+    {
+      "id": "castle-B-12",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 2,
+      "source": [
+        1081,
+        1590,
+        1599,
+        1754
+      ],
+      "expected": [
+        209.35593,
+        288.38816,
+        312.76836,
+        321.31579
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 41,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 464,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-B-13",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 2,
+      "source": [
+        1939,
+        877,
+        2070,
+        1030
+      ],
+      "expected": [
+        336.81356,
+        161.92434,
+        361.9435,
+        187.79605
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              184,
+              149,
+              209,
+              178
+            ],
+            [
+              312,
+              158,
+              335,
+              187
+            ],
+            [
+              148,
+              146,
+              178,
+              177
+            ]
+          ],
+          "iou": [
+            0,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              184,
+              150,
+              209,
+              178
+            ],
+            [
+              312,
+              158,
+              335,
+              187
+            ],
+            [
+              148,
+              146,
+              178,
+              177
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 82,
+          "iou": [
+            0,
+            0,
+            0
+          ],
+          "filledIou": [
+            0,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 462,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-B-14",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 2,
+      "source": [
+        1766,
+        1329,
+        1906,
+        1632
+      ],
+      "expected": [
+        315.29944,
+        239.90132,
+        340.79096,
+        295.44408
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [
+            [
+              318,
+              243,
+              338,
+              287
+            ]
+          ],
+          "iou": [
+            0.621526260860979
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 53,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [
+            [
+              318,
+              243,
+              338,
+              287
+            ]
+          ],
+          "reason": "guided",
+          "support": 4,
+          "ms": 472,
+          "iou": [
+            0.621526260860979
+          ],
+          "filledIou": [
+            0.6313211818790861
+          ]
+        }
+      }
+    },
+    {
+      "id": "castle-B-15",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 2,
+      "source": [
+        2267,
+        774,
+        2437,
+        946
+      ],
+      "expected": [
+        410.57627,
+        148.71711,
+        438.96045,
+        177.66447
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              150,
+              146,
+              177,
+              176
+            ],
+            [
+              313,
+              158,
+              336,
+              186
+            ],
+            [
+              58,
+              115,
+              92,
+              152
+            ]
+          ],
+          "iou": [
+            0,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              150,
+              146,
+              177,
+              176
+            ],
+            [
+              313,
+              158,
+              336,
+              186
+            ],
+            [
+              58,
+              115,
+              92,
+              152
+            ]
+          ],
+          "reason": "ambiguous",
+          "support": 0,
+          "ms": 90,
+          "iou": [
+            0,
+            0,
+            0
+          ],
+          "filledIou": [
+            0,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 470,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "castle-B-16",
+      "dataset": "castle",
+      "start": "B",
+      "target": "A",
+      "group": 2,
+      "source": [
+        2139,
+        938,
+        2582,
+        1647
+      ],
+      "expected": [
+        400.0904,
+        177.12171,
+        463.36723,
+        293.45395
+      ],
+      "pillow": {
+        "single": {
+          "boxes": [
+            [
+              399,
+              178,
+              462,
+              290
+            ]
+          ],
+          "iou": [
+            0.9265848091306442
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              399,
+              178,
+              462,
+              290
+            ]
+          ],
+          "iou": [
+            0.9265848091306442
+          ]
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [
+            [
+              399,
+              178,
+              462,
+              290
+            ]
+          ],
+          "reason": "",
+          "support": 0,
+          "ms": 71,
+          "iou": [
+            0.9265848091306442
+          ],
+          "filledIou": [
+            0.9270674397314617
+          ]
+        },
+        "guided": {
+          "boxes": [
+            [
+              399,
+              178,
+              462,
+              290
+            ]
+          ],
+          "reason": "guided",
+          "support": 4,
+          "ms": 476,
+          "iou": [
+            0.9265848091306442
+          ],
+          "filledIou": [
+            0.9270674397314617
+          ]
+        }
+      }
+    },
+    {
+      "id": "wide-B-09",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1253,
+        775,
+        1495,
+        1015
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 79,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 394,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-10",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1172,
+        1012,
+        1574,
+        1315
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 69,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 399,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-11",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1272,
+        1357,
+        1450,
+        1649
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 59,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 387,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-12",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1081,
+        1590,
+        1599,
+        1754
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 39,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 391,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-13",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1939,
+        877,
+        2070,
+        1030
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 69,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 392,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-14",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        1766,
+        1329,
+        1906,
+        1632
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 47,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 390,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-15",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        2267,
+        774,
+        2437,
+        946
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 74,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 386,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    },
+    {
+      "id": "wide-B-16",
+      "dataset": "castle",
+      "start": "B",
+      "target": "wide",
+      "group": 2,
+      "source": [
+        2139,
+        938,
+        2582,
+        1647
+      ],
+      "expected": null,
+      "pillow": {
+        "single": {
+          "boxes": [],
+          "iou": []
+        },
+        "guided": {
+          "boxes": [],
+          "iou": []
+        }
+      },
+      "edge": {
+        "single": {
+          "boxes": [],
+          "reason": "weak",
+          "support": 0,
+          "ms": 59,
+          "iou": [],
+          "filledIou": []
+        },
+        "guided": {
+          "boxes": [],
+          "reason": "unsupported",
+          "support": 0,
+          "ms": 383,
+          "iou": [],
+          "filledIou": []
+        }
+      }
+    }
+  ]
+}

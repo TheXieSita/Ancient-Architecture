@@ -1,0 +1,37 @@
+.survey-paper { display: none; }
+@media print {
+  @page survey { size: A4; margin: 14mm 17mm 15mm; }
+  html:has(.survey-paper), body:has(> .survey-paper) {
+    display: block !important; width: auto; height: auto !important; overflow: visible !important;
+    background: white !important; margin: 0; padding: 0; color-scheme: light;
+  }
+  body:has(> .survey-paper) > :not(.survey-paper) { display: none !important; }
+  .survey-paper { page: survey; display: block; color: #203938; font: 10.5pt/1.55 "SimSun", "Songti SC", serif; overflow-wrap: anywhere; }
+  .survey-paper header { display: flex; justify-content: space-between; padding-bottom: 2mm; border-bottom: 3px double #91382c; color: #91382c; }
+  .survey-paper * { color:inherit; line-height:inherit; }
+  .survey-paper section { display:block; overflow:visible; }
+  .survey-paper h1 { font: bold 22pt/1.4 "SimSun",serif; letter-spacing: 2pt; margin: 4mm auto; text-align: center; }
+  .survey-paper h2 { font: bold 15pt/1.5 "SimSun",serif; border-bottom: 1px solid #7f968e; margin: 6mm 0 2mm; }
+  .survey-paper h3 { font: bold 12pt/1.5 "SimSun",serif; color: #803c2c; margin: 4mm 0 1mm; }
+  .survey-paper :is(h1,h2,h3,header) { break-after: avoid; }
+  .survey-paper header { font-size:10pt; }
+  .survey-paper p { margin: 1mm 0; orphans: 2; widows: 2; }
+  .survey-paper .survey-opinion { break-inside:avoid; margin: 2.5mm 0; }
+  .survey-paper .survey-reference { color:#435e58; font:8.5pt/1.45 "Microsoft YaHei",sans-serif; margin:0.5mm 0; }
+  .survey-paper img { display:block; width:100%; height:30mm; object-fit:contain; }
+  .survey-paper .survey-original { height:44mm; margin:2mm auto; }
+  .survey-plates { display:flex; gap:5mm; margin: 2mm 0; }
+  .survey-plates, .survey-paper footer, .survey-paper figure { break-inside:avoid; }
+  .survey-paper figure { flex:1; min-width:0; margin:0; }
+  .survey-paper figcaption { font: 8pt/1.45 "Microsoft YaHei",sans-serif; margin-top:2mm; }
+  .survey-paper footer { margin-top:4mm; border-top:1px solid #91382c; }
+  .survey-paper .survey-sign { margin-top:7mm; }
+}
+
+.survey-paper .survey-alert {
+  border-inline-start: 3px solid #943628;
+  padding-inline-start: .8em;
+  color: #812b21;
+  font-weight: 700;
+  break-inside: avoid;
+}

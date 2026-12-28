@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-__STYLE_HASH__'; script-src 'sha256-__SCRIPT_HASH__'">
+<title>补图找位实测 · 古建修缮局</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#172e2b; --muted:#495f5d; --rule:#dce4e1; --deep:#1b302f;
+  --accent:#086359; --gold:#ffcb61; --cyan:#79fff4; --paper:#f5f7f7;
+  --tray:#edf1f0; --white:#fff; --warn:#8b3b0c;
+  --raised:0 1px 2px #11292513,0 2px 5px #1129250b,inset 0 0 0 1px #102d2812;
+  font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;
+  color:var(--ink); background:var(--paper); font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body,figure,h1,h2,h3,p,ul {margin:0}
+button,select {font:inherit; color:inherit; cursor:pointer; min-height:44px; min-width:44px; border:1px solid transparent; border-radius:12px; background:none; touch-action:manipulation; transition:background-color .14s,box-shadow .14s,color .14s}
+button {padding:6px 13px}
+button:hover,select:hover {background-color:#e6eeec}
+button:active {box-shadow:inset 0 1px 5px #0522202a}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible {outline:3px solid #097fcd; outline-offset:3px}
+[hidden] {display:none!important}
+a {color:inherit; text-decoration:none; padding-block:10px; min-height:44px}
+a:hover {text-decoration:underline; text-underline-offset:4px}
+h1,h2,h3 {line-height:1.35}
+strong,b,h1,h2,h3 {font-weight:650}
+h2 {font-size:clamp(21px,2.15vw,27px); letter-spacing:.01em}
+h3 {font-size:17px}
+p {color:var(--muted); font-size:15px}
+.wrap {width:min(1224px,calc(100% - 72px)); margin-inline:auto; padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+.sources {position:absolute; pointer-events:none}
+header {background:#fff; border-bottom:1px solid var(--rule); padding-top:env(safe-area-inset-top)}
+.mast,.toolbar,.intro,.examples,.scale,nav,figcaption,.film>*,.key,#reverse,#guide,.key-list,.key-list li {display:flex; align-items:center}
+.mast {min-height:64px; gap:12px}
+.hall {color:var(--accent)}
+.institution {font:700 21px/1.15 "STKaiti","KaiTi","FangSong",serif; letter-spacing:.05em}
+h1 {font-size:17px; margin-left:6px; border-left:1px solid var(--rule); padding-left:18px}
+nav {margin-left:auto; gap:26px; color:var(--accent); font-size:15px}
+.intro {gap:18px; justify-content:space-between; margin:23px 0 17px}
+.intro p {margin-top:5px}
+.examples {gap:4px; flex:none}
+.examples button {font-size:15px; color:var(--muted); padding-inline:14px}
+.examples button:hover {background:var(--tray); color:var(--ink)}
+.examples button[aria-pressed=true] {color:var(--accent); background:white; box-shadow:var(--raised); font-weight:600}
+.plate {border-radius:19px; background:white; box-shadow:0 10px 38px #1336310a,0 1px 6px #1336310c,0 0 0 1px #17322c0a}
+.toolbar {padding:10px 16px; gap:12px; font-size:15px}
+#part {min-width:0; max-width:100%; padding:4px 14px 4px 12px; background-color:white; box-shadow:var(--raised); font-weight:600; font-size:16px}
+#reverse {justify-content:center; gap:7px; color:var(--accent); font-weight:550}
+#reverse svg {fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8; width:19px; height:19px}
+.scale,.modes {display:grid; grid-template-columns:1fr 1fr; position:relative; isolation:isolate; background:var(--tray); padding:3px; border-radius:15px; box-shadow:inset 0 1px 3px #1029260b}
+.scale {margin-left:auto}
+.modes {margin-left:auto}
+.modes::before,.scale::before {content:""; position:absolute; inset:3px auto 3px 3px; width:calc(50% - 3px); border-radius:12px; background:white; box-shadow:var(--raised); z-index:-1; transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.modes::before {background:var(--accent); box-shadow:inset 0 1px 0 #ffffff35,0 2px 4px #05372e23}
+.modes:has(button:nth-child(2)[aria-pressed=true])::before,.scale:has(button:nth-child(2)[aria-pressed=true])::before {transform:translateX(100%)}
+.scale button,.modes button {font-weight:550; color:var(--muted); padding-inline:16px}
+.modes button {display:flex; gap:7px; align-items:center; justify-content:center; padding-inline:22px}
+.modes svg {stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; width:19px; height:19px}
+.scale button[aria-pressed=true],.modes button[aria-pressed=true] {color:var(--accent); background:none; font-weight:650}
+.modes button[aria-pressed=true] {color:white}
+.compare,.reading {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+.compare,.film {background:var(--deep); color:#fff}
+.compare {gap:10px; padding:0 10px}
+figcaption {padding:8px 6px 9px; gap:16px; font-size:14px}
+figcaption strong {margin-right:auto; font-weight:550}
+.key {gap:6px; font-size:13px}
+.key::before {content:""; width:17px; height:11px; border:2px solid var(--gold)}
+.key.ref::before {border-color:var(--cyan); border-style:dashed}
+figure svg {display:block; width:100%; aspect-ratio:2/1; background:#0f2020; overflow:hidden; border-radius:8px}
+.compare.full svg {aspect-ratio:3/2}
+rect {fill:none; stroke-width:2.7; stroke:var(--gold); vector-effect:non-scaling-stroke}
+rect.ref {stroke:var(--cyan); stroke-dasharray:7 4}
+rect.under {stroke:#0c1e2b; stroke-width:5.2; stroke-opacity:.93}
+.film {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:13px 16px 15px}
+.film>* {gap:12px; min-width:0; text-align:left; font-size:15px}
+.film svg {width:51%; flex:none; height:58px; display:block; overflow:hidden; border-radius:7px; background:#122624}
+.film button,.sample {padding:7px; background:#ffffff09}
+.sample {border-color:transparent; color:#e2eeeb; padding-left:0; background:none}
+.film button small {display:block; font-size:13px; color:#deebe8; margin-top:2px}
+.film button:hover {background:#ffffff1e}
+.film button[aria-pressed=true] {border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold); background:#ffffff10}
+.film [aria-pressed=true] strong {color:#ffce70}
+.film button:focus-visible {outline-color:#fff}
+#empty {color:#e1f2f3; grid-column:2/-1}
+.reading {gap:36px; padding:20px 24px 18px}
+.reading p {margin-top:5px; text-wrap:pretty}
+#judgment[data-hit=yes] {color:var(--accent)}
+#judgment[data-hit=no] {color:var(--warn)}
+#guide {padding:9px 24px 10px; background:#e8f3ef; border-radius:0 0 19px 19px; gap:16px; color:#164d4c; font-size:15px}
+#guided {margin-left:auto; font-size:14px; min-width:max-content; color:var(--accent); box-shadow:var(--raised); background:#ffffffbf}
+#guided:hover {background:#fff}
+.notation {margin:14px 0 28px; padding-inline:2px; display:flex; gap:18px; justify-content:space-between; align-items:baseline; flex-wrap:wrap}
+.notation p,.notation summary {font-size:14px}
+.notation details {padding:0; border:0}
+.notation details[open] {width:100%}
+.notation details summary {padding:9px 0}
+.notation>p {flex:1 1 580px}
+.notation>details {flex:0 0 auto}
+.notation details[open] {flex:1 0 100%}
+.stages {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:12px 10px 14px; background:var(--deep)}
+.stages button {background:#ffffff0d; color:white; display:flex; gap:5px; justify-content:space-evenly; align-items:center; font-size:15px; line-height:1.4; padding:12px 6px}
+.stages button:hover {background:#ffffff1e}
+.stages button:focus-visible {outline-color:white}
+.stages button[aria-pressed=true] {color:var(--gold); background:#ffffff10; border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold)}
+.stages small {font-size:14px; font-weight:500}
+.stages small span {margin-left:6px}
+.compare-act {display:flex; align-items:center; gap:12px; padding:8px 22px 12px; border-top:1px solid var(--rule)}
+.compare-act p {flex:1}
+.compare-act button,.review-pick button {color:var(--accent); font-size:14px; font-weight:600}
+.review-pick {margin-top:14px; padding-inline:0}
+.review-pick a {display:inline-block; color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+.review-pick button {margin-right:8px; background:white; box-shadow:var(--raised); margin-bottom:10px}
+.review-pick button[aria-pressed=true] {background:var(--accent); color:white}
+.ledger {border-top:1px solid var(--rule); padding:32px 2px; scroll-margin-top:10px}
+.section-heading {display:flex; justify-content:space-between; align-items:center; gap:16px}
+.section-heading .modes {font-size:14px; flex:none}
+.ledger>p,.ledger>h2+p,aside p {margin-top:10px; max-width:66em}
+.map {margin-top:20px}
+.map-row {display:grid; grid-template-columns:120px repeat(14,minmax(0,1fr)); gap:8px; align-items:center; margin-bottom:10px}
+.map-row strong {font-size:15px}
+.map-row button,.key-list span {background:#e6ebea; border-radius:9px; color:var(--muted); text-align:center}
+.map-row button {display:flex; flex-direction:column; align-items:center; line-height:1.3; padding:5px 0; font-size:14px}
+.map-row button span {font-size:17px; font-weight:700}
+.map-row button:hover {border-color:var(--accent)}
+.map-row button[aria-current=true] {outline:2px solid var(--deep); outline-offset:1px}
+.map-row button.show,.key-list .show {color:white; background:var(--accent)}
+.map-row button.held,.key-list .held {color:#10584f; background:#d6eae4}
+.map-row button.fail,.key-list .fail {color:var(--warn); background:#f8e3d2}
+.map-row button.lost,.key-list .lost {color:#782331; background:#f6dde1}
+.key-list {list-style:none; padding:0; margin:14px 0; flex-wrap:wrap; gap:8px 18px; font-size:14px}
+.key-list li {gap:6px}
+.key-list span {width:24px; font-size:16px; line-height:24px; font-weight:600}
+details {border-top:1px solid var(--rule)}
+details>summary {font-weight:600; color:var(--accent); cursor:pointer; padding:15px 0; min-height:44px}
+details[open]>summary {padding-bottom:8px}
+details p {margin:0 0 12px; max-width:68em}
+details details {margin:0 0 8px 12px}
+details ol {margin:0 0 14px; padding-left:24px; font-size:15px; max-width:68em}
+details li {margin-bottom:8px}
+#rules {margin-top:18px}
+table {width:100%; border-spacing:0; border-radius:12px; overflow:hidden; background:#fff; margin:16px 0; font-size:15px}
+th,td {border-bottom:1px solid var(--rule); padding:8px 10px; text-align:center}
+thead {background:#e5ebe9}
+th:first-child,td:first-child {text-align:left; padding-left:16px}
+tbody tr:last-child>* {border-bottom:none}
+tbody tr:nth-child(even) {background:#f8fbfb}
+tbody tr.active {background:#dbefeb}
+aside {border-left:4px solid #528f8e; padding:2px 18px 4px; margin:4px 0 34px}
+aside h2 {font-size:19px}
+footer {padding:22px 0 calc(22px + env(safe-area-inset-bottom)); background:#e9eeec; overflow-wrap:anywhere}
+footer p,footer summary {font-size:14px}
+footer details {border:none}
+.sr {position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+@media(max-width:1040px) {
+  .wrap {width:calc(100% - 44px)}
+  .examples button {font-size:14px; padding-inline:9px}
+  .film {gap:7px; padding:11px}
+  .film>* {font-size:14px; gap:8px}
+  .film svg {width:48%; height:50px}
+  .map-row {grid-template-columns:98px repeat(14,minmax(0,1fr)); gap:6px}
+  .stages button {flex-direction:column; padding:8px 4px; gap:2px}
+  .modes button {padding-inline:14px}
+  .toolbar {gap:8px}
+  .toolbar button {padding-inline:11px}
+  #part {padding-right:0}
+  .notation {gap:5px}
+  .intro p {font-size:14px}
+}
+@media(max-width:850px) {
+  .map-row {grid-template-columns:repeat(14,minmax(0,1fr))}
+  .map-row strong {grid-column:1/-1}
+}
+@media(max-width:830px) {
+  .wrap {width:calc(100% - 32px)}
+  .intro {display:block; margin:16px 0 12px}
+  .examples {margin-top:12px; display:grid; grid-template-columns:repeat(4,1fr)}
+  .film>* {flex-direction:column; gap:5px; justify-content:center}
+  .film button span {display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0 6px}
+  .film svg {width:100%}
+  .film button small {margin-top:0}
+  .reading {padding:16px; gap:20px}
+  .reading p,#guide,.ledger p,aside p {font-size:14px}
+  h3 {font-size:16px}
+  #guide {padding:8px 16px}
+  .toolbar {gap:7px; padding:9px 12px}
+  .toolbar button {padding-inline:10px}
+  .toolbar .modes {flex:none}
+  .toolbar .modes svg {display:none}
+  .toolbar .scale {flex:none}
+  .section-heading {align-items:flex-start; flex-direction:column; gap:8px}
+  .section-heading .modes {margin-left:0}
+  #part {font-size:15px; padding-right:8px; flex:0 1 300px}
+  figcaption {font-size:13px; gap:10px; padding-inline:2px}
+  .key {font-size:12px; gap:5px}
+  .key::before {width:15px; height:10px}
+  th,td {padding:7px 5px; font-size:14px}
+}
+@media(max-width:735px) {
+  .map-row {grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+@media(max-width:680px) {
+  .wrap {width:calc(100% - 24px)}
+  .mast {gap:8px; min-height:53px}
+  .hall {width:32px; height:32px}
+  .institution {display:none}
+  h1 {border:0; margin:0; padding:0; font-size:17px}
+  nav {gap:14px; font-size:14px}
+  .intro {margin:14px 0 10px}
+  .intro p {font-size:13px}
+  #headline .longer {display:none}
+  .examples {margin-top:9px; padding:2px; gap:2px}
+  .examples button {padding:4px 0; font-size:14px}
+  .toolbar {padding:7px 8px; font-size:14px; gap:5px; flex-wrap:wrap}
+  .toolbar .modes {flex:1 0 100%; order:-1}
+  .toolbar .modes svg {display:block}
+  .toolbar button {padding-inline:7px}
+  #part {font-size:14px; padding-left:4px; padding-right:0; flex:1}
+  #reverse {gap:3px; flex:none}
+  #reverse svg {width:17px; height:17px}
+  #reverse span {display:none}
+  #reverse::after {content:"反向"}
+  .scale {gap:1px; flex:none}
+  .compare,.reading {grid-template-columns:1fr}
+  .compare {padding:0 7px; gap:0}
+  figcaption {min-height:33px; padding:5px 2px}
+  .film {padding:10px 7px 12px; gap:5px}
+  .film>* {font-size:13px; text-align:center; gap:3px}
+  .film button,.sample {padding:5px 3px}
+  .film button span {display:block}
+  .film button small {font-size:12px; line-height:1.4}
+  .film svg {height:clamp(33px,9vw,50px)}
+  .stages {padding:10px 7px 12px; gap:5px}
+  .stages button {padding:7px 0; border-radius:9px; font-size:14px; text-align:center}
+  .stages small {font-size:13px}
+  .stages small span {display:block; margin:0}
+  .compare-act {padding:10px 14px; flex-wrap:wrap; gap:4px}
+  .compare-act p {flex:1 1 100%; font-size:14px}
+  .compare-act button {padding-inline:0}
+  .section-heading .modes {width:100%}
+  .stages strong {font-weight:600}
+  .sample {justify-content:flex-start}
+  .reading {padding:14px; gap:12px}
+  #guide {gap:6px; flex-wrap:wrap; padding:10px 14px}
+  .notation {margin:10px 1px 15px}
+  .notation p {font-size:13px}
+  .map-row {grid-template-columns:repeat(7,minmax(0,1fr))}
+  .ledger {padding-block:22px}
+  .key-list {font-size:13px; display:grid; grid-template-columns:1fr 1fr; column-gap:6px}
+  table {table-layout:fixed}
+  th,td,th:first-child,td:first-child {padding:7px 2px; font-size:13px; text-align:center; overflow-wrap:anywhere}
+  #compareTable table th:first-child {width:28%}
+  #calibrationTable table th:first-child,#visSummary table th:first-child {width:24%}
+  #transferTable table th:first-child {width:21%}
+  #transferTable td,#transferTable th {font-size:12px; padding-inline:0}
+  details details {margin-left:0}
+  details ol {font-size:14px}
+  footer p,footer summary {font-size:13px}
+}
+@media(max-width:375px) {
+  .map-row {grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:365px) {
+  .wrap {width:calc(100% - 16px)}
+  .mast {gap:5px}
+  h1 {font-size:15px}
+  nav,.examples button {font-size:13px}
+  nav {gap:10px}
+  .key {font-size:12px}
+  figcaption {gap:6px}
+  .film>* {font-size:12px}
+  .film button,.sample {padding-inline:2px}
+  #part {font-size:13px}
+  #reverse svg {width:16px}
+  .toolbar button {padding-inline:5px}
+  .stages button {font-size:13px}
+  .toolbar .scale button {padding-inline:3px}
+  #transferTable td,#transferTable th {font-size:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {transition:none!important; animation:none!important}
+}
+@media(forced-colors:active) {
+  rect {stroke:CanvasText}
+  rect.under {stroke:Canvas}
+  [aria-pressed=true] {outline:2px solid Highlight}
+}
+</style>
+</head>
+<body>
+<svg class="sources" aria-hidden="true" focusable="false" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <image id="wide" width="3000" height="2000" href="data:image/jpeg;base64,__WIDE_JPEG__"/>
+    <image id="near" width="3888" height="2592" href="data:image/jpeg;base64,__NEAR_JPEG__"/>
+    <path id="swap" d="M3 8h17l-4-4m5 12H4l4 4"/>
+    <path id="crops" d="M5 3v13a3 3 0 0 0 3 3h13M3 5h13a3 3 0 0 1 3 3v13M9 9h6v6H9z"/>
+    <path id="align" d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4m5-3h8m-4-4v8"/>
+  </defs>
+</svg>
+<header><div class="wrap mast">
+  <svg class="hall" width="43" height="43" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path d="M24 4v4M8 17Q19 14 24 8q5 6 16 9-16 3-32 0ZM13 19v3m22-3v3M13 22l-8 3q19 4 38 0l-8-3M11 27v3m26-3v3M11 30l-8 3q21 4 42 0l-8-3M9 35v6m30-6v6M17 36v5m14-5v5M5 42h38"/>
+    <path d="M22 17h4v5h-4z" stroke-width="1.4" fill="currentColor"/>
+  </svg>
+  <span class="institution">古建修缮局</span><h1>补图找位实测</h1>
+  <nav aria-label="页内导航">
+    <a href="#records">28 次记录</a><a href="#methods">计算方法</a>
+  </nav>
+</div></header>
+<noscript>请在启用 JavaScript 的浏览器里离线打开本页。</noscript>
+<main class="wrap">
+  <section id="review" aria-labelledby="title">
+    <div class="intro">
+      <div><h2 id="title">换个角度，还是同一处吗？</h2>
+      <p id="headline"></p></div>
+      <div id="rawExamples" class="examples" role="group" aria-label="候选回放示例">
+        <button data-example="wide-10">彩画误配</button>
+        <button data-example="wide-08">左门命中</button>
+        <button data-example="near-12">三门相似</button>
+        <button data-example="wide-01">漏掉顶饰</button>
+      </div>
+      <div id="calibrationExamples" class="examples" role="group" aria-label="整图校准示例" hidden>
+        <button data-example="wide-02" data-step="final">找回竖匾</button>
+        <button data-example="near-06" data-step="final">左檐错位</button>
+        <button data-example="wide-13" data-step="final">右门撤回</button>
+        <button data-example="wide-06" data-step="projected">投影越界</button>
+      </div>
+    </div>
+    <div class="plate">
+      <div class="toolbar">
+        <select id="part" aria-label="选择祈年殿部位"></select>
+        <button id="reverse" aria-label="反向查找"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#swap"/></svg><span>反向查找</span></button>
+        <div class="modes" role="group" aria-label="选择找位实验">
+          <button data-mode="raw" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#crops"/></svg>候选回放</button>
+          <button data-mode="calibration" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#align"/></svg>整图校准</button>
+        </div>
+        <div class="scale" role="group" aria-label="照片范围">
+          <button id="detail" aria-pressed="true">局部</button><button id="full" aria-pressed="false">全图</button>
+        </div>
+      </div>
+      <div class="compare">
+        <figure>
+          <figcaption><strong id="from"></strong><span class="key ref">原选区</span></figcaption>
+          <svg id="before" role="img"></svg>
+        </figure>
+        <figure>
+          <figcaption><strong id="to"></strong><span class="key ref">AI 目测参考</span><span id="legend" class="key hit"></span></figcaption>
+          <svg id="after" role="img"></svg>
+        </figure>
+      </div>
+      <div class="film" role="group" aria-label="查看筛选前的候选">
+        <div class="sample"><svg id="original" aria-hidden="true"></svg><strong>前图选区</strong></div>
+        <button data-rank="0"><svg aria-hidden="true"></svg><span><strong>候选 1</strong><small></small></span></button>
+        <button data-rank="1"><svg aria-hidden="true"></svg><span><strong>候选 2</strong><small></small></span></button>
+        <button data-rank="2"><svg aria-hidden="true"></svg><span><strong>候选 3</strong><small></small></span></button>
+        <p id="empty" hidden>选区过于狭长，未生成候选。</p>
+      </div>
+      <div class="stages" role="group" aria-label="切换补图上的框，原片视野保持不变" hidden>
+        <button data-stage="single"><strong>单区首框</strong><small></small></button>
+        <button data-stage="projected"><strong>整图投影</strong><small></small></button>
+        <button data-stage="assess"><strong>局部校正</strong><small></small></button>
+        <button data-stage="final"><strong>最终校准</strong><small></small></button>
+      </div>
+      <div class="reading" aria-live="polite" aria-atomic="true">
+        <span class="sr" id="recap"></span>
+        <div class="result">
+          <h3 id="judgment"></h3>
+          <p id="explain"></p>
+        </div>
+        <div class="decision"><h3 id="display"></h3><p id="policy"></p></div>
+      </div>
+      <div id="guide" hidden><span></span><button id="guided"></button></div>
+      <div class="compare-act" id="comparison" hidden>
+        <p id="paired"></p><button id="jumpRaw">回看原始候选</button>
+      </div>
+    </div>
+    <details class="review-pick" id="pick" hidden>
+      <summary id="pickTitle"></summary>
+      <p id="pickDetail"></p>
+      <div id="pickLinks"></div>
+      <p>候选编号已换回原始排名。模型可答无法确定，换序两次都选同一个框才记为一致。<a href="#vision">查看全部换序结果</a></p>
+    </details>
+    <div class="notation">
+      <p>交并比是两框重叠面积占合并面积的比例，达到 0.50 计命中。参考框由独立 AI 目测，未经专家认定。</p>
+      <details id="measure">
+        <summary>本次坐标与分数 <span id="trialId"></span></summary>
+        <p id="inspection"></p>
+        <div id="values"></div>
+        <p id="rectangles"></p>
+      </details>
+    </div>
+  </section>
+
+  <section class="ledger" id="records" aria-labelledby="record-heading">
+    <div class="section-heading">
+      <h2 id="record-heading">28 次查找，哪些会给出候选？</h2>
+      <div class="modes" role="group" aria-label="记录表统计口径">
+        <button data-mode="raw" aria-pressed="true">候选回放</button>
+        <button data-mode="calibration" aria-pressed="false">整图校准</button>
+      </div>
+    </div>
+    <p id="overview"></p>
+    <div class="map" aria-label="按方向回放各部位" id="map"></div>
+    <ul class="key-list" id="rawKey">
+      <li><span class="show">✓</span>首选命中且展示</li>
+      <li><span class="held">○</span>首选命中但未展示</li>
+      <li><span class="fail">×</span>首选未命中</li>
+      <li><span class="none">–</span>无候选</li>
+    </ul>
+    <ul class="key-list" id="calibrationKey" hidden>
+      <li><span class="show">＋</span>校准新增命中</li>
+      <li><span class="held">✓</span>两种都命中</li>
+      <li><span class="lost">↓</span>仅单区命中</li>
+      <li><span class="fail">×</span>校准框错位</li>
+      <li><span class="none">–</span>都未给框</li>
+    </ul>
+    <p id="mapHelp"></p>
+  </section>
+
+  <div id="methods">
+  <section class="ledger" id="calibration" aria-labelledby="calibration-heading">
+    <h2 id="calibration-heading">校准多找回了哪些位置？</h2>
+    <p id="calibrationSummary"></p>
+    <div id="calibrationTable"></div>
+    <p>两座建筑分别列出首框命中数 / 可见数。错位、漏检和越界只统计祈年殿。两组实拍照片都在开发时用过，只用于诊断。</p>
+    <details>
+      <summary>为什么局部校正命中更多，最后还会撤回？</summary>
+      <p>整图投影先用两张照片中匹配的特征点估算位置。局部校正在附近比较明暗和纹样，调整大小和边界。最终校准再检查外观、距离和证据是否一致。单区首框是单独运行的对照，校准可使用未通过单区展示门槛的线索。</p>
+      <p id="withdrawn"></p>
+      <p>校准对照在浏览器里直接解码原片并按原片像素计分。候选回放沿用早期单区实验，在 512 × 341 搜索图上计分。两轮采样和取整方式不同，不能把原始候选当作校准对照里的单区首框。</p>
+    </details>
+    <details id="stress">
+      <summary>另看预先留出的 96 次压力测试</summary>
+      <p id="stressSummary"></p>
+      <p>14 对图由两张底图进行曝光、视角、构图和遮挡等变换，另 2 对图互换不同建筑。部位重复使用，金塘底图参与过单区排序器训练。留出的是题目和变换，不能据此判断新建筑或新机位的实拍表现。</p>
+    </details>
+  </section>
+
+  <section class="ledger" id="rawMethods" aria-labelledby="method-heading">
+    <h2 id="method-heading">原始候选怎样算，界面怎样选？</h2>
+    <p>早期单区实验中，祈年殿初筛第一命中 19 次，重新排序后降到 17 次。下表每列都以该组全部查找次数为分母。</p>
+    <div id="compareTable"></div>
+    <p>“有候选过线”和“界面有展示”统计给出候选的次数，其余行统计命中次数。前三里有一个框命中就计一次。排序分用于比较候选，不能当作命中概率。</p>
+    <details id="rules">
+      <summary>从 6 × 6 网格到手动确认</summary>
+      <ol>
+        <li><b>寻找相似区域。</b>前图先裁选区，长边缩至最多 232 像素。补图长边最多 512 像素。对不同大小的窗口划分 6 × 6 格，比较明暗和色彩分布，微调边界，去掉高度重叠的框。</li>
+        <li><b>给局部排序。</b>4 × 4 格看整体，10 × 10 和 16 × 16 格看明暗、纹样与边缘。用 19 项特征做逻辑回归，把这些线索加权汇成排序分。拟合只用了金塘岛老屋一张公开照片变换得到的 200 个窗口。</li>
+        <li><b>筛选和展示。</b>保留排序分至少 0.80 的前三个不同候选。前两名分差小于 0.13 时提示多处相似。若此时仅一项过线，单框界面也不展示它。这个例外由首轮误配补入，首轮不能独立验证这条例外。展示时也不预选。</li>
+        <li><b>事后核对。</b>参考框由其他 AI 会话在未见算法输出时目测。交并比等于两框重叠面积除以两框合起来占的面积。参考框不参与排序，命中也不能证明实物相同。</li>
+      </ol>
+      <p>含透明像素、采样短边不足 24 像素、前图选区长宽比超过 4 倍，或画面缺少可比细节时，都可能无法找位。回放保留当时采样结果，浏览器重采样可能产生不同候选。</p>
+    </details>
+    <details id="second">
+      <summary>另一座建筑的 32 次查找</summary>
+      <p>追加核验用公开 openMVG SceauxCastle 的两张照片，16 个部位互换方向，同一模型和展示规则。两张照片曾用于功能验收，未用于本模型拟合或选择门槛。本页仅收录数字。</p>
+      <p id="castle"></p>
+      <div id="byType"></div>
+      <details id="allTransfer">
+        <summary>展开全部 32 条数值</summary>
+        <p>编号首字母表示前图，A、B 互为补图。三列数值为原始候选与参考框的交并比。过线与展示两列按候选个数计。</p>
+        <div id="transferTable"></div>
+      </details>
+    </details>
+    <details id="controls">
+      <summary>没有目标时，会不会误报？</summary>
+      <p id="negative"></p><p>首轮跨建筑对照用的老屋照片参与过训练。对照中单框界面没有展示候选，不能推断换一张照片也不会误报。</p>
+    </details>
+    <details id="geometry" hidden>
+      <summary>另做一组实验，把同图其他部位也用上</summary>
+      <p>按原有次序将祈年殿每 7 处、另一座建筑每 8 处分组。用同组其他部位的候选推算本处大概位置，再从本处原始候选里复核。单独使用“参照其他选区”时，支持不足就不推荐位置。</p>
+      <p id="geoSummary"></p>
+      <p>合并统计时优先采用同组支持的候选，没有时再计入单框界面的首选。这项探索沿用已看过的两组记录，仍需独立复测。</p>
+    </details>
+    <details id="vision" hidden>
+      <summary>本机视觉模型换序对照</summary>
+      <p>给 Qwen3-VL-2B-Instruct 看前图局部和三张候选，允许答无法确定。调换候选顺序再问一次，看它能否两次指向同一个框。只给原始候选齐全的题看图，跳过和拒答都不算命中。</p>
+      <p id="visTotals"></p>
+      <div id="visSummary"></div>
+      <p id="visStable"></p>
+      <p id="visFalse"></p>
+    </details>
+  </section>
+  </div>
+  <aside>
+    <h2>想用自己的照片试试？</h2>
+    <p>本页只回放已保存的结果。请另行打开同目录的《我的复拍任务.html》，使用“按前图找位”核对局部。</p>
+  </aside>
+</main>
+<footer><div class="wrap">
+  <p>远景由 Fong Chen（Charlie fong）拍摄于 2010 年，公有领域。近景由 Gary Todd 拍摄于 2008 年，CC0 1.0。局部取景与标框用于教学，查找顺序不表示时间先后。</p>
+  <details><summary>原片出处与复核材料</summary>
+    <p>Wikimedia Commons 远景为 File:Hall_of_Prayer_for_Good_Harvest.JPG，近景为 File:Beijing_Temple_of_Heaven_-_Flickr.jpg。两张原片以原始字节嵌入，离线查看。</p>
+    <p>参考框见 scripts/locator_pairs.json。评测约定和两组结果见 docs/locator-protocol.md、docs/locator-eval.json、docs/locator-transfer.json。<span id="moreSources"></span></p>
+  </details>
+</div></footer>
+<script>
+const data = __TRIALS__;
+const byId=id=>document.getElementById(id);
+const query=selector=>Array.from(document.querySelectorAll(selector));
+const text=(id,value)=>{byId(id).textContent=value};
+const make=(name,value)=>{
+  const element=document.createElement(name);
+  if(value!==undefined)element.textContent=value;
+  return element;
+};
+const svg=(name,attrs)=>{
+  const node=document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(const [key,v] of Object.entries(attrs))node.setAttribute(key,v);
+  return node;
+};
+const table=(id,head,rows,caption,active=-1)=>{
+  const box=make('table');
+  box.createCaption().textContent=caption;
+  box.caption.className='sr';
+  const titles=box.createTHead().insertRow(),body=box.createTBody();
+  for(const h of head){
+    const th=make('th',h); th.scope='col'; titles.append(th);
+  }
+  rows.forEach((line,i)=>{
+    const tr=body.insertRow();
+    if(i===active)tr.className='active';
+    line.forEach((item,j)=>{
+      const cell=make(j?'td':'th',item);
+      if(j===0)cell.scope='row';
+      tr.append(cell);
+    });
+  });
+  byId(id).replaceChildren(box);
+};
+const fixed=(n,digits=3)=>n==null?'—':n.toFixed(digits);
+const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on));
+const pad=n=>String(n).padStart(2,'0');
+const names={wide:'远景',near:'近景'};
+const date={wide:'2010',near:'2008'};
+const trials=Object.fromEntries(data.rows.map(t=>[t.id,t]));
+const buttons=query('[data-rank]');
+const cases=query('[data-example]');
+const modes=query('[data-mode]');
+const stages=query('[data-stage]');
+const stageNames=Object.fromEntries(stages.map(el=>[el.dataset.stage,el.querySelector('strong').textContent]));
+const verdict={hit:'命中',misplaced:'错位',miss:'未给框',error:'越界'};
+const valid=reply=>reply.decision==='hit'||reply.decision==='misplaced';
+const resultLabel=reply=>verdict[reply.decision]+(valid(reply)?' '+fixed(reply.iou):'');
+const rect=b=>'['+b.join(', ')+']';
+const coord=(v,w,h)=>v.map((n,i)=>n*(i%2?h:w)/data.lattice[i%2]);
+const viewBox=([x,y,r,b])=>[x,y,r-x,b-y].join(' ');
+let current='wide-10',index=0,full=false,calibrated=false,stage='final';
+const fields=()=>{
+  const [start,num]=current.split('-');
+  const row=trials[current],target=start==='near'?'wide':'near';
+  return {row,start,target,pair:data.pairs[Number(num)-1],num,choice:row.raw[index]};
+};
+
+// Show the surrounding bays when comparing the doors. Always include both plotted
+// boxes, even if the result falls far from the selected part of the building.
+function scope(frame,reference,selected,num){
+  const [W,H]=data.sizes[frame];
+  if(full)return [0,0,W,H];
+  const doors={wide:[1030,687,1970,1157],near:[280,924,3630,2599]};
+  const [a,c,u,v]=reference;
+  const [i,j,k,l]=selected||reference;
+  let x=Math.min(a,i),y=Math.min(c,j),r=Math.max(u,k),b=Math.max(v,l);
+  let width=Math.max((r-x)*1.16,(b-y)*2.32,(u-a)*2.5,(v-c)*4.4,W*.16);
+  if(Number(num)>=8){
+    const base=doors[frame];
+    x=Math.min(base[0],x); y=Math.min(base[1],y);
+    r=Math.max(base[2],r); b=Math.max(base[3],b);
+    width=Math.max(r-x,(b-y)*2);
+  }
+  width=Math.min(W,width);
+  const height=Math.min(H,Math.max(width/2,(b-y)*1.02));
+  const left=Math.min(W-width,Math.max(0,(x+r-width)/2));
+  const top=Math.min(H-height,Math.max(0,(y+b-height)/2));
+  return [left,top,left+width,top+height];
+}
+function image(element,frame,bounds,clip=false){
+  element.replaceChildren();
+  const [x,y,r,b]=bounds;
+  element.setAttribute('viewBox',viewBox(bounds));
+  const bitmap=svg('use',{href:'#'+frame});
+  if(clip){
+    // The inner viewport cuts the exact window before it is fitted to the strip.
+    const inner=svg('svg',{x,y,width:r-x,height:b-y,viewBox:viewBox(bounds),overflow:'hidden'});
+    inner.append(bitmap); element.append(inner);
+  }else element.append(bitmap);
+}
+function outline(element,box,kind){
+  const [x,y,r,b]=box;
+  for(const cls of [kind+' under',kind]){
+    element.append(svg('rect',{x,y,width:r-x,height:b-y,class:cls}));
+  }
+}
+// All four native-pixel methods share one viewport. An invalid projection is
+// evidence of an error and must never be moved, clipped or painted on the photo.
+function extent(calibration){
+  const boxes=Object.values(calibration).filter(valid).map(reply=>reply.box);
+  if(!boxes.length)return null;
+  return [0,1,2,3].map(i=>(i<2?Math.min:Math.max)(...boxes.map(b=>b[i])));
+}
+function draw({row,start,target,pair,num,choice}){
+  const before=byId('before'),after=byId('after');
+  const reply=row.calibration[stage];
+  const found=calibrated?(valid(reply)?reply.box:null):choice&&coord(choice.box,...data.sizes[target]);
+  text('from','前图　'+date[start]+' '+names[start]);
+  text('to','补图　'+date[target]+' '+names[target]);
+  const label=calibrated?stageNames[stage]:'候选 '+(index+1);
+  text('legend',label);
+  byId('legend').hidden=!found;
+  image(before,start,scope(start,pair[start],null,num));
+  outline(before,pair[start],'ref');
+  before.setAttribute('aria-label','前图'+names[start]+'，虚线框标出'+pair.name);
+  image(after,target,scope(target,pair[target],calibrated?extent(row.calibration):found,num));
+  if(found)outline(after,found,calibrated?'calibrated':'candidate');
+  outline(after,pair[target],'ref');
+  after.setAttribute('aria-label','补图'+names[target]+'，虚线框是'+pair.name+'的独立 AI 目测参考。'+
+    (found?'实线为'+label+'，交并比 '+fixed(calibrated?reply.iou:choice.overlap):
+      calibrated?label+verdict[reply.decision]+'，不绘制实线框。':'此处没有候选。'));
+  document.querySelector('.film').hidden=calibrated;
+  document.querySelector('.stages').hidden=!calibrated;
+  if(calibrated){
+    for(const button of stages){
+      const key=button.dataset.stage,item=row.calibration[key];
+      pressed(button,key===stage);
+      button.setAttribute('aria-label',stageNames[key]+'，'+verdict[item.decision]+(valid(item)?'，交并比 '+fixed(item.iou):''));
+      button.querySelector('small').replaceChildren(verdict[item.decision],make('span',fixed(item.iou)));
+    }
+    return;
+  }
+  image(byId('original'),start,pair[start],true);
+  byId('empty').hidden=!!row.raw.length;
+  buttons.forEach((button,i)=>{
+    const c=row.raw[i],preview=button.querySelector('svg');
+    button.hidden=!c;
+    pressed(button,i===index&&!!c);
+    if(!c){preview.replaceChildren(); return}
+    const label=i<row.shown?'界面展示':i<row.given?'过线隐藏':'未过线';
+    button.querySelector('small').textContent=label;
+    button.setAttribute('aria-label','查看候选 '+(i+1)+'，'+label+'，排序分 '+fixed(c.rank,4)+'，交并比 '+fixed(c.overlap));
+    image(preview,target,coord(c.box,...data.sizes[target]),true);
+  });
+}
+function picks({row}){
+  const answers=row.picks,box=byId('pick');
+  box.hidden=calibrated||!data.visual;
+  if(box.hidden)return;
+  const label=value=>value===null?'无法确定':'候选 '+(value+1);
+  if(!answers){
+    text('pickTitle','视觉模型未测此处，候选不足三个');
+    text('pickDetail','这次没有调用模型，仍计入该组总数。');
+    delete byId('pickLinks').dataset.trial;
+    byId('pickLinks').replaceChildren();
+    return;
+  }
+  const [a,b]=answers;
+  const outcome=a!==b?'两次选择不同':a===null?'两次都无法确定':
+    '两次都选'+label(a)+'，'+(row.raw[a].overlap>=.5?'命中':'未命中');
+  text('pickTitle','视觉模型换序复查 · '+outcome);
+  text('pickDetail','Qwen3-VL-2B-Instruct 首次回答“'+label(a)+'”，调换三张图的顺序后回答“'+label(b)+'”。');
+  const selected=[...new Set(answers.filter(n=>n!==null))];
+  const links=byId('pickLinks');
+  if(links.dataset.trial!==row.id){
+    links.dataset.trial=row.id;
+    links.replaceChildren(...selected.map(rank=>{
+      const button=make('button','查看'+label(rank)+'，交并比 '+fixed(row.raw[rank].overlap));
+      button.dataset.pick=rank;
+      button.addEventListener('click',()=>{
+        show(current,rank);
+        buttons[rank].focus({preventScroll:true});
+        document.querySelector('.compare').scrollIntoView({block:'nearest'});
+      });
+      return button;
+    }));
+  }
+  for(const button of links.children)pressed(button,Number(button.dataset.pick)===index);
+}
+function describeCalibration({row,pair,start,target}){
+  const c=row.calibration,reply=c[stage],ok=valid(reply);
+  const reasons={
+    both:'局部搜索也支持这个位置，最终框合并了两条线索。',
+    return:'从补图反查能回到原选区，但仍需人工比对边界。',
+    geometry:'未得到可采用的局部校正框。仅凭这一记录，无法断定两图没有共同特征。',
+    appearance:'局部外观相似度或领先幅度不足，最终未给框。',
+    conflict:'局部候选与校正框未能相互印证，也未满足反向核对条件。',
+  };
+  const singleReason={
+    weak:'单区排序分不足 0.80，未给框。',
+    size:'选区过于狭长，未给框。',
+    ambiguous:'相似位置竞争接近，只有一个候选过线时也会被隐藏。',
+  };
+  const help={
+    single:ok?'单独搜索时展示 '+reply.count+' 个候选。这里只计筛选后的第一框。':singleReason[reply.reason],
+    projected:ok?'按 '+reply.support+' 对共同特征点推算位置，尚未核对局部外观。':
+      reply.decision==='error'?'推算坐标超出补图边界。保留错误记录，不裁切、不绘框。':'这次没有得到投影框。',
+    assess:ok?'在推算位置附近对照明暗与纹样，再调整框的大小和边界。':'局部校正没有返回可用的框。',
+    final:reasons[c.final.reason]
+  };
+  byId('judgment').dataset.hit=reply.decision==='hit'?'yes':'no';
+  text('judgment',stageNames[stage]+' '+verdict[reply.decision]+(ok?'　交并比 '+fixed(reply.iou):''));
+  text('explain',help[stage]);
+  const clue={
+    'near-06':'实线框偏向右上，漏掉了左端檐弧的一部分。反查通过依然可能错位。',
+    'wide-13':'右门横窗与正门相似。单区首框命中，校准后却没有给框。',
+    'near-13':'单区首框命中右门。局部校正向右偏，最终校准没有给框。',
+    'wide-10':'正门与右门上方都有彩画，留意红色饰带方向和下方门洞。',
+  };
+  if(stage==='final'){
+    text('display','核对'+pair.name);
+    text('policy',clue[current]||pair.note);
+  }else{
+    text('display','最终校准'+resultLabel(c.final));
+    text('policy',reasons[c.final.reason]);
+  }
+  byId('guide').hidden=true;
+  const keep=c.single.decision==='hit',hit=c.final.decision==='hit';
+  const change=hit&&!keep?'校准找回了单区未命中的位置。':
+    !hit&&keep?'单区命中，校准没有保留。':
+    c.final.decision==='misplaced'?'校准虽给出了框，重叠仍不足 0.50。':
+    hit?'两种方法都命中，仍需核对边界。':'两种方法都未给框，可手动核对。';
+  text('paired','单区首框'+resultLabel(c.single)+'，最终校准'+resultLabel(c.final)+'。'+change);
+  const values=Object.entries(stageNames).map(([key,name])=>{
+    const item=c[key];
+    return [name,verdict[item.decision],fixed(item.iou,4),item.support||'—',item.reason||item.error||'—'];
+  });
+  table('values',['方法','结果','交并比','支持点对','原记录码'],values,'原片校准实测',Object.keys(stageNames).indexOf(stage));
+  byId('values').hidden=false;
+  text('rectangles','以下均按原片像素记左、上、右、下边界。前图选区 '+rect(pair[start])+'，补图参考 '+rect(pair[target])+'。'+
+    Object.entries(stageNames).map(([key,name])=>name+(c[key].box?' '+rect(c[key].box):'未给框')+
+      (c[key].decision==='error'?'（越界，未绘制）':'')).join('。')+'。');
+}
+function describe({row,pair,choice,start,target}){
+  text('recap',names[start]+'找'+names[target]+'，'+pair.name+'。');
+  text('trialId',row.id);
+  text('inspection',row.id+'　'+pair.name+'。'+pair.note);
+  byId('comparison').hidden=!calibrated;
+  picks({row});
+  if(calibrated)return describeCalibration({row,pair,start,target});
+  const hit=choice&&choice.overlap>=.5;
+  const level=choice?(hit?'yes':'no'):'';
+  byId('judgment').dataset.hit=level;
+  text('judgment',choice?'候选 '+(index+1)+(hit?' 命中':' 未命中')+'　交并比 '+fixed(choice.overlap):'没有原始候选');
+  let explanation='核对参考框时留意这些细节。'+pair.note;
+  if(current==='wide-10'){
+    explanation=[
+      '要找右门，第一名却框在正门上方。沿红柱往下看，再试候选 2。',
+      '第二名落在右门上方。红色斜带和下方门洞都能帮助核对，但排序分未过线。',
+      '这一小段在正门上方，和右门上方的参考框没有重叠。'
+    ][index];
+  }else if(current==='near-12'){
+    explanation=['中间是正门。左右两扇门上方也各有三块横窗，三个候选都过了线。',
+      '第二名移到画面右侧，横窗很像。它与第一名的排序分只差 '+fixed(row.raw[0].rank-row.raw[1].rank,4)+'。',
+      '第三名落在左门。切到全图，正门应对齐竖匾下方的中轴线。'][index];
+  }else if(current==='wide-01'&&index===0){
+    explanation='顶部金色轮廓对得上。排序分只有 '+fixed(choice.rank)+'，低于 0.80，这个命中被筛掉了。';
+  }else if(current==='wide-08'&&index===0){
+    explanation='画面左侧红柱之间有两排彩画，中间带一条斜向红饰带。两张照片中这几个线索都在。';
+  }else if(!choice){
+    explanation='选区的长边超过短边 4 倍。试着缩短横向范围，并保留附近的柱子或檐口。';
+  }
+  text('explain',explanation);
+  text('display',row.shown?'单框界面展示 '+row.shown+' 个候选':'单框界面不展示候选');
+  let reason;
+  if(!choice)reason='这次查找仍计入总数。要在补图上标记这处位置，需手动框选。';
+  else if(row.reason==='ambiguous'&&!row.shown){
+    reason='排序分 '+fixed(row.raw[0].rank)+' 和 '+fixed(row.raw[1].rank)+' 相差不足 0.13。仅第一名达到 0.80，留给人手动框选。';
+  }else if(row.reason==='weak'){
+    reason='最高排序分 '+fixed(row.raw[0].rank)+'，未达到 0.80。即使框的位置合适，界面仍会留给人手动框选。';
+  }else if(row.reason==='ambiguous'){
+    reason='前两名排序分相差 '+fixed(row.raw[0].rank-row.raw[1].rank,4)+'，不足 0.13。提示有多处相似，逐一核对，不预选。';
+  }else{
+    reason='第一名排序分 '+fixed(row.raw[0].rank)+'，达到 0.80。用户可试填或重新框选，仍需确认是否同一处。';
+  }
+  text('policy',reason);
+  byId('guide').hidden=!row.guide;
+  if(row.guide){
+    const {support,order}=row.guide;
+    byId('guide').querySelector('span').textContent='另做组合实验时，同图另外 '+support+' 处的位置关系支持候选 '+(order+1)+'。';
+    text('guided',order===index?'正在看候选 '+(order+1):'看候选 '+(order+1));
+    byId('guided').hidden=order===index;
+  }
+  const values=row.raw.map((c,i)=>[i+1,fixed(c.rank,4),fixed(c.overlap,4),i<row.given?'是':'否',i<row.shown?'是':'否']);
+  table('values',['候选','排序分','交并比','过线','单框展示'],values,'筛选前排序及单框展示状态',index);
+  byId('values').hidden=!values.length;
+  text('rectangles','按左、上、右、下记像素边界。原片前图选区 '+rect(pair[start])+'，补图参考 '+rect(pair[target])+'。'+
+    (choice?'所选候选在 512 × 341 搜索图上为 '+rect(choice.box)+'，分别按宽高映射回补图。':'')+
+    '直接照搬前图相对坐标的交并比为 '+fixed(row.copy,4)+(row.coarse===null?'。':'，初筛第一为 '+fixed(row.coarse,4)+'。'));
+}
+function show(id,rank=0){
+  current=id; index=rank;
+  const state=fields();
+  byId('part').value=state.num;
+  byId('part').title=state.pair.name;
+  byId('reverse').title='反向查找，用'+names[state.target]+'找'+names[state.start];
+  for(const button of cases)pressed(button,button.dataset.example===current);
+  for(const button of query('[data-case]'))button.setAttribute('aria-current',String(button.dataset.case===current));
+  document.querySelector('.compare').classList.toggle('full',full);
+  pressed(byId('full'),full); pressed(byId('detail'),!full);
+  draw(state); describe(state);
+}
+function setMode(value){
+  if(calibrated===(value==='calibration'))return;
+  calibrated=value==='calibration';
+  stage='final';
+  for(const button of modes)pressed(button,button.dataset.mode===value);
+  byId('rawExamples').hidden=calibrated;
+  byId('calibrationExamples').hidden=!calibrated;
+  map(); show(current,index);
+}
+function map(){
+  const states=calibrated?
+    {show:['＋','校准新增命中'],held:['✓','两种都命中'],lost:['↓','仅单区命中'],fail:['×','校准框错位'],none:['–','都未给框']}:
+    {show:['✓','第一命中且展示'],held:['○','第一命中但未展示'],fail:['×','第一未命中'],none:['–','没有候选']};
+  const q=data.stats.all,s=data.registration.qinian;
+  const gained=data.rows.filter(({calibration:c})=>c.single.decision!=='hit'&&c.final.decision==='hit').length;
+  const lost=data.rows.filter(({calibration:c})=>c.single.decision==='hit'&&c.final.decision!=='hit').length;
+  byId('map').replaceChildren();
+  byId('rawKey').hidden=calibrated;
+  byId('calibrationKey').hidden=!calibrated;
+  text('record-heading',calibrated?'28 次查找，校准改变了什么？':'28 次查找，哪些会给出候选？');
+  text('overview',calibrated?
+    '单区首框命中 '+s.single.hit+' 次。校准多找回 '+gained+' 次，另有 '+lost+' 次只在单区命中。最终命中 '+s.final.hit+' 次，错位 '+s.final.misplaced+' 次，未给框 '+s.final.miss+' 次。':
+    '筛选前第一候选命中 '+q.raw1+' 次，前三里有命中的共 '+q.raw3+' 次。'+q.given+' 次有候选过线，单框界面只在 '+q.displayed+' 次里展示候选。');
+  text('mapHelp','点编号回放。同一编号对应同一部位，前图与补图互换。'+(calibrated?
+    '本表按原片像素比较单区首框和最终校准，越界的投影没有参与最终评分。':
+    '有 3 次因选区狭长未生成候选，也计入 28 次。'));
+  for(const start of ['wide','near']){
+    const group=make('div'),title=start==='wide'?'远景找近景':'近景找远景';
+    group.className='map-row';
+    group.append(make('strong',title));
+    data.pairs.forEach((pair,i)=>{
+      const id=start+'-'+pad(i+1),row=trials[id];
+      const single=row.calibration.single.decision==='hit',final=row.calibration.final.decision;
+      const state=calibrated?
+        (final==='hit'?(single?'held':'show'):single?'lost':final==='misplaced'?'fail':'none'):
+        !row.raw.length?'none':row.raw[0].overlap<.5?'fail':row.shown?'show':'held';
+      const button=make('button',pad(i+1));
+      button.dataset.case=id; button.className=state;
+      button.append(make('span',states[state][0]));
+      button.title=title+'，'+pair.name+'，'+states[state][1];
+      button.setAttribute('aria-label',pad(i+1)+' '+button.title);
+      button.addEventListener('click',()=>{
+        full=false; stage='final'; show(id);
+        byId('part').focus({preventScroll:true});
+        byId('review').scrollIntoView({block:'start'});
+      });
+      group.append(button);
+    });
+    byId('map').append(group);
+  }
+}
+function summary(){
+  const {stats:s,extra:e,geometry:g,visual:v,registration:r}=data;
+  const q=s.all,c=e.castle;
+  const building=r.qinian,final=building.final;
+  const longer=make('span',' '+data.pairs.length+' 处双向实拍。整图');
+  longer.className='longer';
+  byId('headline').replaceChildren('祈年殿',longer,'校准命中 '+final.hit+'/'+building.present+'，错位 '+final.misplaced+' 次，漏检 '+final.miss+' 次。');
+  const ratio=(group,mode)=>group[mode].hit+' / '+group.present;
+  text('calibrationSummary','原片单区首框命中 '+ratio(building,'single')+'，整图校准命中 '+ratio(building,'final')+
+    '。两座建筑合计，校准命中 '+ratio(r.prior,'final')+'，另有 '+r.prior.final.misplaced+' 次错位、'+r.prior.final.miss+' 次漏检。');
+  table('calibrationTable',['方法','祈年殿','另一建筑','错位','漏检','越界'],
+    Object.entries(stageNames).map(([key,name])=>[name,ratio(building,key),ratio(r.castle,key),
+      building[key].misplaced,building[key].miss,building[key].errorPresent]),
+    '各方法首框命中比例及祈年殿失败数',3);
+  const removed=key=>data.rows.filter(({calibration:c})=>c.assess.decision===key&&c.final.decision==='miss').length;
+  text('withdrawn','祈年殿有 '+removed('misplaced')+' 个错位的局部校正框被撤回，也有 '+removed('hit')+
+    ' 个已经命中的框被撤回。无对应目标的 '+r.prior.absent+' 次实拍对照里，校准有 '+r.prior.final.reject+' 次未给框。');
+  const stress=r.stress;
+  text('stressSummary','单独统计合成压力题。可见时单区命中 '+ratio(stress,'single')+'，校准命中 '+ratio(stress,'final')+
+    '，另有 '+stress.final.miss+' 次漏检。完全出画或不同建筑时，校准有 '+stress.final.reject+' / '+stress.absent+' 次未给框。');
+  const metrics=[
+    ['照搬相对坐标','copy'],['初筛第一','coarse'],['排序第一','raw1'],['排序前三','raw3'],
+    ['有候选过线','given'],['过线后第一','top1'],['过线后前三','top3'],
+    ['界面有展示','displayed'],['展示后第一','displayed_top1'],['展示后前三','displayed_top3']
+  ];
+  const fraction=(group,key)=>group[key]+' / '+group.n;
+  table('compareTable',['查找结果','远找近','近找远','祈年殿合计','另一建筑'],
+    metrics.map(([name,k])=>[name,...[s.wide,s.near,q,c].map(group=>fraction(group,k))]),
+    '前两列为祈年殿双向查找，最后一列为追加核验');
+  text('castle','照搬原相对坐标就能命中 '+c.copy+' 次，单框界面有 '+c.displayed+' 次展示候选，但展示的第一项仅 '+c.displayed_top1+' 次命中。因此，这套筛选方法并非总能优于照搬坐标。');
+  table('byType',['部位','查找数','有展示','展示首选命中','展示前三命中'],
+    [['重复构件',e.repeated],['其他部位',e.distinct]].map(([name,group])=>
+      [name,group.n,group.displayed,group.displayed_top1,group.displayed_top3]),'按构件类型拆分的单框展示结果');
+  table('transferTable',['编号','候选 1','候选 2','候选 3','过线','展示'],
+    data.transfer.map(row=>[row.id.slice(7),...row.overlaps.map(x=>fixed(x)),row.given,row.shown]),'另一座建筑的双向记录');
+  text('negative','首轮近景缺失目标 '+s.absent.n+' 次、跨建筑 '+s.other.n+' 次、纯灰块 '+s.plain.n+' 次，合计有 '+(s.absent.given+s.other.given+s.plain.given)+
+    ' 次过线。追加核验分别在另一座楼阁、祈年殿和花朵照片上各查找 '+e.wide.n+' 次，有 '+(e.courtyard.given+e.wide.given+e.flower.given)+' 次过线。');
+  const sources=['docs/registration-eval.json'];
+  if(g){
+    byId('geometry').hidden=false;
+    const result=group=>'共 '+group.total+' 次查找。同组线索支持 '+group.suggestions+' 次，命中 '+group.guided+' 次。合并两种结果后，首选命中从 '+group.original+' 次变为 '+group.hits+' 次';
+    text('geoSummary','祈年殿'+result(g.qinian)+'。另一座建筑'+result(g.castle)+'。跨目标对照 '+g.negative.total+' 次，有 '+g.negative.shown+' 次给出候选。');
+    sources.push('docs/group-geometry.json');
+  }
+  if(v){
+    byId('vision').hidden=false;
+    const tested=Object.values(v).reduce((n,row)=>n+row.tested,0);
+    const total=Object.values(v).reduce((n,row)=>n+row.total,0);
+    text('visTotals','共 '+total+' 次查找，'+tested+' 次有完整候选，每次问两遍，合计 '+(2*tested)+
+      ' 次本机调用。下表后三列是命中数，首轮和换序均按原候选编号核对。');
+    table('visSummary',['组别','总数','已测','原首选','首轮','同框'],
+      [['祈年殿',v.qinian],['另一建筑',v.castle]].map(([label,group])=>
+        [label,group.total,group.tested,group.raw.hit,group.first.hit,group.twice.hit]),'本机视觉选择与候选第一名的命中数');
+    const stable=group=>group.twice.selected+' 次两轮都选同一个框，其中 '+group.twice.hit+' 次命中';
+    text('visStable','祈年殿有 '+stable(v.qinian)+'。另一建筑有 '+stable(v.castle)+'。换序后选择一致，依然可能选错。');
+    const no=[v.absent,v.old,v.courtyard];
+    text('visFalse','无对应目标的 '+no.reduce((n,row)=>n+row.total,0)+' 次查找中，实际换序测试 '+
+      no.reduce((n,row)=>n+row.tested,0)+' 次。首轮错选 '+
+      no.reduce((n,row)=>n+row.first.selected,0)+' 次。换序后两次仍选中同一错误位置 '+
+      no.reduce((n,row)=>n+row.twice.selected,0)+' 次。');
+    sources.push('docs/visual-selection.json');
+  }
+  if(sources.length)text('moreSources','额外对照见 '+sources.join('、')+'。');
+}
+const compact=matchMedia('(max-width:475px)');
+const shortNames=['金色顶饰','祈年殿竖匾','上檐与竖匾','中檐彩画','中檐彩画带','左檐与墙面','右檐与墙面',
+  '左门彩画','正门彩画','右门彩画','左门上部','正门上部','右门上部','三门横窗'];
+function partNames(){
+  data.pairs.forEach((pair,i)=>{
+    const number=pad(i+1),option=byId('part').options[i]||new Option('',number);
+    option.text=number+(compact.matches?' '+shortNames[i]:'　'+pair.name);
+    option.setAttribute('aria-label',number+' '+pair.name);
+    if(!option.parentNode)byId('part').add(option);
+  });
+}
+partNames();
+compact.addEventListener('change',partNames);
+byId('part').addEventListener('change',event=>show(fields().start+'-'+event.target.value));
+byId('reverse').addEventListener('click',()=>show(fields().target+'-'+fields().num));
+for(const button of cases)button.addEventListener('click',()=>{
+  full=false; stage=button.dataset.step||'final'; show(button.dataset.example);
+});
+for(const button of modes)button.addEventListener('click',()=>setMode(button.dataset.mode));
+for(const button of stages)button.addEventListener('click',()=>{
+  stage=button.dataset.stage; show(current,index);
+});
+byId('jumpRaw').addEventListener('click',()=>{
+  setMode('raw');
+  document.querySelector('.toolbar [data-mode="raw"]').focus({preventScroll:true});
+  byId('review').scrollIntoView({block:'start'});
+});
+document.querySelector('a[href="#vision"]').addEventListener('click',()=>{byId('vision').open=true});
+for(const button of buttons)button.addEventListener('click',()=>show(current,Number(button.dataset.rank)));
+for(const key of ['detail','full'])byId(key).addEventListener('click',()=>{full=key==='full'; show(current,index)});
+byId('guided').addEventListener('click',()=>{
+  show(current,fields().row.guide.order);
+  buttons[index].focus({preventScroll:true});
+  document.querySelector('.compare').scrollIntoView({block:'nearest'});
+});
+summary(); map(); show(current);
+</script>
+</body>
+</html>

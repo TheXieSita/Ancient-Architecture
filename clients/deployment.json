@@ -1,0 +1,6 @@
+{
+  "productionUrl": "",
+  "downloadPageUrl": "",
+  "trustedOrigins": [],
+  "reason": "公开部署前显式配置可信 HTTPS 源及下载地址。"
+}

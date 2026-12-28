@@ -1,0 +1,699 @@
+[
+  {
+    "query": "老师让我先看看古建修缮局，它能帮我们把现场照片用起来做什么？",
+    "previous": "",
+    "ids": [
+      "workshop.intro"
+    ],
+    "criteria": "能把照片选区和观察、补拍、人工校注放在同一档案中，便于查证意见和比较保护方案。",
+    "category": "入门"
+  },
+  {
+    "query": "我还没申请过模型的 key，想把自带的例子都逛一遍，怎么走？",
+    "previous": "",
+    "ids": [
+      "workshop.quickstart"
+    ],
+    "criteria": "祈年殿查图、听雨书院排预算和工期、三维展厅看听雨轩都免密钥。",
+    "category": "入门"
+  },
+  {
+    "query": "听雨轩跟听雨书院总记混，哪一个是看房子里面构造的？",
+    "previous": "",
+    "ids": [
+      "workshop.scenes",
+      "hall.tour",
+      "hall.layers",
+      "workshop.quickstart"
+    ],
+    "criteria": "三维展厅里的听雨轩可看建筑构件，听雨书院主要练习保护决策。",
+    "category": "入门"
+  },
+  {
+    "query": "祈年殿那张远照有块地方看不见，是拍的时候就那样吗？",
+    "previous": "",
+    "ids": [
+      "case.qinian"
+    ],
+    "criteria": "远景做过受控遮挡，两张公开照片拍于不同年份。",
+    "category": "案例辨读"
+  },
+  {
+    "query": "那里面有修复后的效果图可以对照吗？",
+    "previous": "我正跟着祈年殿的五章调查做题。",
+    "ids": [
+      "case.qinian"
+    ],
+    "criteria": "该案例没有已确认的修复图。",
+    "category": "案例辨读"
+  },
+  {
+    "query": "首页那个金线来回扫的框，点一下会把我摄像头打开吗？",
+    "previous": "",
+    "ids": [
+      "desk.effect"
+    ],
+    "criteria": "相机取景是本机演示，点击取景框只会选文件。",
+    "category": "界面操作"
+  },
+  {
+    "query": "一张八兆的四千八百万像素照片能直接拖进去吗？",
+    "previous": "",
+    "ids": [
+      "desk.upload"
+    ],
+    "criteria": "单张还受 2400 万像素上限约束，4800 万像素超限。",
+    "category": "照片会勘"
+  },
+  {
+    "query": "那要到哪一步才真把图发出去？",
+    "previous": "我在照片会勘里选好原图了，想先看看，暂时不做全图观察。",
+    "ids": [
+      "desk.upload"
+    ],
+    "criteria": "选择后先预览，点开始观察才将照片送到配置的视觉服务。",
+    "category": "照片会勘"
+  },
+  {
+    "query": "照片里就门楣那一小块想让人再核一遍，要怎么圈？",
+    "previous": "",
+    "ids": [
+      "desk.crop"
+    ],
+    "criteria": "在原图点框选细节，拖出矩形、命名后选观察这里，由两个角色依次核对。",
+    "category": "照片会勘"
+  },
+  {
+    "query": "没配读图服务，能先把圈好的几处存起来吗？",
+    "previous": "",
+    "ids": [
+      "desk.crop"
+    ],
+    "criteria": "尚未配置视觉模型也能保存选区并核对裁剪。",
+    "category": "照片会勘"
+  },
+  {
+    "query": "第二位会先看第一位写的意见吗？",
+    "previous": "会勘里看图员和复核员怎么分工的？",
+    "ids": [
+      "manual.roles"
+    ],
+    "criteria": "复核员会读初审，并结合原图与局部逐条核对，可能和初审一起看错。",
+    "category": "照片会勘"
+  },
+  {
+    "query": "我昨天只做过全图观察，今天去数字档案怎么连卷宗都没找到？",
+    "previous": "",
+    "ids": [
+      "archive.report"
+    ],
+    "criteria": "仅作全图预览或观察不会立卷，需要确认局部框选。",
+    "category": "档案管理"
+  },
+  {
+    "query": "我记得选区名字，照片编号忘干净了，怎么接着上次的会勘做？",
+    "previous": "",
+    "ids": [
+      "archive.report"
+    ],
+    "criteria": "在数字档案按选区名称查找，再点继续会勘。",
+    "category": "档案管理"
+  },
+  {
+    "query": "想把会勘记录交给同学写程序来整理，导出哪种文件合适？",
+    "previous": "",
+    "ids": [
+      "archive.report",
+      "manual.export"
+    ],
+    "criteria": "导出报告 JSON 供程序处理。",
+    "category": "档案管理"
+  },
+  {
+    "query": "能从哪儿看到为什么改口了？",
+    "previous": "补拍以后同一处的会勘判断跟原先不同了。",
+    "ids": [
+      "desk.timeline"
+    ],
+    "criteria": "在卡片里查看观察版本，对照原判断、新证据、新判断及变化理由。",
+    "category": "补拍复核"
+  },
+  {
+    "query": "第一张图把隔壁那根柱子也圈进去了，能改小点又留着老框吗？",
+    "previous": "",
+    "ids": [
+      "desk.timeline"
+    ],
+    "criteria": "纠正原图选区会另存新版本，旧框仍可查看。",
+    "category": "补拍复核"
+  },
+  {
+    "query": "补拍的人换了个方向，我拿不准是不是同一根梁，能并在一块儿吗？",
+    "previous": "",
+    "ids": [
+      "manual.uncertain",
+      "desk.timeline",
+      "desk.retake"
+    ],
+    "criteria": "不能确认同一处时保留未合并记录，重新核对周边构件和机位。",
+    "category": "补拍复核"
+  },
+  {
+    "query": "那剩下两条挂的是哪张图？",
+    "previous": "一张会勘卡有三条意见，我只针对第一条补拍复核了。",
+    "ids": [
+      "manual.carry"
+    ],
+    "criteria": "其余意见沿用各自上次实际复核时的版本和裁剪。",
+    "category": "补拍复核"
+  },
+  {
+    "query": "新拍的局部会不会还是太暗，工作台能先帮我检查一下吗？",
+    "previous": "",
+    "ids": [
+      "manual.capture_quality"
+    ],
+    "criteria": "框选后点检查拍摄质量，依据预览检查曝光与细节并给出补拍提示。",
+    "category": "补拍复核"
+  },
+  {
+    "query": "它会不会偷看我之前写的备注再来答？",
+    "previous": "我想试试本机局部盲读，看它怎么描述我框的地方。",
+    "ids": [
+      "manual.crop_read"
+    ],
+    "criteria": "本机局部盲读只接收选区预览，不接收备注、旧判断或整图。",
+    "category": "照片会勘"
+  },
+  {
+    "query": "现场没网，想让拍照的同事带张能填编号的复拍单，怎么交给他？",
+    "previous": "",
+    "ids": [
+      "manual.field_sheet"
+    ],
+    "criteria": "从会勘报告导出现场复拍单，现场勾选填号后可另存副本或导出无图 JSON。",
+    "category": "现场交接"
+  },
+  {
+    "query": "带回来的那个无图文件要在哪儿打开核对？",
+    "previous": "同事已经按现场复拍单填完编号，点了导出无图 JSON。",
+    "ids": [
+      "manual.field_sheet"
+    ],
+    "criteria": "回到对应版本的同一份报告，展开核对现场复拍记录并选入 JSON。",
+    "category": "现场交接"
+  },
+  {
+    "query": "选区记录有四个像素数，我怎么知道哪个值是框的底边？",
+    "previous": "",
+    "ids": [
+      "manual.pixel"
+    ],
+    "criteria": "顺序为左、上、右、下，第四个是下边界，核对时按照片显示方向。",
+    "category": "现场记录"
+  },
+  {
+    "query": "每张原片都算了 SHA-256，给构件另外编号还有必要吗？",
+    "previous": "",
+    "ids": [
+      "manual.identify",
+      "manual.pixel"
+    ],
+    "criteria": "摘要只能比对文件，建筑和构件仍需要各自稳定的标识。",
+    "category": "现场记录"
+  },
+  {
+    "query": "换一拨人再来补拍，我在平面草图上要给他们留什么标记？",
+    "previous": "",
+    "ids": [
+      "manual.orientation"
+    ],
+    "criteria": "标明机位、朝向、对象编号，并留可辨的固定参照物。",
+    "category": "现场记录"
+  },
+  {
+    "query": "尺子放在柱子前面隔了一段距离，能直接从照片换算柱径吗？",
+    "previous": "",
+    "ids": [
+      "manual.scale"
+    ],
+    "criteria": "目标与参照物不共面有透视差，应注明局限，尺寸留待实测。",
+    "category": "现场记录"
+  },
+  {
+    "query": "整理完现场照片，裁过和做过模糊处理的版本该怎么留底？",
+    "previous": "",
+    "ids": [
+      "manual.copy"
+    ],
+    "criteria": "原片与处理图分开，附处理说明、保存位置和索引，保留安全副本。",
+    "category": "现场记录"
+  },
+  {
+    "query": "老照片里的门和现在的不一样，能把后来加的部分都当成该拆的吗？",
+    "previous": "",
+    "ids": [
+      "manual.layers"
+    ],
+    "criteria": "不同年代留下的部分都要考察，先分开标明位置与依据，不能据新旧判定应拆。",
+    "category": "保护原则"
+  },
+  {
+    "query": "补进去的新构件要做得让人完全看不出跟旧件的差别吗？",
+    "previous": "",
+    "ids": [
+      "principle.k-12"
+    ],
+    "criteria": "补配要与整体协调，也须能与原作区分，以免混淆历史证据。",
+    "category": "保护原则"
+  },
+  {
+    "query": "拿这份会勘报告，能给老屋下个结构安全结论吗？",
+    "previous": "",
+    "ids": [
+      "desk.scope"
+    ],
+    "criteria": "照片报告只说明观察和证据等，无法确定结构安全，需专业人员现场复核。",
+    "category": "判断边界"
+  },
+  {
+    "query": "我还没装 Blender，能先看听雨轩的三维模型吗？",
+    "previous": "",
+    "ids": [
+      "manual.blender"
+    ],
+    "criteria": "内置三维展厅可以先看，本机新建模型及独立质检才需要 Blender。",
+    "category": "运行环境"
+  },
+  {
+    "query": "为啥我能进照片会勘，却看不到协作中心？我从源码只起了基础服务。",
+    "previous": "",
+    "ids": [
+      "workshop.stack"
+    ],
+    "criteria": "只启动基础服务会缺协作中心，可在项目虚拟环境运行 python -m backend.local_server。",
+    "category": "运行环境"
+  },
+  {
+    "query": "装好 Windows 独立版后，网页里存过的案卷会跟过来吗？",
+    "previous": "",
+    "ids": [
+      "workshop.client"
+    ],
+    "criteria": "独立版和网页各自保存档案，不会自动同步。",
+    "category": "运行环境"
+  },
+  {
+    "query": "我就想查这套软件自带的资料，怎么让灵灵别去问外面的模型？",
+    "previous": "",
+    "ids": [
+      "lingling.rag",
+      "lingling.help",
+      "lingling.privacy"
+    ],
+    "criteria": "在助手选项选择仅使用本地手册，不调用外部文字模型。",
+    "category": "助手设置"
+  },
+  {
+    "query": "那它会把我框出来的照片也一块发给文字服务吗？",
+    "previous": "如果把灵灵切到智能问答，会传什么出去？",
+    "ids": [
+      "lingling.privacy",
+      "lingling.help"
+    ],
+    "criteria": "智能问答不会自动附上原图或裁剪，文字服务会收到问题、近期消息、场景摘要等。",
+    "category": "助手设置"
+  },
+  {
+    "query": "拖了下灵灵以后她就一直站在那儿，怎么让她重新走动？",
+    "previous": "",
+    "ids": [
+      "lingling.roam"
+    ],
+    "criteria": "到助手选项恢复全站漫步，解除拖动固定。",
+    "category": "助手设置"
+  },
+  {
+    "query": "这个 MCP 是不是还得另外装一个大模型？",
+    "previous": "",
+    "ids": [
+      "manual.mcp"
+    ],
+    "criteria": "MCP 是发现和调用工具的通信约定，通过本机标准输入输出接入，无需额外下载大模型。",
+    "category": "协作接入"
+  },
+  {
+    "query": "我给自己浏览器配对的那串码，能拿去给外部客户端用吗？",
+    "previous": "",
+    "ids": [
+      "manual.token",
+      "manual.pair",
+      "manual.connect"
+    ],
+    "criteria": "配对码只供本人连接当前实例，可信外部客户端应使用针对项目签发的令牌。",
+    "category": "协作接入"
+  },
+  {
+    "query": "那要是还想让它看选区里的图，得再开哪项？",
+    "previous": "外部助手已经有这张照片项目的 read 权限，能查档案了。",
+    "ids": [
+      "manual.grant",
+      "manual.scope"
+    ],
+    "criteria": "读取照片预览还需 photos 权限。",
+    "category": "授权管理"
+  },
+  {
+    "query": "同一栋楼我上传了两张原图，授权其中一张后助手能顺便看另一张吗？",
+    "previous": "",
+    "ids": [
+      "manual.grant"
+    ],
+    "criteria": "一份授权只覆盖一张原图及其选区，另一张须单独管理。",
+    "category": "授权管理"
+  },
+  {
+    "query": "只想撤掉一个合作方的权限，其他人还得接着干，点哪里？",
+    "previous": "",
+    "ids": [
+      "manual.revoke"
+    ],
+    "criteria": "在目标照片的连接与授权按接入方和编号找到对应项，撤销该项授权并核对状态，避免全部停止。",
+    "category": "授权管理"
+  },
+  {
+    "query": "我得让助手在眼前这个页面帮我定位选区，怎么放行？",
+    "previous": "",
+    "ids": [
+      "manual.takeover"
+    ],
+    "criteria": "当前照片需读取和工作台操作权限，本人在目标页通过调用 Agent、本页接管、允许本页接管开启。",
+    "category": "工作台联动"
+  },
+  {
+    "query": "那我现在切去别的标签页，之前给的项目权限也跟着没了吗？",
+    "previous": "我刚在工作台允许了本页接管。",
+    "ids": [
+      "manual.stop"
+    ],
+    "criteria": "切到后台会停止本页接管，项目授权仍有效。",
+    "category": "工作台联动"
+  },
+  {
+    "query": "状态到「已下发」了，能算那边的页面已经跳过去了吗？",
+    "previous": "",
+    "ids": [
+      "manual.ack"
+    ],
+    "criteria": "已下发不等于成功，须等页面回执 succeeded 且 ok 为真。",
+    "category": "工作台联动"
+  },
+  {
+    "query": "协作中心的工单暂停了再恢复，是接着断点往下跑吗？",
+    "previous": "",
+    "ids": [
+      "manual.pause"
+    ],
+    "criteria": "恢复时会重新执行当前工单，须先核对记录、费用和输入。",
+    "category": "协作工单"
+  },
+  {
+    "query": "建模时写三开间，宽度那里填一间的宽还是三间加起来的？",
+    "previous": "",
+    "ids": [
+      "manual.bays"
+    ],
+    "criteria": "按面阔方向分开间，宽度填总宽，单位为米。",
+    "category": "模型参数"
+  },
+  {
+    "query": "导入自己的 GLB 时，贴图放在旁边的文件夹里可以吗？",
+    "previous": "",
+    "ids": [
+      "manual.import"
+    ],
+    "criteria": "导入须用自包含 GLB，不能自动加载外链资源，限 24 MiB。",
+    "category": "模型参数"
+  },
+  {
+    "query": "质检是通过了，这就说明模型跟原来的古建筑长得一样吗？",
+    "previous": "",
+    "ids": [
+      "manual.version",
+      "manual.quality"
+    ],
+    "criteria": "独立质检检查交付、网格及尺寸等，不能证明历史原貌，仍需本人审阅。",
+    "category": "判断边界"
+  },
+  {
+    "query": "听雨书院里我只想点开方案看看，会扣掉这一局的钱吗？",
+    "previous": "",
+    "ids": [
+      "tingyu.start"
+    ],
+    "criteria": "查看方案不扣费，确认执行才结算。",
+    "category": "书院推演"
+  },
+  {
+    "query": "要是刚好第八天才完工，还赶得上那场雨吗？",
+    "previous": "我在听雨书院一直没做临时防护，准备先把屋面处理好。",
+    "ids": [
+      "tingyu.rain"
+    ],
+    "criteria": "第八天先结算降雨，再结算当天完工，届时两项均未完成会使后续墙体处理增加 15000 元和 2 天。",
+    "category": "书院推演"
+  },
+  {
+    "query": "书院这一局验收过了，我想从中间换个修法比下开销，能留住原来那条路线吗？",
+    "previous": "",
+    "ids": [
+      "tingyu.acceptance"
+    ],
+    "criteria": "决策档案中选节点，从此处重新决策创建独立分支，可比较支出和天数。",
+    "category": "书院推演"
+  },
+  {
+    "query": "在听雨轩转了半天都看不清房梁，怎么把屋面先拿掉？",
+    "previous": "",
+    "ids": [
+      "hall.layers",
+      "workshop.quickstart"
+    ],
+    "criteria": "在听雨轩点揭顶，切到俯视观察梁架。",
+    "category": "三维展厅"
+  },
+  {
+    "query": "我想要的就是现在这个角度的一张图，点哪个？",
+    "previous": "我在三维展厅把听雨轩转到侧面了。",
+    "ids": [
+      "hall.export"
+    ],
+    "criteria": "展开截图与导出设置，选择保存当前视角截图。",
+    "category": "三维展厅"
+  },
+  {
+    "query": "柱头那一层层的斗拱，主要是托住什么的？",
+    "previous": "",
+    "ids": [
+      "hall.dougong"
+    ],
+    "criteria": "斗与栱共同承托出檐，把上部荷载传给柱子。",
+    "category": "构件识读"
+  },
+  {
+    "query": "那最底下这个大木斗有自己的叫法吗？",
+    "previous": "我在看柱头上的宋式铺作，想弄清各部分叫什么。",
+    "ids": [
+      "manual.dou"
+    ],
+    "criteria": "铺作底部的大斗叫栌斗。",
+    "category": "构件识读"
+  },
+  {
+    "query": "老图纸上的泥道栱和华栱，朝向上怎么分？",
+    "previous": "",
+    "ids": [
+      "manual.ni",
+      "manual.hua"
+    ],
+    "criteria": "泥道栱沿立面展开，华栱向檐外挑出，可结合侧视图判断。",
+    "category": "构件识读"
+  },
+  {
+    "query": "瓦当和滴水哪个是檐口一排圆圆的头？",
+    "previous": "",
+    "ids": [
+      "hall.eaves",
+      "manual.tileend"
+    ],
+    "criteria": "筒瓦末端常见圆形瓦当，板瓦前端为下垂的滴水边。",
+    "category": "构件识读"
+  },
+  {
+    "query": "讲榫卯时说的「卯」是突出来的那部分，还是凿进去的？",
+    "previous": "",
+    "ids": [
+      "hall.joinery"
+    ],
+    "criteria": "卯是孔槽，凸出与它咬合的是榫。",
+    "category": "构件识读"
+  },
+  {
+    "query": "讲解员提到碾玉装，这个名字是说上面镶了玉吗？",
+    "previous": "",
+    "ids": [
+      "manual.jade"
+    ],
+    "criteria": "碾玉装是与青绿设色有关的彩画做法，名称不能证明构件材质。",
+    "category": "构件识读"
+  },
+  {
+    "query": "只数照片里屋脊上的小兽，能把建筑等级定下来吗？",
+    "previous": "",
+    "ids": [
+      "manual.beast"
+    ],
+    "criteria": "单张照片不能推断等级，可记所在屋脊、朝向和可见数量，遮住的部分留空。",
+    "category": "判断边界"
+  },
+  {
+    "query": "这周日去天坛看祈年殿，最晚几点能进去？",
+    "previous": "",
+    "ids": [],
+    "criteria": "手册没有景区当日开放和停止入场时间。",
+    "category": "场外·出行"
+  },
+  {
+    "query": "带学生坐地铁去天坛，哪个出口走到祈年殿最近？",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有地铁出入口和步行路线资料。",
+    "category": "场外·出行"
+  },
+  {
+    "query": "北京这两天哪天适合去拍蓝天底下的屋顶？",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有当地实时天气和拍摄预报。",
+    "category": "场外·出行"
+  },
+  {
+    "query": "祈年殿现在这座大殿是哪一年重建完的？",
+    "previous": "",
+    "ids": [],
+    "criteria": "案例照片的说明没有建筑重建完工年份。",
+    "category": "场外·建筑史"
+  },
+  {
+    "query": "《营造法式》第一次颁行是哪一年？",
+    "previous": "",
+    "ids": [],
+    "criteria": "术语卡未提供典籍颁行史料。",
+    "category": "场外·建筑史"
+  },
+  {
+    "query": "应县木塔一共用了多少种斗拱？",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有此建筑的构件统计。",
+    "category": "场外·建筑史"
+  },
+  {
+    "query": "苏州留园最早的园主人叫什么名字？",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有留园沿革或人物资料。",
+    "category": "场外·建筑史"
+  },
+  {
+    "query": "清式彩画里和玺彩画跟旋子彩画有什么区别？",
+    "previous": "",
+    "ids": [],
+    "criteria": "现有彩画卡未解释这两类清式彩画的差别。",
+    "category": "场外·术语"
+  },
+  {
+    "query": "古建课说的抬梁式和穿斗式，怎么从梁架上区分？",
+    "previous": "",
+    "ids": [],
+    "criteria": "单独的梁柱位置说明不足以辨别两种构架体系。",
+    "category": "场外·术语"
+  },
+  {
+    "query": "寺庙门口的一对石狮子，怎么分哪只是公的？",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有石狮造型和辨别方法。",
+    "category": "场外·术语"
+  },
+  {
+    "query": "我要给班里的相机配镜头，拍屋顶细节买哪款长焦合适？",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有摄影器材选型或购买建议。",
+    "category": "场外·摄影"
+  },
+  {
+    "query": "天有点暗，用单反拍屋檐的时候快门和光圈设多少合适？",
+    "previous": "",
+    "ids": [],
+    "criteria": "拍摄质量检查不提供相机曝光参数建议。",
+    "category": "场外·摄影"
+  },
+  {
+    "query": "怎么在 Lightroom 里给一批老照片统一调白平衡？",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有外部修图软件的批处理教程。",
+    "category": "场外·软件"
+  },
+  {
+    "query": "Blender 里把三角面转回四边面的快捷键是什么？",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有 Blender 编辑模式快捷键说明。",
+    "category": "场外·软件"
+  },
+  {
+    "query": "我在 Word 里排考察报告，怎么让目录自动跟着页码更新？",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有 Word 目录设置和更新方法。",
+    "category": "场外·软件"
+  },
+  {
+    "query": "用 Python 怎么把一整个文件夹的文件名按拍摄日期改掉？",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有批量重命名脚本或相关编程教程。",
+    "category": "场外·编程"
+  },
+  {
+    "query": "我们学校想申报市级文保单位，该找哪个部门领申请表？",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有当地行政申报流程或部门信息。",
+    "category": "场外·办事"
+  },
+  {
+    "query": "在杭州租一天航拍无人机大概多少钱？",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有本地设备租赁价格。",
+    "category": "场外·行情"
+  },
+  {
+    "query": "我们村祠堂门口那副对联缺了下联，能帮我现写一句吗？",
+    "previous": "",
+    "ids": [],
+    "criteria": "手册不提供对联创作。",
+    "category": "场外·创作"
+  },
+  {
+    "query": "给我推荐两本有古建筑插图的儿童绘本吧。",
+    "previous": "",
+    "ids": [],
+    "criteria": "没有面向儿童的绘本书目或推荐依据。",
+    "category": "场外·阅读"
+  }
+]

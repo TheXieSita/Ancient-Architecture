@@ -1,0 +1,98 @@
+/* 阅读与操作分层。山水仍在最底层，纸色只衬在有文字的区域。 */
+.app-layout {
+  --lacquer: #174e48;
+  --bronze: #896437;
+  --print: #a03d2e;
+  --sheet-colour: color-mix(in srgb, var(--paper-elevated) 90%, transparent);
+  --sheet-line: color-mix(in srgb, var(--bronze) 23%, transparent);
+  --sheet-depth: 0 2px 3px #1b302909, 0 10px 32px -18px #152c2a35;
+  --action: #164c46;
+  --action-hover: #103d38;
+  --action-fg: #fffaf0;
+  --r-md: 8px;
+  --r-sm: 5px;
+  --r-lg: 12px;
+}
+html[data-time=night] .app-layout {
+  --lacquer: #a4dbc9;
+  --print: #ffad96;
+  --bronze: #e2be84;
+  --sheet-colour: color-mix(in srgb, #182725 88%, transparent);
+  --sheet-depth: 0 10px 32px -20px #0007;
+  --action: #a4dbc9;
+  --action-hover: #bdebdc;
+  --action-fg: #102824;
+}
+.app-main :where(button.primary,a.btn.primary) {
+  box-shadow: inset 0 1px #ffffff28, 0 3px 9px -4px #102b2980;
+}
+.app-main [data-press]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: ink-wave 460ms cubic-bezier(.18,.55,.24,1);
+}
+.app-main [data-press=b]::after { animation-name: ink-repeat; }
+@keyframes ink-wave {
+  from { clip-path: circle(1% at var(--press-x) var(--press-y)); opacity: .24; }
+  to { clip-path: circle(138% at var(--press-x) var(--press-y)); opacity: 0; }
+}
+@keyframes ink-repeat {
+  from { clip-path: circle(1% at var(--press-x) var(--press-y)); opacity: .24; }
+  to { clip-path: circle(138% at var(--press-x) var(--press-y)); opacity: 0; }
+}
+
+/* 沿用原有选中标记的位移和窄屏布局。 */
+.sidebar .sidebar-indicator,
+.sidebar :is(.sidebar-nav a,.sidebar-tools a,.nav-fold) { border-radius: 8px; }
+.sidebar .sidebar-nav a[aria-current=page] { color: var(--print); }
+.sidebar .sidebar-nav a[aria-current=page] svg { stroke-width: 2; }
+.sidebar .sidebar-indicator::before { border-radius: 2px; width: 3px; }
+.sidebar .sidebar-indicator { background: color-mix(in srgb,var(--cinnabar) 11%,transparent); }
+@media (min-width: 921px) {
+  .atmo-root ~ .sidebar {
+    background: linear-gradient(to bottom,
+      color-mix(in srgb,var(--paper) 97%,transparent) 0%,
+      color-mix(in srgb,var(--paper) 84%,transparent) 40%,
+      color-mix(in srgb,var(--paper) 50%,transparent) 62%,
+      color-mix(in srgb,var(--paper) 92%,transparent) 87%);
+    border-right: 1px solid var(--sheet-line);
+  }
+  .sidebar .sidebar-foot { color: var(--ink-2); letter-spacing: .04em; }
+  .sidebar-tools .shell-tag {
+    justify-self: start;
+    color: var(--lacquer);
+    border: none;
+    margin: 3px 5px;
+  }
+  .sidebar-tools .shell-tag::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 9px;
+    border-radius: 50%;
+    background: var(--lacquer);
+    vertical-align: .12em;
+  }
+}
+
+.app-layout[data-section=settings] .settings-layout :is(.settings-nav,.settings-editor) {
+  background: var(--sheet-colour);
+  border: 1px solid var(--sheet-line);
+  box-shadow: var(--sheet-depth);
+  border-radius: 12px;
+}
+.app-layout[data-section=settings] .settings-layout .settings-nav { padding: 6px; }
+.app-layout[data-section=settings] .settings-nav button { border-radius: 7px; }
+.app-layout[data-section=settings] .settings-layout .settings-editor { padding: clamp(12px,1.4vw,22px); }
+.app-layout[data-section=settings] .scenery-picture {
+  border-radius: 9px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.app-layout[data-section=settings] .scenery-picture img { transition: transform 380ms var(--ease); }
+.app-layout[data-section=settings] .scenery-picture:is(:hover,:focus-visible) img { transform: scale(1.055); }

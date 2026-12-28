@@ -1,0 +1,97 @@
+/* ============================================================
+   照片修缮决策与 3D 工作台（全昼夜卷宗适配）
+   ============================================================ */
+.photo-project {
+  margin-top: var(--space-6);
+  background: transparent;
+  border: 0;
+  border-top: 1.5px solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.project-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+}
+.project-entry-copy { display: flex; gap: var(--space-4); align-items: flex-start; flex: 1; min-width: 240px; }
+.project-entry-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  display: grid;
+  place-items: center;
+  background: var(--action);
+  color: var(--action-fg);
+  flex-shrink: 0;
+}
+.project-body { padding: 18px 0 0; display: grid; gap: var(--space-5); }
+
+.project-constraint-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: var(--text-sm);
+}
+.project-create { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--space-5); display: grid; gap: var(--space-4); }
+
+.model-decision-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr); gap: var(--space-6); align-items: start; }
+@media (max-width: 980px) { .model-decision-grid { grid-template-columns: 1fr; } }
+
+.council-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); }
+.council-card { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0 0; display: grid; gap: var(--space-2); font-size: var(--text-sm); align-content: start; }
+.council-card h4 { font-family: var(--serif); font-size: var(--text-base); }
+
+.project-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-5); }
+.project-plan-card { background: transparent; border: 0; border-top: 1.5px solid var(--line-2); border-radius: 0; padding: 14px 0 0; display: grid; gap: var(--space-2); }
+.project-plan-card b { font-family: var(--serif); font-size: 19px; font-variant-numeric: tabular-nums; }
+
+.project-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+.project-actions button { flex-direction: column; align-items: flex-start; padding: var(--space-3) var(--space-4); min-height: 64px; text-align: left; }
+.project-actions button[aria-pressed="true"],
+.project-actions button[aria-pressed="true"]:hover:not(:disabled) { border-color: var(--cinnabar); background: var(--cinnabar-soft); color: var(--cinnabar-ink); }
+.decision-confirm {
+  background: var(--cinnabar-soft);
+  border: 1px solid var(--cinnabar-border);
+  border-radius: var(--r-md);
+  padding: var(--space-4) var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* 3D 修缮工作台场景 */
+.model-scene { display: grid; gap: var(--space-4); }
+.model-source-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
+.model-source-grid figure { display: grid; gap: 6px; }
+.model-source-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--passepartout); border: 1px solid var(--line-2); border-radius: var(--r-sm); }
+.model-findings { display: grid; gap: var(--space-3); }
+.model-findings button {
+  width: 100%;
+  display: grid;
+  gap: 5px;
+  justify-items: start;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+}
+.model-findings button:hover { background: var(--paper-elevated); border-color: var(--cinnabar); }
+
+.model-evidence-image { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: var(--space-3); align-items: start; }
+@media (max-width: 640px) { .model-evidence-image { grid-template-columns: 1fr; } }
+.model-evidence-image > div { position: relative; line-height: 0; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--line-2); background: var(--passepartout); }
+.model-evidence-image > div > img { width: 100%; height: auto; display: block; }
+.model-evidence-image > div > span { position: absolute; border: 2px solid #c93b2b; box-shadow: 0 0 0 9999px rgba(14, 20, 20, 0.32); pointer-events: none; border-radius: 2px; }
+.model-evidence-image .crop { width: 100%; border-radius: var(--r-sm); border: 1px solid var(--line-2); background: var(--passepartout); }

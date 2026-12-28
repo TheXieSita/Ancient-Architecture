@@ -1,0 +1,2537 @@
+{
+  "files": {
+    "docs/registration-stress-protocol.md": "5ec0687e7848a5a2994c6789aa1519b3191d79d3ed28b0fd3d35e9487971073e",
+    "frontend/src/features/desk/offline/FindArea.tsx": "d818f11a6ea3b72e3f92e817f8c6bdc40d797c11449f8c2325fd843c003509cc",
+    "frontend/src/features/desk/offline/alignment.ts": "2ada9eed0a44c8d61f6b3e399e0399ac5c8ab37662eaf83e272c3fd78ca6b938",
+    "frontend/src/features/desk/offline/alignment.worker.ts": "47333030e035ba2ec6b9484dbf517caf285282d0a3d74c91b312363dc640abb1",
+    "frontend/src/features/desk/offline/caseFiles.ts": "d0683687917b0fdc09fed2a6d7b9173edd3a45b6265d90d8563ad6034f10052e",
+    "frontend/src/features/desk/offline/featureAlignment.js": "1292ccd3eab6cfdeda42329c3213f8a3fd41f7dd4320c1800adaa25308b09faf",
+    "frontend/src/features/desk/offline/locator.js": "6cf5ef51b10ab3de799a4616b742dd47411ed30d96e6fc08400f7617a3457292",
+    "frontend/src/features/desk/offline/locator.worker.ts": "ae2465df37c78afc8cc51137f39d6ec8e20ecb5e27d30269d7f03a1df591df42",
+    "frontend/src/features/desk/offline/locatorModel.json": "a54f220a294635e9d4b4755a431c9efd4fed6fb2f000d65244047951dd77792f",
+    "frontend/src/lib/crypto.ts": "2463d57dd9d4829b09d73eb2502691a0110b1741c336f7bc7e61ce8b982b92b7",
+    "frontend/src/lib/photo.ts": "bbbeeae3afece4f6ee7398272344361646e33bb591831d2eaaddfc319ccae31d",
+    "scripts/locator_castle.json": "2abcb725fa9697bec943f4417bff9acc167a2b74f1d7cdb5b7d1a57aa1e48340",
+    "scripts/locator_pairs.json": "e92937ab71072501deef8f1eed81bfcc367fffc6b9ca45cdf212f4690c96a7b0",
+    "scripts/registration_edge.cjs": "0c72083b74d64aaeea59e10d24ddf27efbd8fcc0fb1c1ea64419f5bb8bf87152",
+    "scripts/registration_stress.py": "0cf791768b4fdb79d1bfd620466b7e435df4b546ef16ea74a6ac31a37fcd04b7"
+  },
+  "runtime": {
+    "bundle": "fe716835f13e2432052b2f179d2d0048edb32ebd440c42f4b04c4cdfd216e906",
+    "edge": "159.0.4402.78",
+    "esbuild": "0.25.12",
+    "node": "22.23.2",
+    "pillow": "12.3.0",
+    "platform": "Windows",
+    "playwright": "1.51.1",
+    "python": "3.14.8"
+  },
+  "format": "registration-eval-v1",
+  "stressSha256": "d4974e765a727cf63957c68abf92431aea61d2ccf2526b73467fe9ba0be2fe9c",
+  "examplesSha256": "29114c4451c4d0ca68b9c21b1f42650eac1a0e08518477ad39199d5d27272800",
+  "threshold": 0.5,
+  "stats": {
+    "stress": {
+      "all": {
+        "present": 76,
+        "absent": 20,
+        "single": {
+          "hit": 55,
+          "misplaced": 0,
+          "miss": 21,
+          "reject": 20,
+          "falsePositive": 0,
+          "shownPresent": 55,
+          "errorPresent": 0,
+          "errorAbsent": 0
+        },
+        "projected": {
+          "hit": 76,
+          "misplaced": 0,
+          "miss": 0,
+          "reject": 14,
+          "falsePositive": 0,
+          "shownPresent": 76,
+          "errorPresent": 0,
+          "errorAbsent": 6
+        },
+        "assess": {
+          "hit": 69,
+          "misplaced": 2,
+          "miss": 5,
+          "reject": 20,
+          "falsePositive": 0,
+          "shownPresent": 71,
+          "errorPresent": 0,
+          "errorAbsent": 0
+        },
+        "final": {
+          "hit": 69,
+          "misplaced": 0,
+          "miss": 7,
+          "reject": 20,
+          "falsePositive": 0,
+          "shownPresent": 69,
+          "errorPresent": 0,
+          "errorAbsent": 0
+        }
+      },
+      "bySource": {
+        "jt": {
+          "present": 38,
+          "absent": 10,
+          "single": {
+            "hit": 19,
+            "misplaced": 0,
+            "miss": 19,
+            "reject": 10,
+            "falsePositive": 0,
+            "shownPresent": 19,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 38,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 8,
+            "falsePositive": 0,
+            "shownPresent": 38,
+            "errorPresent": 0,
+            "errorAbsent": 2
+          },
+          "assess": {
+            "hit": 31,
+            "misplaced": 2,
+            "miss": 5,
+            "reject": 10,
+            "falsePositive": 0,
+            "shownPresent": 33,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 31,
+            "misplaced": 0,
+            "miss": 7,
+            "reject": 10,
+            "falsePositive": 0,
+            "shownPresent": 31,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        },
+        "ct": {
+          "present": 38,
+          "absent": 10,
+          "single": {
+            "hit": 36,
+            "misplaced": 0,
+            "miss": 2,
+            "reject": 10,
+            "falsePositive": 0,
+            "shownPresent": 36,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 38,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 6,
+            "falsePositive": 0,
+            "shownPresent": 38,
+            "errorPresent": 0,
+            "errorAbsent": 4
+          },
+          "assess": {
+            "hit": 38,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 10,
+            "falsePositive": 0,
+            "shownPresent": 38,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 38,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 10,
+            "falsePositive": 0,
+            "shownPresent": 38,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        }
+      },
+      "byCondition": {
+        "exposure": {
+          "present": 12,
+          "absent": 0,
+          "single": {
+            "hit": 10,
+            "misplaced": 0,
+            "miss": 2,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 10,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 12,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 12,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "assess": {
+            "hit": 11,
+            "misplaced": 0,
+            "miss": 1,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 11,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 11,
+            "misplaced": 0,
+            "miss": 1,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 11,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        },
+        "oblique": {
+          "present": 12,
+          "absent": 0,
+          "single": {
+            "hit": 9,
+            "misplaced": 0,
+            "miss": 3,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 9,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 12,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 12,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "assess": {
+            "hit": 11,
+            "misplaced": 0,
+            "miss": 1,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 11,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 11,
+            "misplaced": 0,
+            "miss": 1,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 11,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        },
+        "reframe": {
+          "present": 12,
+          "absent": 0,
+          "single": {
+            "hit": 7,
+            "misplaced": 0,
+            "miss": 5,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 7,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 12,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 12,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "assess": {
+            "hit": 11,
+            "misplaced": 0,
+            "miss": 1,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 11,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 11,
+            "misplaced": 0,
+            "miss": 1,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 11,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        },
+        "portrait": {
+          "present": 12,
+          "absent": 0,
+          "single": {
+            "hit": 11,
+            "misplaced": 0,
+            "miss": 1,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 11,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 12,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 12,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "assess": {
+            "hit": 12,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 12,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 12,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 12,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        },
+        "landscape": {
+          "present": 12,
+          "absent": 0,
+          "single": {
+            "hit": 9,
+            "misplaced": 0,
+            "miss": 3,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 9,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 12,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 12,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "assess": {
+            "hit": 11,
+            "misplaced": 0,
+            "miss": 1,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 11,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 11,
+            "misplaced": 0,
+            "miss": 1,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 11,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        },
+        "occlusion": {
+          "present": 12,
+          "absent": 0,
+          "single": {
+            "hit": 7,
+            "misplaced": 0,
+            "miss": 5,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 7,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 12,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 12,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "assess": {
+            "hit": 10,
+            "misplaced": 2,
+            "miss": 0,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 12,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 10,
+            "misplaced": 0,
+            "miss": 2,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 10,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        },
+        "crop-away": {
+          "present": 4,
+          "absent": 8,
+          "single": {
+            "hit": 2,
+            "misplaced": 0,
+            "miss": 2,
+            "reject": 8,
+            "falsePositive": 0,
+            "shownPresent": 2,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 4,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 2,
+            "falsePositive": 0,
+            "shownPresent": 4,
+            "errorPresent": 0,
+            "errorAbsent": 6
+          },
+          "assess": {
+            "hit": 3,
+            "misplaced": 0,
+            "miss": 1,
+            "reject": 8,
+            "falsePositive": 0,
+            "shownPresent": 3,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 3,
+            "misplaced": 0,
+            "miss": 1,
+            "reject": 8,
+            "falsePositive": 0,
+            "shownPresent": 3,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        },
+        "wrong-photo": {
+          "present": 0,
+          "absent": 12,
+          "single": {
+            "hit": 0,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 12,
+            "falsePositive": 0,
+            "shownPresent": 0,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 0,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 12,
+            "falsePositive": 0,
+            "shownPresent": 0,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "assess": {
+            "hit": 0,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 12,
+            "falsePositive": 0,
+            "shownPresent": 0,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 0,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 12,
+            "falsePositive": 0,
+            "shownPresent": 0,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        }
+      }
+    },
+    "prior": {
+      "all": {
+        "present": 60,
+        "absent": 64,
+        "single": {
+          "hit": 21,
+          "misplaced": 4,
+          "miss": 35,
+          "reject": 64,
+          "falsePositive": 0,
+          "shownPresent": 25,
+          "errorPresent": 0,
+          "errorAbsent": 0
+        },
+        "projected": {
+          "hit": 39,
+          "misplaced": 16,
+          "miss": 3,
+          "reject": 61,
+          "falsePositive": 0,
+          "shownPresent": 55,
+          "errorPresent": 2,
+          "errorAbsent": 3
+        },
+        "assess": {
+          "hit": 44,
+          "misplaced": 12,
+          "miss": 4,
+          "reject": 64,
+          "falsePositive": 0,
+          "shownPresent": 56,
+          "errorPresent": 0,
+          "errorAbsent": 0
+        },
+        "final": {
+          "hit": 38,
+          "misplaced": 3,
+          "miss": 19,
+          "reject": 64,
+          "falsePositive": 0,
+          "shownPresent": 41,
+          "errorPresent": 0,
+          "errorAbsent": 0
+        }
+      },
+      "bySource": {
+        "qinian": {
+          "present": 28,
+          "absent": 32,
+          "single": {
+            "hit": 10,
+            "misplaced": 0,
+            "miss": 18,
+            "reject": 32,
+            "falsePositive": 0,
+            "shownPresent": 10,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 17,
+            "misplaced": 8,
+            "miss": 1,
+            "reject": 29,
+            "falsePositive": 0,
+            "shownPresent": 25,
+            "errorPresent": 2,
+            "errorAbsent": 3
+          },
+          "assess": {
+            "hit": 21,
+            "misplaced": 5,
+            "miss": 2,
+            "reject": 32,
+            "falsePositive": 0,
+            "shownPresent": 26,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 18,
+            "misplaced": 1,
+            "miss": 9,
+            "reject": 32,
+            "falsePositive": 0,
+            "shownPresent": 19,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        },
+        "castle": {
+          "present": 32,
+          "absent": 32,
+          "single": {
+            "hit": 11,
+            "misplaced": 4,
+            "miss": 17,
+            "reject": 32,
+            "falsePositive": 0,
+            "shownPresent": 15,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 22,
+            "misplaced": 8,
+            "miss": 2,
+            "reject": 32,
+            "falsePositive": 0,
+            "shownPresent": 30,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "assess": {
+            "hit": 23,
+            "misplaced": 7,
+            "miss": 2,
+            "reject": 32,
+            "falsePositive": 0,
+            "shownPresent": 30,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 20,
+            "misplaced": 2,
+            "miss": 10,
+            "reject": 32,
+            "falsePositive": 0,
+            "shownPresent": 22,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        }
+      },
+      "byCondition": {
+        "matched": {
+          "present": 60,
+          "absent": 0,
+          "single": {
+            "hit": 21,
+            "misplaced": 4,
+            "miss": 35,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 25,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 39,
+            "misplaced": 16,
+            "miss": 3,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 55,
+            "errorPresent": 2,
+            "errorAbsent": 0
+          },
+          "assess": {
+            "hit": 44,
+            "misplaced": 12,
+            "miss": 4,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 56,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 38,
+            "misplaced": 3,
+            "miss": 19,
+            "reject": 0,
+            "falsePositive": 0,
+            "shownPresent": 41,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        },
+        "wrong-photo": {
+          "present": 0,
+          "absent": 60,
+          "single": {
+            "hit": 0,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 60,
+            "falsePositive": 0,
+            "shownPresent": 0,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 0,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 60,
+            "falsePositive": 0,
+            "shownPresent": 0,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "assess": {
+            "hit": 0,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 60,
+            "falsePositive": 0,
+            "shownPresent": 0,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 0,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 60,
+            "falsePositive": 0,
+            "shownPresent": 0,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        },
+        "crop-away": {
+          "present": 0,
+          "absent": 4,
+          "single": {
+            "hit": 0,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 4,
+            "falsePositive": 0,
+            "shownPresent": 0,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "projected": {
+            "hit": 0,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 1,
+            "falsePositive": 0,
+            "shownPresent": 0,
+            "errorPresent": 0,
+            "errorAbsent": 3
+          },
+          "assess": {
+            "hit": 0,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 4,
+            "falsePositive": 0,
+            "shownPresent": 0,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          },
+          "final": {
+            "hit": 0,
+            "misplaced": 0,
+            "miss": 0,
+            "reject": 4,
+            "falsePositive": 0,
+            "shownPresent": 0,
+            "errorPresent": 0,
+            "errorAbsent": 0
+          }
+        }
+      }
+    }
+  },
+  "pairs": [
+    {
+      "id": "jt-01",
+      "kind": "exposure",
+      "source": {"sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c", "size": [3072, 1728]},
+      "target": {"sha256": "8dd8ba1689c8179a761fd5594040d8e62c5025fccf03cd3799c42cdc27db7599", "size": [2560, 1440]},
+      "rows": [
+        {
+          "id": "jt-01-01", "source": [280, 431, 518, 658], "expected": [155.59728137072767, 335.4199928655248, 375.8110935768484, 545.5236581902209],
+          "single": {"box": [160, 330, 375, 550], "count": 1, "reason": "", "iou": 0.9333996562535739, "decision": "hit"},
+          "projected": {"box": [156, 336, 375, 545], "support": 150, "iou": 0.9892640268001779, "decision": "hit"},
+          "assess": {"box": [157, 336, 374, 544], "support": 150, "iou": 0.9755395580968916, "decision": "hit"},
+          "final": {"box": [157, 333, 374, 547], "reason": "both", "support": 150, "iou": 0.9677216308773141, "decision": "hit"}
+        },
+        {
+          "id": "jt-01-02", "source": [539, 663, 723, 853], "expected": [395.0176190607742, 545.6880284196742, 565.2637695525726, 721.0279975515202],
+          "single": {"box": [375, 545, 580, 720], "count": 1, "reason": "", "iou": 0.823188120741392, "decision": "hit"},
+          "projected": {"box": [396, 546, 565, 720], "support": 150, "iou": 0.985094119251951, "decision": "hit"},
+          "assess": {"box": [397, 546, 566, 720], "support": 150, "iou": 0.9766115750732833, "decision": "hit"},
+          "final": {"box": [386, 546, 571, 720], "reason": "both", "support": 150, "iou": 0.9137737165070942, "decision": "hit"}
+        },
+        {
+          "id": "jt-01-03", "source": [804, 669, 1182, 1062], "expected": [636.7226432754171, 546.6087204360485, 986.2086583390477, 909.0854958497954],
+          "single": {"box": null, "count": 0, "reason": "flat", "iou": null, "decision": "miss"},
+          "projected": {"box": [639, 547, 986, 907], "support": 150, "iou": 0.9861023369350549, "decision": "hit"},
+          "assess": {"box": [640, 546, 987, 907], "support": 150, "iou": 0.9810783288228377, "decision": "hit"},
+          "final": {"box": [640, 546, 987, 907], "reason": "return", "support": 150, "iou": 0.9810783288228377, "decision": "hit"}
+        },
+        {
+          "id": "jt-01-04", "source": [1732, 640, 2004, 793], "expected": [1484.8233483255099, 511.8103684121387, 1735.2854414424392, 654.698783097928],
+          "single": {"box": [1475, 510, 1740, 655], "count": 1, "reason": "", "iou": 0.9313762244466507, "decision": "hit"},
+          "projected": {"box": [1486, 512, 1736, 653], "support": 150, "iou": 0.9793909185399884, "decision": "hit"},
+          "assess": {"box": [1488, 512, 1736, 654], "support": 150, "iou": 0.9784041593684351, "decision": "hit"},
+          "final": {"box": [1482, 512, 1739, 654], "reason": "both", "support": 150, "iou": 0.9686545140742278, "decision": "hit"}
+        },
+        {
+          "id": "jt-01-05", "source": [2224, 759, 2491, 1038], "expected": [1936.8126785945992, 616.1243612526154, 2183.3571017460413, 874.1370322748656],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1937, 616, 2183, 873], "support": 150, "iou": 0.9929171047673492, "decision": "hit"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "miss"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "jt-01-06", "source": [261, 1153, 499, 1411], "expected": [149.31778150976, 994.6722179638873, 369.16371000666004, 1231.0194840272852],
+          "single": {"box": [155, 1020, 365, 1225], "count": 1, "reason": "", "iou": 0.8285221926018694, "decision": "hit"},
+          "projected": {"box": [149, 995, 368, 1231], "support": 150, "iou": 0.9918136410704045, "decision": "hit"},
+          "assess": {"box": [149, 994, 368, 1232], "support": 150, "iou": 0.9864096291300753, "decision": "hit"},
+          "final": {"box": [152, 1005, 366, 1230], "reason": "both", "support": 150, "iou": 0.9266746474745647, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "jt-02",
+      "kind": "oblique",
+      "source": {"sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c", "size": [3072, 1728]},
+      "target": {"sha256": "9a4e4fdbcd77d0c85987e204d5c8e2dfd09d1cfed02d218f5479d00e765401b1", "size": [2016, 1176]},
+      "rows": [
+        {
+          "id": "jt-02-01", "source": [305, 715, 472, 1050], "expected": [106.12467500802767, 434.2071737963331, 232.7898405459302, 697.6822951616846],
+          "single": {"box": [106, 440, 233, 689], "count": 1, "reason": "", "iou": 0.9427056688789055, "decision": "hit"},
+          "projected": {"box": [102, 434, 232, 696], "support": 126, "iou": 0.9557247163504754, "decision": "hit"},
+          "assess": {"box": [107, 441, 229, 689], "support": 126, "iou": 0.9065978884901904, "decision": "hit"},
+          "final": {"box": [107, 441, 231, 689], "reason": "both", "support": 126, "iou": 0.9214601489572427, "decision": "hit"}
+        },
+        {
+          "id": "jt-02-02", "source": [727, 373, 1117, 549], "expected": [425.9674515144241, 174.7189942247553, 733.0827834747755, 324.3285591755371],
+          "single": {"box": [413, 180, 733, 319], "count": 1, "reason": "", "iou": 0.8937726312609131, "decision": "hit"},
+          "projected": {"box": [433, 181, 737, 320], "support": 127, "iou": 0.8971782393818595, "decision": "hit"},
+          "assess": {"box": [426, 180, 729, 320], "support": 127, "iou": 0.9232297827613606, "decision": "hit"},
+          "final": {"box": [420, 180, 731, 320], "reason": "both", "support": 127, "iou": 0.9128253411914062, "decision": "hit"}
+        },
+        {
+          "id": "jt-02-03", "source": [940, 517, 1239, 683], "expected": [584.9119336279816, 294.36802994501375, 825.5332868549165, 436.66077348138043],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [596, 298, 831, 430], "support": 130, "iou": 0.8666519559954945, "decision": "hit"},
+          "assess": {"box": [594, 296, 813, 437], "support": 130, "iou": 0.8977571914197119, "decision": "hit"},
+          "final": {"box": [581, 296, 824, 435], "reason": "both", "support": 130, "iou": 0.955460558801264, "decision": "hit"}
+        },
+        {
+          "id": "jt-02-04", "source": [1382, 1030, 1657, 1247], "expected": [913.6403841122891, 723.5132120098318, 1146.896972871812, 913.924944593125],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [934, 723, 1154, 898], "support": 135, "iou": 0.8116687181447304, "decision": "hit"},
+          "assess": {"box": [913, 722, 1145, 908], "support": 135, "iou": 0.9509578814350211, "decision": "hit"},
+          "final": {"box": [917, 720, 1134, 910], "reason": "both", "support": 135, "iou": 0.8957542837749599, "decision": "hit"}
+        },
+        {
+          "id": "jt-02-05", "source": [1987, 627, 2221, 833], "expected": [1437.2866541305, 412.93558466452816, 1656.1114389975796, 597.6343384185806],
+          "single": {"box": [1449, 412, 1638, 602], "count": 2, "reason": "ambiguous", "iou": 0.8428112963078762, "decision": "hit"},
+          "projected": {"box": [1448, 414, 1650, 588], "support": 86, "iou": 0.8696412717818238, "decision": "hit"},
+          "assess": {"box": [1449, 417, 1649, 593], "support": 86, "iou": 0.8709278697712587, "decision": "hit"},
+          "final": {"box": [1449, 415, 1645, 597], "reason": "both", "support": 86, "iou": 0.8826062207522823, "decision": "hit"}
+        },
+        {
+          "id": "jt-02-06", "source": [2224, 759, 2491, 1038], "expected": [1635.0254790815277, 534.2269850638244, 1895.3151672947074, 787.0024279885288],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1643, 532, 1873, 769], "support": 85, "iou": 0.814359788798243, "decision": "hit"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "miss"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "miss"}
+        }
+      ]
+    },
+    {
+      "id": "jt-03",
+      "kind": "reframe",
+      "source": {"sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c", "size": [3072, 1728]},
+      "target": {"sha256": "d874eec48ac151103d780bed458b250cedccdf70e5761aaf192692d183d43996", "size": [1536, 1152]},
+      "rows": [
+        {
+          "id": "jt-03-01", "source": [804, 669, 1182, 1062], "expected": [126.47436218289718, 471.721470275677, 425.08244277606104, 783.1677215197342],
+          "single": {"box": null, "count": 0, "reason": "flat", "iou": null, "decision": "miss"},
+          "projected": {"box": [140, 476, 423, 773], "support": 150, "iou": 0.9037706242188001, "decision": "hit"},
+          "assess": {"box": [126, 476, 423, 788], "support": 150, "iou": 0.9630142576951436, "decision": "hit"},
+          "final": {"box": [126, 476, 423, 788], "reason": "return", "support": 150, "iou": 0.9630142576951436, "decision": "hit"}
+        },
+        {
+          "id": "jt-03-02", "source": [940, 517, 1239, 683], "expected": [230.26346393274656, 356.76385349115407, 461.87803885185775, 488.3792002913817],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [234, 360, 459, 485], "support": 150, "iou": 0.9226141556542627, "decision": "hit"},
+          "assess": {"box": [227, 360, 466, 485], "support": 150, "iou": 0.9218208553206647, "decision": "hit"},
+          "final": {"box": [193, 360, 466, 484], "reason": "both", "support": 150, "iou": 0.8063889307177187, "decision": "hit"}
+        },
+        {
+          "id": "jt-03-03", "source": [1583, 807, 1924, 1046], "expected": [724.8098053243624, 555.636465711756, 986.5086754528661, 745.1335067891151],
+          "single": {"box": null, "count": 0, "reason": "flat", "iou": null, "decision": "miss"},
+          "projected": {"box": [726, 561, 980, 740], "support": 150, "iou": 0.9168165976694732, "decision": "hit"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "miss"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "jt-03-04", "source": [1732, 640, 2004, 793], "expected": [831.342742227748, 430.41073665154147, 1036.8697479790487, 550.3477808258751],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [831, 434, 1033, 548], "support": 150, "iou": 0.9311263710769142, "decision": "hit"},
+          "assess": {"box": [830, 432, 1032, 544], "support": 150, "iou": 0.9061689029998873, "decision": "hit"},
+          "final": {"box": [788, 430, 1031, 546], "reason": "both", "support": 150, "iou": 0.7754766127757001, "decision": "hit"}
+        },
+        {
+          "id": "jt-03-05", "source": [1250, 357, 1598, 542], "expected": [464.13659149381914, 231.75465478985424, 729.0839757178287, 375.1253358959384],
+          "single": {"box": null, "count": 0, "reason": "ambiguous", "iou": null, "decision": "miss"},
+          "projected": {"box": [463, 233, 723, 372], "support": 150, "iou": 0.943328494867561, "decision": "hit"},
+          "assess": {"box": [464, 233, 722, 372], "support": 150, "iou": 0.9431212219571459, "decision": "hit"},
+          "final": {"box": [464, 233, 722, 372], "reason": "return", "support": 150, "iou": 0.9431212219571459, "decision": "hit"}
+        },
+        {
+          "id": "jt-03-06", "source": [2014, 1043, 2213, 1223], "expected": [1053.0401727352832, 722.9527989413485, 1206.4214612402586, 864.9707917274006],
+          "single": {"box": [1056, 714, 1200, 867], "count": 1, "reason": "", "iou": 0.8752918197822418, "decision": "hit"},
+          "projected": {"box": [1053, 727, 1201, 861], "support": 150, "iou": 0.9099668037637151, "decision": "hit"},
+          "assess": {"box": [1054, 728, 1200, 861], "support": 150, "iou": 0.8914330769257712, "decision": "hit"},
+          "final": {"box": [1054, 721, 1200, 864], "reason": "both", "support": 150, "iou": 0.9331557343085308, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "jt-04",
+      "kind": "portrait",
+      "source": {"sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c", "size": [3072, 1728]},
+      "target": {"sha256": "1d88d135deac080ed09354ef2dc86fbdd6c3a45ba6b77011d17b8177256a6de0", "size": [864, 1152]},
+      "rows": [
+        {
+          "id": "jt-04-01", "source": [727, 373, 1117, 549], "expected": [31.14693698302632, 234.16794886466602, 320.56856355141974, 375.65838323309583],
+          "single": {"box": [24, 240, 320, 369], "count": 1, "reason": "", "iou": 0.8898962732565682, "decision": "hit"},
+          "projected": {"box": [30, 240, 322, 372], "support": 100, "iou": 0.9252354771887247, "decision": "hit"},
+          "assess": {"box": [31, 241, 322, 371], "support": 100, "iou": 0.9142092339988976, "decision": "hit"},
+          "final": {"box": [28, 241, 321, 370], "reason": "both", "support": 100, "iou": 0.9015596488011997, "decision": "hit"}
+        },
+        {
+          "id": "jt-04-02", "source": [804, 669, 1182, 1062], "expected": [94.34153772924388, 454.13182142861, 378.6085920681029, 749.4471458860124],
+          "single": {"box": null, "count": 0, "reason": "flat", "iou": null, "decision": "miss"},
+          "projected": {"box": [93, 457, 375, 748], "support": 100, "iou": 0.9683752651302548, "decision": "hit"},
+          "assess": {"box": [93, 457, 375, 748], "support": 100, "iou": 0.9683752651302548, "decision": "hit"},
+          "final": {"box": [93, 457, 375, 748], "reason": "return", "support": 100, "iou": 0.9683752651302548, "decision": "hit"}
+        },
+        {
+          "id": "jt-04-03", "source": [940, 517, 1239, 683], "expected": [189.684559173765, 339.0703249348519, 413.6171165566449, 469.7598134328289],
+          "single": {"box": [189, 344, 412, 468], "count": 1, "reason": "", "iou": 0.939237796917783, "decision": "hit"},
+          "projected": {"box": [190, 343, 414, 466], "support": 100, "iou": 0.9383264215465934, "decision": "hit"},
+          "assess": {"box": [190, 345, 414, 470], "support": 100, "iou": 0.9499859769954165, "decision": "hit"},
+          "final": {"box": [189, 344, 413, 470], "reason": "both", "support": 100, "iou": 0.9550623526357176, "decision": "hit"}
+        },
+        {
+          "id": "jt-04-04", "source": [1330, 608, 1588, 839], "expected": [480.1494977390145, 398.9847914294534, 677.9794399345777, 577.702329288248],
+          "single": {"box": [483, 400, 673, 579], "count": 1, "reason": "", "iou": 0.9483516998545541, "decision": "hit"},
+          "projected": {"box": [482, 401, 676, 574], "support": 99, "iou": 0.9492675526363216, "decision": "hit"},
+          "assess": {"box": [482, 400, 676, 574], "support": 99, "iou": 0.9547546483163003, "decision": "hit"},
+          "final": {"box": [483, 400, 675, 576], "reason": "both", "support": 99, "iou": 0.955772872256915, "decision": "hit"}
+        },
+        {
+          "id": "jt-04-05", "source": [1382, 1030, 1657, 1247], "expected": [526.0624124693009, 714.6924936616281, 735.3667221209121, 878.1968579314714],
+          "single": {"box": [531, 713, 725, 882], "count": 1, "reason": "", "iou": 0.8988766082314787, "decision": "hit"},
+          "projected": {"box": [527, 712, 734, 874], "support": 100, "iou": 0.9481631500052824, "decision": "hit"},
+          "assess": {"box": [528, 716, 734, 878], "support": 100, "iou": 0.9751573866878939, "decision": "hit"},
+          "final": {"box": [529, 715, 730, 880], "reason": "both", "support": 100, "iou": 0.9484732736998056, "decision": "hit"}
+        },
+        {
+          "id": "jt-04-06", "source": [1250, 357, 1598, 542], "expected": [415.7618754504542, 207.7660541702111, 681.6012270036214, 357.55948257726914],
+          "single": {"box": [335, 202, 700, 363], "count": 2, "reason": "ambiguous", "iou": 0.6776310367507542, "decision": "hit"},
+          "projected": {"box": [419, 215, 681, 353], "support": 99, "iou": 0.9079634115006358, "decision": "hit"},
+          "assess": {"box": [420, 214, 681, 353], "support": 99, "iou": 0.9110522349217713, "decision": "hit"},
+          "final": {"box": [381, 208, 689, 358], "reason": "both", "support": 99, "iou": 0.8594230870071995, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "jt-05",
+      "kind": "landscape",
+      "source": {"sha256": "2b32376a6cb9fec86015814c077e128d352ea35ac445ae2d487eb462152f0b6b", "size": [1200, 1600]},
+      "target": {"sha256": "9a5b4e49f0f73a917235889938fcaa46df9057e8fc523afb7ef9dc99d1894726", "size": [2240, 1260]},
+      "rows": [
+        {
+          "id": "jt-05-01", "source": [110, 544, 368, 775], "expected": [847.7996946186311, 404.9775897848573, 1081.1129846919014, 614.4448347350151],
+          "single": {"box": [853, 411, 1072, 604], "count": 1, "reason": "", "iou": 0.8648600277880548, "decision": "hit"},
+          "projected": {"box": [851, 408, 1080, 613], "support": 137, "iou": 0.9605804529422537, "decision": "hit"},
+          "assess": {"box": [851, 408, 1078, 612], "support": 137, "iou": 0.9475462693545613, "decision": "hit"},
+          "final": {"box": [851, 410, 1076, 609], "reason": "both", "support": 137, "iou": 0.916178289072093, "decision": "hit"}
+        },
+        {
+          "id": "jt-05-02", "source": [162, 966, 437, 1183], "expected": [880.6477877118886, 777.2903919997983, 1130.1819152782973, 978.6746402237807],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [885, 783, 1129, 976], "support": 137, "iou": 0.9371124049940737, "decision": "hit"},
+          "assess": {"box": [879, 772, 1134, 976], "support": 137, "iou": 0.9411133493374623, "decision": "hit"},
+          "final": {"box": [889, 772, 1116, 976], "reason": "both", "support": 137, "iou": 0.8766629600960074, "decision": "hit"}
+        },
+        {
+          "id": "jt-05-03", "source": [363, 743, 704, 982], "expected": [1064.2548079834007, 586.1025807523503, 1372.703685760754, 807.5949692191491],
+          "single": {"box": null, "count": 0, "reason": "flat", "iou": null, "decision": "miss"},
+          "projected": {"box": [1069, 592, 1371, 805], "support": 137, "iou": 0.9415525101157844, "decision": "hit"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "miss"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "jt-05-04", "source": [512, 576, 784, 729], "expected": [1202.9523130265163, 443.1481337795448, 1447.6330724468673, 585.2166687112972],
+          "single": {"box": [1194, 446, 1422, 578], "count": 1, "reason": "", "iou": 0.8044453768102495, "decision": "hit"},
+          "projected": {"box": [1206, 447, 1447, 583], "support": 137, "iou": 0.9428839200210243, "decision": "hit"},
+          "assess": {"box": [1206, 448, 1447, 584], "support": 137, "iou": 0.9428839200210243, "decision": "hit"},
+          "final": {"box": [1201, 448, 1435, 581], "reason": "both", "support": 137, "iou": 0.8812500773168538, "decision": "hit"}
+        },
+        {
+          "id": "jt-05-05", "source": [767, 563, 1001, 769], "expected": [1428.0869925687518, 438.2309447213313, 1640.9557207841465, 626.6758304229453],
+          "single": {"box": [1430, 441, 1637, 626], "count": 2, "reason": "", "iou": 0.9546536843030339, "decision": "hit"},
+          "projected": {"box": [1431, 441, 1639, 625], "support": 137, "iou": 0.9540803187268758, "decision": "hit"},
+          "assess": {"box": [1430, 441, 1638, 623], "support": 137, "iou": 0.9437098804798446, "decision": "hit"},
+          "final": {"box": [1430, 441, 1638, 626], "reason": "both", "support": 137, "iou": 0.9592655378503915, "decision": "hit"}
+        },
+        {
+          "id": "jt-05-06", "source": [30, 293, 378, 478], "expected": [787.4371116185239, 184.86301672184862, 1096.921626796737, 353.9398153407189],
+          "single": {"box": null, "count": 0, "reason": "ambiguous", "iou": null, "decision": "miss"},
+          "projected": {"box": [786, 186, 1094, 350], "support": 137, "iou": 0.956508333259035, "decision": "hit"},
+          "assess": {"box": [786, 186, 1095, 350], "support": 137, "iou": 0.9596284380385436, "decision": "hit"},
+          "final": {"box": [786, 184, 1097, 355], "reason": "both", "support": 137, "iou": 0.9839350717069147, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "jt-06",
+      "kind": "occlusion",
+      "source": {"sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c", "size": [3072, 1728]},
+      "target": {"sha256": "bfcf4d84d16786eb1ff17b9a5381f91b3beeea572b7c9d6871b35ef82900183b", "size": [1800, 1200]},
+      "rows": [
+        {
+          "id": "jt-06-01", "source": [539, 663, 723, 853], "expected": [222.62361629976883, 438.55540360455865, 374.45212364662484, 592.8818895807957],
+          "single": {"box": [228, 443, 370, 588], "count": 1, "reason": "", "iou": 0.8787443725081348, "decision": "hit"},
+          "projected": {"box": [226, 441, 373, 592], "support": 148, "iou": 0.9473282582109309, "decision": "hit"},
+          "assess": {"box": [226, 440, 374, 593], "support": 148, "iou": 0.9649395154002844, "decision": "hit"},
+          "final": {"box": [226, 442, 372, 591], "reason": "both", "support": 148, "iou": 0.9284218105654184, "decision": "hit"}
+        },
+        {
+          "id": "jt-06-02", "source": [804, 669, 1182, 1062], "expected": [426.67172621455063, 447.13195466932063, 739.774121284067, 770.5333841286575],
+          "single": {"box": null, "count": 0, "reason": "flat", "iou": null, "decision": "miss"},
+          "projected": {"box": [434, 450, 737, 765], "support": 148, "iou": 0.9425944045157716, "decision": "hit"},
+          "assess": {"box": [427, 451, 730, 765], "support": 148, "iou": 0.9396020413268327, "decision": "hit"},
+          "final": {"box": [427, 451, 730, 765], "reason": "return", "support": 148, "iou": 0.9396020413268327, "decision": "hit"}
+        },
+        {
+          "id": "jt-06-03", "source": [1330, 608, 1588, 839], "expected": [855.6158521876295, 405.98136709626397, 1068.0136835112928, 596.1405308149089],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [860, 408, 1068, 594], "support": 149, "iou": 0.9578752288039452, "decision": "hit"},
+          "assess": {"box": [937, 412, 1144, 599], "support": 149, "iou": 0.43884680242690494, "decision": "misplaced"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "jt-06-04", "source": [1382, 1030, 1657, 1247], "expected": [890.6890816685316, 748.2348906132283, 1119.4182712234958, 933.1522998234198],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [893, 748, 1115, 924], "support": 149, "iou": 0.9214062433989056, "decision": "hit"},
+          "assess": {"box": [982, 761, 1178, 927], "support": 149, "iou": 0.4385078890786097, "decision": "misplaced"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "jt-06-05", "source": [1732, 640, 2004, 793], "expected": [1183.2611693086692, 437.3832399057962, 1407.0630087333434, 565.6600681496051],
+          "single": {"box": [1202, 439, 1396, 567], "count": 1, "reason": "", "iou": 0.8482324568085801, "decision": "hit"},
+          "projected": {"box": [1185, 439, 1405, 564], "support": 150, "iou": 0.9579014465140298, "decision": "hit"},
+          "assess": {"box": [1185, 440, 1405, 563], "support": 150, "iou": 0.9425750233698053, "decision": "hit"},
+          "final": {"box": [1192, 440, 1401, 565], "reason": "both", "support": 150, "iou": 0.9100063741883283, "decision": "hit"}
+        },
+        {
+          "id": "jt-06-06", "source": [2014, 1043, 2213, 1223], "expected": [1413.7780252312511, 771.3086563892199, 1580.4535498298821, 925.5180446283074],
+          "single": {"box": [1402, 781, 1590, 919], "count": 1, "reason": "", "iou": 0.8029552686643745, "decision": "hit"},
+          "projected": {"box": [1411, 772, 1572, 919], "support": 150, "iou": 0.8907495966125845, "decision": "hit"},
+          "assess": {"box": [1419, 776, 1579, 923], "support": 150, "iou": 0.9150707477787341, "decision": "hit"},
+          "final": {"box": [1411, 778, 1583, 921], "reason": "both", "support": 150, "iou": 0.9006311294683352, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "jt-07",
+      "kind": "crop-away",
+      "source": {"sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c", "size": [3072, 1728]},
+      "target": {"sha256": "60f555ec6028febf42420f1ab06bb6c6819327cbb4a6fddd00307eeed5b9ae89", "size": [1344, 1008]},
+      "rows": [
+        {
+          "id": "jt-07-01", "source": [277, 137, 526, 359], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "jt-07-02", "source": [280, 431, 518, 658], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "jt-07-03", "source": [539, 663, 723, 853], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": [-571, 310, -417, 470], "error": "invalid-box", "support": 137, "iou": null, "decision": "error"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "jt-07-04", "source": [1732, 640, 2004, 793], "expected": [426.8549170895031, 258.6208146516556, 661.7997688519591, 394.0819540471535],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [427, 262, 654, 390], "support": 137, "iou": 0.9129671887190963, "decision": "hit"},
+          "assess": {"box": [434, 261, 660, 390], "support": 137, "iou": 0.916046442040079, "decision": "hit"},
+          "final": {"box": [415, 261, 677, 390], "reason": "both", "support": 137, "iou": 0.8581910766169276, "decision": "hit"}
+        },
+        {
+          "id": "jt-07-05", "source": [2224, 759, 2491, 1038], "expected": [842.653333006777, 342.95917226190676, 1071.9257265564913, 582.0701938807822],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [844, 348, 1064, 578], "support": 135, "iou": 0.9229945930142228, "decision": "hit"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "miss"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "jt-07-06", "source": [777, 827, 1041, 1052], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": [-368, 441, -146, 631], "error": "invalid-box", "support": 137, "iou": null, "decision": "error"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        }
+      ]
+    },
+    {
+      "id": "jt-08",
+      "kind": "wrong-photo",
+      "source": {"sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c", "size": [3072, 1728]},
+      "target": {"sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29", "size": [640, 427]},
+      "rows": [
+        {
+          "id": "jt-08-01", "source": [280, 431, 518, 658], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "jt-08-02", "source": [804, 669, 1182, 1062], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "flat", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "jt-08-03", "source": [1330, 608, 1588, 839], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "jt-08-04", "source": [1987, 627, 2221, 833], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "jt-08-05", "source": [2224, 759, 2491, 1038], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "jt-08-06", "source": [2534, 515, 2776, 766], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        }
+      ]
+    },
+    {
+      "id": "ct-01",
+      "kind": "exposure",
+      "source": {"sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29", "size": [640, 427]},
+      "target": {"sha256": "dfa0072f7698b54de96aa676e34bb619b2da22b57e8ec3dd4103f9b1f14d2311", "size": [576, 384]},
+      "rows": [
+        {
+          "id": "ct-01-01", "source": [83, 82, 164, 154], "expected": [60.192301080880085, 68.23493239176305, 138.054208606797, 137.9474357222211],
+          "single": {"box": [63, 69, 133, 138], "count": 1, "reason": "", "iou": 0.8885587363427394, "decision": "hit"},
+          "projected": {"box": [60, 68, 138, 138], "support": 150, "iou": 0.9927505216592276, "decision": "hit"},
+          "assess": {"box": [60, 68, 138, 137], "support": 150, "iou": 0.9800265229086119, "decision": "hit"},
+          "final": {"box": [61, 69, 136, 137], "reason": "both", "support": 150, "iou": 0.9395815033141047, "decision": "hit"}
+        },
+        {
+          "id": "ct-01-02", "source": [76, 157, 156, 231], "expected": [54.09763159733723, 140.03386507810333, 131.06140150848495, 211.67205983996905],
+          "single": {"box": [55, 140, 126, 211], "count": 1, "reason": "", "iou": 0.9134592621149668, "decision": "hit"},
+          "projected": {"box": [54, 140, 131, 212], "support": 150, "iou": 0.9929255538192031, "decision": "hit"},
+          "assess": {"box": [54, 140, 131, 211], "support": 150, "iou": 0.9881193437881645, "decision": "hit"},
+          "final": {"box": [55, 140, 129, 211], "reason": "both", "support": 150, "iou": 0.9520385972723276, "decision": "hit"}
+        },
+        {
+          "id": "ct-01-03", "source": [174, 184, 267, 245], "expected": [147.86798696505045, 164.72147602169397, 237.46351641811606, 224.13440663457462],
+          "single": {"box": [148, 165, 239, 225], "count": 1, "reason": "", "iou": 0.9631534930462483, "decision": "hit"},
+          "projected": {"box": [148, 165, 238, 224], "support": 150, "iou": 0.9857252849443446, "decision": "hit"},
+          "assess": {"box": [148, 165, 237, 224], "support": 150, "iou": 0.9864491503475075, "decision": "hit"},
+          "final": {"box": [148, 165, 238, 224], "reason": "both", "support": 150, "iou": 0.9857252849443446, "decision": "hit"}
+        },
+        {
+          "id": "ct-01-04", "source": [260, 234, 357, 302], "expected": [230.64757697423067, 211.8008440111021, 324.46351191089616, 278.0478438366791],
+          "single": {"box": [231, 212, 324, 278], "count": 1, "reason": "", "iou": 0.9876067698865904, "decision": "hit"},
+          "projected": {"box": [231, 212, 325, 278], "support": 150, "iou": 0.9869064014462124, "decision": "hit"},
+          "assess": {"box": [231, 212, 324, 278], "support": 150, "iou": 0.9876067698865904, "decision": "hit"},
+          "final": {"box": [231, 212, 324, 278], "reason": "both", "support": 150, "iou": 0.9876067698865904, "decision": "hit"}
+        },
+        {
+          "id": "ct-01-05", "source": [89, 283, 184, 350], "expected": [67.47319828508174, 260.48890949169964, 158.8773401408815, 325.6123348121562],
+          "single": {"box": [67, 261, 159, 326], "count": 1, "reason": "", "iou": 0.9799425131791909, "decision": "hit"},
+          "projected": {"box": [67, 261, 159, 326], "support": 150, "iou": 0.9799425131791909, "decision": "hit"},
+          "assess": {"box": [68, 261, 159, 325], "support": 150, "iou": 0.97579839557848, "decision": "hit"},
+          "final": {"box": [68, 261, 159, 325], "reason": "both", "support": 150, "iou": 0.97579839557848, "decision": "hit"}
+        },
+        {
+          "id": "ct-01-06", "source": [204, 345, 303, 391], "expected": [177.99465989890098, 319.02539211140447, 273.4473218001208, 364.08328611940203],
+          "single": {"box": [180, 318, 274, 364], "count": 1, "reason": "", "iou": 0.9503899363850129, "decision": "hit"},
+          "projected": {"box": [178, 319, 274, 364], "support": 150, "iou": 0.991801612601048, "decision": "hit"},
+          "assess": {"box": [178, 320, 274, 364], "support": 150, "iou": 0.9709767860782984, "decision": "hit"},
+          "final": {"box": [179, 319, 274, 364], "reason": "both", "support": 150, "iou": 0.9814162812893455, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "ct-02",
+      "kind": "oblique",
+      "source": {"sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29", "size": [640, 427]},
+      "target": {"sha256": "8a81e7c7958d128d02806dd7d55dd43b4deb45b50832c96938cf92ff2df4b025", "size": [480, 320]},
+      "rows": [
+        {
+          "id": "ct-02-01", "source": [250, 98, 329, 155], "expected": [188.0748792327766, 47.696611496568266, 265.0130508225913, 107.10548547484998],
+          "single": {"box": [186, 50, 265, 107], "count": 1, "reason": "", "iou": 0.9350946271323158, "decision": "hit"},
+          "projected": {"box": [189, 52, 262, 106], "support": 139, "iou": 0.862429171016686, "decision": "hit"},
+          "assess": {"box": [190, 51, 262, 104], "support": 139, "iou": 0.8348629418061071, "decision": "hit"},
+          "final": {"box": [188, 51, 263, 105], "reason": "both", "support": 139, "iou": 0.8843903780701716, "decision": "hit"}
+        },
+        {
+          "id": "ct-02-02", "source": [160, 138, 226, 193], "expected": [108.87649240519409, 92.58859339139535, 170.69462152105095, 146.79605683190334],
+          "single": {"box": [113, 95, 165, 144], "count": 1, "reason": "", "iou": 0.7603691370595798, "decision": "hit"},
+          "projected": {"box": [110, 94, 171, 146], "support": 130, "iou": 0.9374010635884259, "decision": "hit"},
+          "assess": {"box": [111, 95, 167, 145], "support": 130, "iou": 0.8355704802852524, "decision": "hit"},
+          "final": {"box": [112, 95, 166, 145], "reason": "both", "support": 130, "iou": 0.805728677417922, "decision": "hit"}
+        },
+        {
+          "id": "ct-02-03", "source": [251, 144, 331, 202], "expected": [191.19461464347395, 91.87892536338268, 268.88230365655374, 150.95379440467644],
+          "single": {"box": [193, 91, 266, 154], "count": 1, "reason": "", "iou": 0.884440548392052, "decision": "hit"},
+          "projected": {"box": [193, 95, 267, 150], "support": 139, "iou": 0.8868280864357073, "decision": "hit"},
+          "assess": {"box": [193, 94, 266, 148], "support": 139, "iou": 0.8589376699581224, "decision": "hit"},
+          "final": {"box": [193, 93, 266, 151], "reason": "both", "support": 139, "iou": 0.9211507176581842, "decision": "hit"}
+        },
+        {
+          "id": "ct-02-04", "source": [55, 232, 140, 297], "expected": [24.279328825881574, 182.91297450467238, 99.9332037948675, 242.90169476525318],
+          "single": {"box": [26, 186, 96, 240], "count": 1, "reason": "", "iou": 0.8328964772684738, "decision": "hit"},
+          "projected": {"box": [23, 183, 100, 243], "support": 129, "iou": 0.9795122073839495, "decision": "hit"},
+          "assess": {"box": [26, 184, 101, 243], "support": 129, "iou": 0.9449295253573319, "decision": "hit"},
+          "final": {"box": [26, 185, 99, 242], "reason": "both", "support": 129, "iou": 0.9168471539455343, "decision": "hit"}
+        },
+        {
+          "id": "ct-02-05", "source": [175, 287, 264, 347], "expected": [129.87978640031383, 229.1181375736864, 212.5167310038589, 285.02353826439554],
+          "single": {"box": [133, 230, 210, 284], "count": 1, "reason": "", "iou": 0.9000289295174518, "decision": "hit"},
+          "projected": {"box": [132, 229, 213, 285], "support": 132, "iou": 0.9662827865760836, "decision": "hit"},
+          "assess": {"box": [133, 230, 208, 285], "support": 132, "iou": 0.8928858427752498, "decision": "hit"},
+          "final": {"box": [133, 230, 209, 285], "reason": "both", "support": 132, "iou": 0.9047909873455865, "decision": "hit"}
+        },
+        {
+          "id": "ct-02-06", "source": [300, 305, 386, 381], "expected": [243.92830802328677, 242.96847247150816, 328.7620115506955, 314.7270489620101],
+          "single": {"box": [244, 244, 326, 315], "count": 1, "reason": "", "iou": 0.9492122027447791, "decision": "hit"},
+          "projected": {"box": [247, 244, 329, 315], "support": 144, "iou": 0.9438570770421301, "decision": "hit"},
+          "assess": {"box": [244, 244, 326, 315], "support": 144, "iou": 0.9492122027447791, "decision": "hit"},
+          "final": {"box": [244, 244, 326, 315], "reason": "both", "support": 144, "iou": 0.9492122027447791, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "ct-03",
+      "kind": "reframe",
+      "source": {"sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29", "size": [640, 427]},
+      "target": {"sha256": "960eee9a482bae5de81f595e32f9ad6da6517d3d1bf892f9a161e356adde796b", "size": [400, 300]},
+      "rows": [
+        {
+          "id": "ct-03-01", "source": [151, 79, 253, 126], "expected": [118.71310018597248, 8.24036919301162, 211.16739222256942, 54.58420560780879],
+          "single": {"box": [120, 11, 205, 49], "count": 1, "reason": "", "iou": 0.7538474367206819, "decision": "hit"},
+          "projected": {"box": [119, 9, 212, 52], "support": 150, "iou": 0.9173031390730546, "decision": "hit"},
+          "assess": {"box": [120, 10, 206, 52], "support": 150, "iou": 0.8430021490511154, "decision": "hit"},
+          "final": {"box": [120, 10, 206, 52], "reason": "both", "support": 150, "iou": 0.8430021490511154, "decision": "hit"}
+        },
+        {
+          "id": "ct-03-02", "source": [76, 157, 156, 231], "expected": [43.69973569625276, 72.64417741445318, 121.67228571077173, 142.79358190643234],
+          "single": {"box": [47, 76, 114, 137], "count": 1, "reason": "", "iou": 0.7472035240474794, "decision": "hit"},
+          "projected": {"box": [46, 74, 120, 142], "support": 150, "iou": 0.9199726285801115, "decision": "hit"},
+          "assess": {"box": [47, 75, 119, 142], "support": 150, "iou": 0.8819451431380084, "decision": "hit"},
+          "final": {"box": [47, 75, 117, 140], "reason": "both", "support": 150, "iou": 0.8318512440460071, "decision": "hit"}
+        },
+        {
+          "id": "ct-03-03", "source": [261, 194, 332, 248], "expected": [211.97898951802748, 114.25848050402796, 276.0001390038494, 164.7458490012854],
+          "single": {"box": [212, 117, 275, 163], "count": 1, "reason": "", "iou": 0.8965864654133634, "decision": "hit"},
+          "projected": {"box": [212, 115, 277, 164], "support": 150, "iou": 0.9557346650652143, "decision": "hit"},
+          "assess": {"box": [212, 116, 276, 164], "support": 150, "iou": 0.9504187790717227, "decision": "hit"},
+          "final": {"box": [212, 116, 276, 164], "reason": "both", "support": 150, "iou": 0.9504187790717227, "decision": "hit"}
+        },
+        {
+          "id": "ct-03-04", "source": [142, 233, 249, 288], "expected": [101.9840857193131, 144.03434066660296, 201.86081332996272, 197.70299016521713],
+          "single": {"box": [98, 145, 213, 198], "count": 1, "reason": "", "iou": 0.850173195852446, "decision": "hit"},
+          "projected": {"box": [103, 146, 201, 197], "support": 150, "iou": 0.9324193556472509, "decision": "hit"},
+          "assess": {"box": [103, 145, 200, 195], "support": 150, "iou": 0.9048086984572162, "decision": "hit"},
+          "final": {"box": [101, 145, 206, 196], "reason": "both", "support": 150, "iou": 0.9061070012031864, "decision": "hit"}
+        },
+        {
+          "id": "ct-03-05", "source": [262, 287, 350, 346], "expected": [209.18279803353536, 197.21478254941826, 289.13875723441623, 253.07321499850826],
+          "single": {"box": [209, 200, 289, 252], "count": 1, "reason": "", "iou": 0.9273355933259596, "decision": "hit"},
+          "projected": {"box": [209, 198, 289, 252], "support": 150, "iou": 0.9629236911659657, "decision": "hit"},
+          "assess": {"box": [210, 199, 289, 252], "support": 150, "iou": 0.937482952721252, "decision": "hit"},
+          "final": {"box": [210, 199, 289, 252], "reason": "both", "support": 150, "iou": 0.937482952721252, "decision": "hit"}
+        },
+        {
+          "id": "ct-03-06", "source": [204, 345, 303, 391], "expected": [154.24792271539522, 248.6409419638878, 246.0082566377589, 293.33983754719634],
+          "single": {"box": [153, 250, 246, 292], "count": 1, "reason": "", "iou": 0.9276814605394935, "decision": "hit"},
+          "projected": {"box": [154, 249, 245, 292], "support": 150, "iou": 0.9489556498167078, "decision": "hit"},
+          "assess": {"box": [153, 250, 248, 293], "support": 150, "iou": 0.9303927284079937, "decision": "hit"},
+          "final": {"box": [153, 250, 248, 293], "reason": "both", "support": 150, "iou": 0.9303927284079937, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "ct-04",
+      "kind": "portrait",
+      "source": {"sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29", "size": [640, 427]},
+      "target": {"sha256": "c98d62207fb9b4f9825a4f12e6df0342bd5295f43c576636e076827e60b8202b", "size": [264, 352]},
+      "rows": [
+        {
+          "id": "ct-04-01", "source": [83, 82, 164, 154], "expected": [8.136039722435626, 57.46019166850972, 87.94084400560315, 126.56327964652851],
+          "single": {"box": [10, 61, 83, 123], "count": 1, "reason": "", "iou": 0.8207068492074476, "decision": "hit"},
+          "projected": {"box": [9, 58, 87, 126], "support": 149, "iou": 0.9617828387530495, "decision": "hit"},
+          "assess": {"box": [10, 58, 87, 126], "support": 149, "iou": 0.9494522895382668, "decision": "hit"},
+          "final": {"box": [10, 59, 85, 124], "reason": "both", "support": 149, "iou": 0.8839915797362587, "decision": "hit"}
+        },
+        {
+          "id": "ct-04-02", "source": [151, 79, 253, 126], "expected": [73.7786354941749, 54.18789094672139, 170.7973616334827, 98.90658721051653],
+          "single": {"box": [78, 52, 167, 99], "count": 1, "reason": "", "iou": 0.8763377176724472, "decision": "hit"},
+          "projected": {"box": [74, 54, 171, 99], "support": 149, "iou": 0.9894289407187011, "decision": "hit"},
+          "assess": {"box": [74, 55, 170, 99], "support": 149, "iou": 0.969526018244112, "decision": "hit"},
+          "final": {"box": [76, 54, 169, 99], "reason": "both", "support": 149, "iou": 0.9528322986884622, "decision": "hit"}
+        },
+        {
+          "id": "ct-04-03", "source": [160, 138, 226, 193], "expected": [83.74318699798097, 109.11501832412645, 147.5405698734448, 162.1054783958969],
+          "single": {"box": [84, 110, 147, 161], "count": 1, "reason": "", "iou": 0.950408194418739, "decision": "hit"},
+          "projected": {"box": [84, 109, 147, 162], "support": 149, "iou": 0.9834277876358472, "decision": "hit"},
+          "assess": {"box": [84, 110, 146, 161], "support": 149, "iou": 0.935322350062886, "decision": "hit"},
+          "final": {"box": [84, 110, 146, 161], "reason": "both", "support": 149, "iou": 0.935322350062886, "decision": "hit"}
+        },
+        {
+          "id": "ct-04-04", "source": [251, 144, 331, 202], "expected": [169.45616139834053, 113.09836440176515, 244.3786433982252, 168.35565296595314],
+          "single": {"box": [169, 115, 244, 166], "count": 1, "reason": "", "iou": 0.9131593616496403, "decision": "hit"},
+          "projected": {"box": [169, 113, 245, 168], "support": 149, "iou": 0.9778256622658696, "decision": "hit"},
+          "assess": {"box": [170, 113, 244, 168], "support": 149, "iou": 0.9796081067513039, "decision": "hit"},
+          "final": {"box": [170, 114, 244, 167], "reason": "both", "support": 149, "iou": 0.9473399728770467, "decision": "hit"}
+        },
+        {
+          "id": "ct-04-05", "source": [174, 184, 267, 245], "expected": [98.20012509172095, 151.19682593725838, 187.1761303802965, 211.13923364167653],
+          "single": {"box": [100, 153, 185, 210], "count": 1, "reason": "", "iou": 0.9084200154835556, "decision": "hit"},
+          "projected": {"box": [98, 152, 187, 210], "support": 149, "iou": 0.9635829895458019, "decision": "hit"},
+          "assess": {"box": [99, 152, 186, 210], "support": 149, "iou": 0.9461067901197154, "decision": "hit"},
+          "final": {"box": [99, 152, 186, 210], "reason": "both", "support": 149, "iou": 0.9461067901197154, "decision": "hit"}
+        },
+        {
+          "id": "ct-04-06", "source": [175, 287, 264, 347], "expected": [101.6897377267735, 247.71594094250023, 187.3970153537815, 308.83086202718147],
+          "single": {"box": [104, 249, 186, 306], "count": 1, "reason": "", "iou": 0.8923264208640104, "decision": "hit"},
+          "projected": {"box": [102, 249, 187, 307], "support": 149, "iou": 0.9412000973169815, "decision": "hit"},
+          "assess": {"box": [105, 250, 183, 306], "support": 149, "iou": 0.8339071044788184, "decision": "hit"},
+          "final": {"box": [105, 250, 184, 306], "reason": "both", "support": 149, "iou": 0.8445982212029058, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "ct-05",
+      "kind": "landscape",
+      "source": {"sha256": "82c4e115f802f636f615b2735ff137d0e6ee9d2b5bad665c758534da6686e59e", "size": [318, 424]},
+      "target": {"sha256": "78b2fd5ed58bcadc7497cc8b4d8311018615475a7da6abe97f6b4754357d6018", "size": [560, 360]},
+      "rows": [
+        {
+          "id": "ct-05-01", "source": [35, 81, 116, 153], "expected": [70.48210535531918, 52.688269391519455, 148.3472996653598, 121.75210242619441],
+          "single": {"box": [71, 53, 149, 121], "count": 1, "reason": "", "iou": 0.9700415981781348, "decision": "hit"},
+          "projected": {"box": [70, 52, 148, 122], "support": 150, "iou": 0.9762393782882793, "decision": "hit"},
+          "assess": {"box": [71, 51, 148, 122], "support": 150, "iou": 0.962213171514529, "decision": "hit"},
+          "final": {"box": [71, 53, 148, 122], "reason": "both", "support": 150, "iou": 0.9809431835709684, "decision": "hit"}
+        },
+        {
+          "id": "ct-05-02", "source": [112, 137, 178, 192], "expected": [141.5875695519174, 106.46802898379917, 205.65055379974564, 160.11567740807197],
+          "single": {"box": [141, 107, 206, 160], "count": 1, "reason": "", "iou": 0.9738556203905429, "decision": "hit"},
+          "projected": {"box": [142, 106, 206, 160], "support": 150, "iou": 0.9775786821168087, "decision": "hit"},
+          "assess": {"box": [142, 107, 205, 160], "support": 150, "iou": 0.971535251994258, "decision": "hit"},
+          "final": {"box": [142, 107, 205, 160], "reason": "both", "support": 150, "iou": 0.971535251994258, "decision": "hit"}
+        },
+        {
+          "id": "ct-05-03", "source": [213, 193, 284, 247], "expected": [236.66010020518468, 161.72753872909684, 306.60271136415565, 215.631720361851],
+          "single": {"box": [237, 163, 307, 215], "count": 1, "reason": "", "iou": 0.9547550386385021, "decision": "hit"},
+          "projected": {"box": [237, 162, 306, 215], "support": 150, "iou": 0.9699752693946752, "decision": "hit"},
+          "assess": {"box": [238, 163, 306, 215], "support": 150, "iou": 0.9378814745910777, "decision": "hit"},
+          "final": {"box": [238, 163, 306, 215], "reason": "both", "support": 150, "iou": 0.9378814745910777, "decision": "hit"}
+        },
+        {
+          "id": "ct-05-04", "source": [94, 232, 201, 287], "expected": [121.92792213002521, 196.8412689147314, 225.44345611763978, 252.53709773218904],
+          "single": {"box": [114, 195, 240, 253], "count": 1, "reason": "", "iou": 0.7889139930106597, "decision": "hit"},
+          "projected": {"box": [122, 198, 226, 252], "support": 150, "iou": 0.9638525608437659, "decision": "hit"},
+          "assess": {"box": [119, 198, 229, 251], "support": 150, "iou": 0.8980633940462391, "decision": "hit"},
+          "final": {"box": [117, 197, 234, 252], "reason": "both", "support": 150, "iou": 0.8749544975395463, "decision": "hit"}
+        },
+        {
+          "id": "ct-05-05", "source": [41, 282, 136, 349], "expected": [70.07553763791125, 243.53330713119516, 161.96457356712673, 310.9959627928638],
+          "single": {"box": [70, 244, 161, 310], "count": 1, "reason": "", "iou": 0.967271555821975, "decision": "hit"},
+          "projected": {"box": [70, 244, 162, 310], "support": 150, "iou": 0.9771646040825096, "decision": "hit"},
+          "assess": {"box": [71, 245, 163, 310], "support": 150, "iou": 0.9435585196388667, "decision": "hit"},
+          "final": {"box": [71, 245, 161, 310], "reason": "both", "support": 150, "iou": 0.9436886633761781, "decision": "hit"}
+        },
+        {
+          "id": "ct-05-06", "source": [214, 286, 302, 345], "expected": [235.40947022409782, 251.90990259722756, 322.47388304819594, 312.38505371918404],
+          "single": {"box": [232, 253, 324, 311], "count": 1, "reason": "", "iou": 0.9096168865898806, "decision": "hit"},
+          "projected": {"box": [236, 253, 322, 311], "support": 150, "iou": 0.9473463956200739, "decision": "hit"},
+          "assess": {"box": [234, 255, 325, 309], "support": 150, "iou": 0.858285574066217, "decision": "hit"},
+          "final": {"box": [234, 254, 325, 310], "reason": "both", "support": 150, "iou": 0.8887967860777928, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "ct-06",
+      "kind": "occlusion",
+      "source": {"sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29", "size": [640, 427]},
+      "target": {"sha256": "ce2d5b4e4af2154fd967ad239fe3039985ad1f35ae73f205ff98e257fdc3254b", "size": [432, 324]},
+      "rows": [
+        {
+          "id": "ct-06-01", "source": [151, 79, 253, 126], "expected": [107.232185074497, 36.34379556293955, 201.07763711886267, 82.1992216829223],
+          "single": {"box": [110, 36, 205, 81], "count": 1, "reason": "", "iou": 0.901585880994097, "decision": "hit"},
+          "projected": {"box": [108, 38, 201, 82], "support": 149, "iou": 0.9508930230328438, "decision": "hit"},
+          "assess": {"box": [107, 39, 206, 81], "support": 149, "iou": 0.872051107700932, "decision": "hit"},
+          "final": {"box": [109, 38, 206, 81], "reason": "both", "support": 149, "iou": 0.8769328301863346, "decision": "hit"}
+        },
+        {
+          "id": "ct-06-02", "source": [76, 157, 156, 231], "expected": [42.07340754803467, 110.27319829606894, 116.13040241037419, 179.09955710296322],
+          "single": {"box": [45, 113, 111, 175], "count": 1, "reason": "", "iou": 0.8028136459316512, "decision": "hit"},
+          "projected": {"box": [43, 111, 116, 178], "support": 149, "iou": 0.9595702693674745, "decision": "hit"},
+          "assess": {"box": [43, 111, 115, 178], "support": 149, "iou": 0.9464254711569612, "decision": "hit"},
+          "final": {"box": [44, 112, 113, 177], "reason": "both", "support": 149, "iou": 0.879916716032125, "decision": "hit"}
+        },
+        {
+          "id": "ct-06-03", "source": [174, 184, 267, 245], "expected": [131.01220451172085, 132.01178347987675, 216.6642833724511, 189.4745046263013],
+          "single": {"box": [131, 133, 218, 188], "count": 1, "reason": "", "iou": 0.9429390647038066, "decision": "hit"},
+          "projected": {"box": [131, 133, 216, 189], "support": 149, "iou": 0.9668524273209124, "decision": "hit"},
+          "assess": {"box": [132, 133, 216, 188], "support": 149, "iou": 0.9386806798762659, "decision": "hit"},
+          "final": {"box": [132, 133, 217, 188], "reason": "both", "support": 149, "iou": 0.9425677978080415, "decision": "hit"}
+        },
+        {
+          "id": "ct-06-04", "source": [142, 233, 249, 288], "expected": [103.61207249525899, 176.92135805279784, 201.41765530336434, 228.82332691525252],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [104, 177, 201, 228], "support": 149, "iou": 0.9745282480247197, "decision": "hit"},
+          "assess": {"box": [104, 178, 201, 228], "support": 149, "iou": 0.9554198510046272, "decision": "hit"},
+          "final": {"box": [99, 176, 215, 228], "reason": "both", "support": 149, "iou": 0.8173014511843977, "decision": "hit"}
+        },
+        {
+          "id": "ct-06-05", "source": [260, 234, 357, 302], "expected": [210.0597254590132, 175.32084636504135, 299.6152617753627, 238.93850307193094],
+          "single": {"box": [210, 176, 300, 239], "count": 1, "reason": "", "iou": 0.9835397834741099, "decision": "hit"},
+          "projected": {"box": [210, 176, 299, 238], "support": 149, "iou": 0.9672480639898624, "decision": "hit"},
+          "assess": {"box": [211, 176, 299, 238], "support": 149, "iou": 0.9576443579472035, "decision": "hit"},
+          "final": {"box": [211, 176, 299, 238], "reason": "both", "support": 149, "iou": 0.9576443579472035, "decision": "hit"}
+        },
+        {
+          "id": "ct-06-06", "source": [204, 345, 303, 391], "expected": [162.3555584386733, 276.7090352504938, 252.5321839672431, 319.6149349652076],
+          "single": {"box": null, "count": 0, "reason": "ambiguous", "iou": null, "decision": "miss"},
+          "projected": {"box": [162, 277, 253, 320], "support": 149, "iou": 0.9755365932161122, "decision": "hit"},
+          "assess": {"box": [168, 278, 251, 317], "support": 149, "iou": 0.8366266728476319, "decision": "hit"},
+          "final": {"box": [168, 278, 249, 318], "reason": "both", "support": 149, "iou": 0.8374020451116241, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "ct-07",
+      "kind": "crop-away",
+      "source": {"sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29", "size": [640, 427]},
+      "target": {"sha256": "4171b56c4e0df360b32076dc914aefe5822515e4efa0645bb33dea9e2d617a71", "size": [288, 336]},
+      "rows": [
+        {
+          "id": "ct-07-01", "source": [83, 82, 164, 154], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": [-123, 32, -45, 102], "error": "invalid-box", "support": 105, "iou": null, "decision": "error"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "ct-07-02", "source": [76, 157, 156, 231], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": [-132, 104, -55, 176], "error": "invalid-box", "support": 105, "iou": null, "decision": "error"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "ct-07-03", "source": [251, 144, 331, 202], "expected": [34.55309475820903, 95.04771855414917, 114.03532873769215, 153.48584469937234],
+          "single": {"box": [38, 95, 111, 155], "count": 1, "reason": "", "iou": 0.8964391435895868, "decision": "hit"},
+          "projected": {"box": [36, 96, 113, 153], "support": 105, "iou": 0.9449291226213087, "decision": "hit"},
+          "assess": {"box": [36, 96, 113, 152], "support": 105, "iou": 0.9283514187156717, "decision": "hit"},
+          "final": {"box": [37, 96, 112, 153], "reason": "both", "support": 105, "iou": 0.9203855090467292, "decision": "hit"}
+        },
+        {
+          "id": "ct-07-04", "source": [55, 232, 140, 297], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": [-155, 176, -73, 240], "error": "invalid-box", "support": 105, "iou": null, "decision": "error"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "ct-07-05", "source": [89, 283, 184, 350], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": [-125, 226, -33, 292], "error": "invalid-box", "support": 105, "iou": null, "decision": "error"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "ct-07-06", "source": [262, 287, 350, 346], "expected": [39.34112241827374, 233.31419411760274, 127.22762677484988, 292.77284887872634],
+          "single": {"box": [34, 235, 129, 291], "count": 1, "reason": "", "iou": 0.8751193644237987, "decision": "hit"},
+          "projected": {"box": [41, 234, 126, 292], "support": 105, "iou": 0.9434299282098304, "decision": "hit"},
+          "assess": {"box": [41, 237, 126, 290], "support": 105, "iou": 0.8620997619848451, "decision": "hit"},
+          "final": {"box": [38, 237, 127, 290], "reason": "both", "support": 105, "iou": 0.8771361072805496, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "ct-08",
+      "kind": "wrong-photo",
+      "source": {"sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29", "size": [640, 427]},
+      "target": {"sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c", "size": [3072, 1728]},
+      "rows": [
+        {
+          "id": "ct-08-01", "source": [83, 82, 164, 154], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "ct-08-02", "source": [250, 98, 329, 155], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "ct-08-03", "source": [251, 144, 331, 202], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "ct-08-04", "source": [142, 233, 249, 288], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "ct-08-05", "source": [175, 287, 264, 347], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "ct-08-06", "source": [204, 345, 303, 391], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        }
+      ]
+    },
+    {
+      "id": "qinian-wide-near",
+      "kind": "matched",
+      "source": {"sha256": "4e365b83d59941d9dd0f70d8c4bfad986c4ea68f3f162e03daa0399292cd4e38", "size": [3000, 2000]},
+      "target": {"sha256": "cb0560d46e5200cf4547a55b7e807fc0a087561aca372d0edf71b821fc81f8fe", "size": [3888, 2592]},
+      "rows": [
+        {
+          "id": "wide-01", "source": [1458, 205, 1535, 308], "expected": [1867, 88, 2071, 295],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1990, -855, 2279, -453], "error": "invalid-box", "support": 7, "iou": null, "decision": "error"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "miss"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "wide-02", "source": [1419, 463, 1565, 611], "expected": [1748, 344, 2247, 775],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1769, 146, 2317, 723], "support": 7, "iou": 0.5174534351319469, "decision": "hit"},
+          "assess": {"box": [1761, 315, 2248, 790], "support": 7, "iou": 0.8840913695299838, "decision": "hit"},
+          "final": {"box": [1733, 352, 2252, 802], "reason": "both", "support": 7, "iou": 0.8885881233634473, "decision": "hit"}
+        },
+        {
+          "id": "wide-03", "source": [1202, 438, 1790, 614], "expected": [1070, 248, 2876, 890],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [960, 50, 3162, 735], "support": 7, "iou": 0.491820164401946, "decision": "misplaced"},
+          "assess": {"box": [1085, 360, 2929, 896], "support": 7, "iou": 0.7919449760805469, "decision": "hit"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "wide-04", "source": [1392, 718, 1606, 783], "expected": [1599, 1105, 2456, 1362],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1613, 1137, 2415, 1391], "support": 7, "iou": 0.741046458623366, "decision": "hit"},
+          "assess": {"box": [1615, 1117, 2374, 1341], "support": 7, "iou": 0.7719263197562759, "decision": "hit"},
+          "final": {"box": [1599, 1117, 2414, 1341], "reason": "both", "support": 7, "iou": 0.8288800403180037, "decision": "hit"}
+        },
+        {
+          "id": "wide-05", "source": [1107, 644, 1890, 813], "expected": [666, 712, 3280, 1550],
+          "single": {"box": null, "count": 0, "reason": "size", "iou": null, "decision": "miss"},
+          "projected": {"box": [551, 849, 3485, 1507], "support": 7, "iou": 0.716345729359808, "decision": "hit"},
+          "assess": {"box": [656, 850, 3382, 1507], "support": 7, "iou": 0.7585291566333173, "decision": "hit"},
+          "final": {"box": [656, 850, 3382, 1507], "reason": "return", "support": 7, "iou": 0.7585291566333173, "decision": "hit"}
+        },
+        {
+          "id": "wide-06", "source": [1041, 854, 1159, 962], "expected": [306, 1550, 753, 2120],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [-51, 1715, 493, 2144], "error": "invalid-box", "support": 7, "iou": null, "decision": "error"},
+          "assess": {"box": [137, 1611, 709, 2131], "support": 7, "iou": 0.5909686750042494, "decision": "hit"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "wide-07", "source": [1838, 852, 1955, 962], "expected": [3210, 1553, 3653, 2138],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [3231, 1730, 3667, 2159], "support": 7, "iou": 0.6283268192815932, "decision": "hit"},
+          "assess": {"box": [3191, 1575, 3706, 2159], "support": 7, "iou": 0.8032340759920903, "decision": "hit"},
+          "final": {"box": [3191, 1575, 3706, 2159], "reason": "return", "support": 7, "iou": 0.8032340759920903, "decision": "hit"}
+        },
+        {
+          "id": "wide-08", "source": [1203, 890, 1398, 967], "expected": [754, 1729, 1586, 2109],
+          "single": {"box": [804, 1748, 1580, 2114], "count": 1, "reason": "", "iou": 0.875315585551806, "decision": "hit"},
+          "projected": {"box": [685, 1813, 1586, 2119], "support": 7, "iou": 0.7126049642065545, "decision": "hit"},
+          "assess": {"box": [810, 1761, 1710, 2086], "support": 7, "iou": 0.7075127644055434, "decision": "hit"},
+          "final": {"box": [805, 1757, 1653, 2098], "reason": "both", "support": 7, "iou": 0.7855914479642013, "decision": "hit"}
+        },
+        {
+          "id": "wide-09", "source": [1378, 886, 1619, 955], "expected": [1489, 1714, 2612, 2036],
+          "single": {"box": [1480, 1695, 2628, 2076], "count": 1, "reason": "", "iou": 0.8267396453492094, "decision": "hit"},
+          "projected": {"box": [1518, 1789, 2421, 2058], "support": 7, "iou": 0.5846851145038168, "decision": "hit"},
+          "assess": {"box": [1482, 1725, 2503, 2050], "support": 7, "iou": 0.8340999320244289, "decision": "hit"},
+          "final": {"box": [1482, 1713, 2560, 2062], "reason": "both", "support": 7, "iou": 0.8775873739712851, "decision": "hit"}
+        },
+        {
+          "id": "wide-10", "source": [1597, 890, 1796, 967], "expected": [2508, 1735, 3259, 2117],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [2332, 1840, 3075, 2141], "support": 7, "iou": 0.44433976676681775, "decision": "misplaced"},
+          "assess": {"box": [2158, 1741, 2941, 2102], "support": 7, "iou": 0.37826934990513805, "decision": "misplaced"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "wide-11", "source": [1222, 951, 1375, 1038], "expected": [816, 2039, 1458, 2491],
+          "single": {"box": [789, 2029, 1436, 2463], "count": 2, "reason": "ambiguous", "iou": 0.8532239323340971, "decision": "hit"},
+          "projected": {"box": [753, 2055, 1460, 2400], "support": 7, "iou": 0.7085208679212691, "decision": "hit"},
+          "assess": {"box": [777, 2057, 1434, 2426], "support": 7, "iou": 0.7487219896577197, "decision": "hit"},
+          "final": {"box": [781, 2045, 1434, 2443], "reason": "both", "support": 7, "iou": 0.8087888094596105, "decision": "hit"}
+        },
+        {
+          "id": "wide-12", "source": [1403, 947, 1593, 1031], "expected": [1593, 2018, 2510, 2456],
+          "single": {"box": [1571, 2014, 2522, 2425], "count": 2, "reason": "ambiguous", "iou": 0.8901256415637938, "decision": "hit"},
+          "projected": {"box": [1594, 2025, 2307, 2353], "support": 7, "iou": 0.5822639837070455, "decision": "hit"},
+          "assess": {"box": [1595, 2016, 2503, 2406], "support": 7, "iou": 0.8732024329428794, "decision": "hit"},
+          "final": {"box": [1583, 2016, 2511, 2414], "reason": "both", "support": 7, "iou": 0.8903392847510653, "decision": "hit"}
+        },
+        {
+          "id": "wide-13", "source": [1619, 950, 1776, 1037], "expected": [2617, 2038, 3212, 2488],
+          "single": {"box": [2642, 2067, 3251, 2448], "count": 2, "reason": "ambiguous", "iou": 0.7684468647495303, "decision": "hit"},
+          "projected": {"box": [2397, 2074, 2983, 2413], "support": 7, "iou": 0.3624397511173429, "decision": "misplaced"},
+          "assess": {"box": [2693, 2110, 3119, 2394], "support": 7, "iou": 0.4518543417366947, "decision": "misplaced"},
+          "final": {"box": null, "reason": "appearance", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "wide-14", "source": [1200, 946, 1798, 1026], "expected": [739, 2011, 3261, 2420],
+          "single": {"box": null, "count": 0, "reason": "size", "iou": null, "decision": "miss"},
+          "projected": {"box": [835, 2021, 3075, 2334], "support": 7, "iou": 0.679710479322306, "decision": "hit"},
+          "assess": {"box": [656, 2016, 3366, 2394], "support": 7, "iou": 0.8646370907032892, "decision": "hit"},
+          "final": {"box": [656, 2016, 3366, 2394], "reason": "return", "support": 7, "iou": 0.8646370907032892, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "qinian-wide-old",
+      "kind": "wrong-photo",
+      "source": {"sha256": "4e365b83d59941d9dd0f70d8c4bfad986c4ea68f3f162e03daa0399292cd4e38", "size": [3000, 2000]},
+      "target": {"sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c", "size": [3072, 1728]},
+      "rows": [
+        {
+          "id": "other-wide-01", "source": [1458, 205, 1535, 308], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-02", "source": [1419, 463, 1565, 611], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-03", "source": [1202, 438, 1790, 614], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-04", "source": [1392, 718, 1606, 783], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-05", "source": [1107, 644, 1890, 813], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "size", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-06", "source": [1041, 854, 1159, 962], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-07", "source": [1838, 852, 1955, 962], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-08", "source": [1203, 890, 1398, 967], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-09", "source": [1378, 886, 1619, 955], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-10", "source": [1597, 890, 1796, 967], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-11", "source": [1222, 951, 1375, 1038], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-12", "source": [1403, 947, 1593, 1031], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-13", "source": [1619, 950, 1776, 1037], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-wide-14", "source": [1200, 946, 1798, 1026], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "size", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        }
+      ]
+    },
+    {
+      "id": "qinian-absent",
+      "kind": "crop-away",
+      "source": {"sha256": "4e365b83d59941d9dd0f70d8c4bfad986c4ea68f3f162e03daa0399292cd4e38", "size": [3000, 2000]},
+      "target": {"sha256": "cb0560d46e5200cf4547a55b7e807fc0a087561aca372d0edf71b821fc81f8fe", "size": [3888, 2592]},
+      "rows": [
+        {
+          "id": "absent-01", "source": [36, 1385, 157, 1659], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "absent-02", "source": [787, 1132, 1009, 1204], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": [-1297, 2857, -274, 3143], "error": "invalid-box", "support": 7, "iou": null, "decision": "error"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "absent-03", "source": [1870, 1301, 1967, 1428], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": [3230, 3477, 3592, 3973], "error": "invalid-box", "support": 7, "iou": null, "decision": "error"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "absent-04", "source": [1964, 1198, 2112, 1426], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": [3591, 3099, 4142, 3988], "error": "invalid-box", "support": 7, "iou": null, "decision": "error"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        }
+      ]
+    },
+    {
+      "id": "qinian-near-wide",
+      "kind": "matched",
+      "source": {"sha256": "cb0560d46e5200cf4547a55b7e807fc0a087561aca372d0edf71b821fc81f8fe", "size": [3888, 2592]},
+      "target": {"sha256": "4e365b83d59941d9dd0f70d8c4bfad986c4ea68f3f162e03daa0399292cd4e38", "size": [3000, 2000]},
+      "rows": [
+        {
+          "id": "near-01", "source": [1867, 88, 2071, 295], "expected": [1458, 205, 1535, 308],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "miss"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "miss"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "near-02", "source": [1748, 344, 2247, 775], "expected": [1419, 463, 1565, 611],
+          "single": {"box": [1417, 463, 1571, 564], "count": 1, "reason": "", "iou": 0.6578336902212705, "decision": "hit"},
+          "projected": {"box": [1412, 517, 1544, 628], "support": 9, "iou": 0.47939616483068137, "decision": "misplaced"},
+          "assess": {"box": [1421, 481, 1563, 585], "support": 9, "iou": 0.6834505738615327, "decision": "hit"},
+          "final": {"box": [1418, 471, 1566, 575], "reason": "both", "support": 9, "iou": 0.696002933626696, "decision": "hit"}
+        },
+        {
+          "id": "near-03", "source": [1070, 248, 2876, 890], "expected": [1202, 438, 1790, 614],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1235, 493, 1709, 657], "support": 9, "iou": 0.46301767982562364, "decision": "misplaced"},
+          "assess": {"box": [1168, 418, 1816, 613], "support": 9, "iou": 0.8105681066263352, "decision": "hit"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "near-04", "source": [1599, 1105, 2456, 1362], "expected": [1392, 718, 1606, 783],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1388, 710, 1612, 776], "support": 9, "iou": 0.7623142120132662, "decision": "hit"},
+          "assess": {"box": [1390, 718, 1597, 788], "support": 9, "iou": 0.8839137645107794, "decision": "hit"},
+          "final": {"box": [1390, 718, 1597, 788], "reason": "return", "support": 9, "iou": 0.8839137645107794, "decision": "hit"}
+        },
+        {
+          "id": "near-05", "source": [666, 712, 3280, 1550], "expected": [1107, 644, 1890, 813],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1143, 611, 1824, 825], "support": 9, "iou": 0.7061887931669244, "decision": "hit"},
+          "assess": {"box": [1118, 612, 1847, 825], "support": 9, "iou": 0.7493841353259977, "decision": "hit"},
+          "final": {"box": [1128, 606, 1844, 825], "reason": "both", "support": 9, "iou": 0.7197178323529236, "decision": "hit"}
+        },
+        {
+          "id": "near-06", "source": [306, 1550, 753, 2120], "expected": [1041, 854, 1159, 962],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1115, 815, 1215, 961], "support": 7, "iou": 0.20798727690404664, "decision": "misplaced"},
+          "assess": {"box": [1084, 831, 1191, 966], "support": 7, "iou": 0.4243281471004243, "decision": "misplaced"},
+          "final": {"box": [1084, 831, 1191, 966], "reason": "return", "support": 7, "iou": 0.4243281471004243, "decision": "misplaced"}
+        },
+        {
+          "id": "near-07", "source": [3210, 1553, 3653, 2138], "expected": [1838, 852, 1955, 962],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1830, 808, 1948, 958], "support": 9, "iou": 0.6166049709148599, "decision": "hit"},
+          "assess": {"box": [1824, 837, 1938, 960], "support": 9, "iou": 0.6711409395973155, "decision": "hit"},
+          "final": {"box": [1824, 837, 1938, 960], "reason": "return", "support": 9, "iou": 0.6711409395973155, "decision": "hit"}
+        },
+        {
+          "id": "near-08", "source": [754, 1729, 1586, 2109], "expected": [1203, 890, 1398, 967],
+          "single": {"box": [1160, 879, 1413, 974], "count": 1, "reason": "", "iou": 0.6247139588100686, "decision": "hit"},
+          "projected": {"box": [1216, 868, 1399, 966], "support": 7, "iou": 0.7235444891980959, "decision": "hit"},
+          "assess": {"box": [1203, 878, 1397, 969], "support": 7, "iou": 0.8424792735886301, "decision": "hit"},
+          "final": {"box": [1184, 878, 1404, 972], "reason": "both", "support": 7, "iou": 0.726063829787234, "decision": "hit"}
+        },
+        {
+          "id": "near-09", "source": [1489, 1714, 2612, 2036], "expected": [1378, 886, 1619, 955],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1374, 865, 1661, 948], "support": 9, "iou": 0.5857770111337619, "decision": "hit"},
+          "assess": {"box": [1381, 881, 1616, 954], "support": 9, "iou": 0.8975511121096383, "decision": "hit"},
+          "final": {"box": [1381, 881, 1616, 954], "reason": "return", "support": 9, "iou": 0.8975511121096383, "decision": "hit"}
+        },
+        {
+          "id": "near-10", "source": [2508, 1735, 3259, 2117], "expected": [1597, 890, 1796, 967],
+          "single": {"box": null, "count": 0, "reason": "ambiguous", "iou": null, "decision": "miss"},
+          "projected": {"box": [1645, 860, 1845, 958], "support": 9, "iou": 0.41646724802271345, "decision": "misplaced"},
+          "assess": {"box": [1653, 881, 1866, 969], "support": 9, "iou": 0.4775763358778626, "decision": "misplaced"},
+          "final": {"box": null, "reason": "appearance", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "near-11", "source": [816, 2039, 1458, 2491], "expected": [1222, 951, 1375, 1038],
+          "single": {"box": [1236, 950, 1377, 1044], "count": 1, "reason": "", "iou": 0.8356135986733002, "decision": "hit"},
+          "projected": {"box": [1235, 946, 1377, 1061], "support": 7, "iou": 0.6975545501403126, "decision": "hit"},
+          "assess": {"box": [1228, 946, 1379, 1054], "support": 7, "iou": 0.7598930481283422, "decision": "hit"},
+          "final": {"box": [1231, 946, 1379, 1050], "reason": "both", "support": 7, "iou": 0.7745285935085008, "decision": "hit"}
+        },
+        {
+          "id": "near-12", "source": [1593, 2018, 2510, 2456], "expected": [1403, 947, 1593, 1031],
+          "single": {"box": [1406, 944, 1594, 1039], "count": 2, "reason": "ambiguous", "iou": 0.8672703180212014, "decision": "hit"},
+          "projected": {"box": [1409, 942, 1642, 1053], "support": 9, "iou": 0.586187279553988, "decision": "hit"},
+          "assess": {"box": [1403, 946, 1594, 1038], "support": 9, "iou": 0.9082631459139541, "decision": "hit"},
+          "final": {"box": [1403, 946, 1594, 1038], "reason": "both", "support": 9, "iou": 0.9082631459139541, "decision": "hit"}
+        },
+        {
+          "id": "near-13", "source": [2617, 2038, 3212, 2488], "expected": [1619, 950, 1776, 1037],
+          "single": {"box": [1605, 944, 1770, 1039], "count": 1, "reason": "", "iou": 0.8110761252083719, "decision": "hit"},
+          "projected": {"box": [1683, 936, 1841, 1051], "support": 9, "iou": 0.34084590108686497, "decision": "misplaced"},
+          "assess": {"box": [1721, 953, 1854, 1041], "support": 9, "iou": 0.22272573880345176, "decision": "misplaced"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "near-14", "source": [739, 2011, 3261, 2420], "expected": [1200, 946, 1798, 1026],
+          "single": {"box": null, "count": 0, "reason": "size", "iou": null, "decision": "miss"},
+          "projected": {"box": [1192, 941, 1830, 1045], "support": 9, "iou": 0.7210031347962382, "decision": "hit"},
+          "assess": {"box": [1215, 946, 1750, 1029], "support": 9, "iou": 0.8656082515926787, "decision": "hit"},
+          "final": {"box": [1215, 946, 1750, 1029], "reason": "return", "support": 9, "iou": 0.8656082515926787, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "qinian-near-old",
+      "kind": "wrong-photo",
+      "source": {"sha256": "cb0560d46e5200cf4547a55b7e807fc0a087561aca372d0edf71b821fc81f8fe", "size": [3888, 2592]},
+      "target": {"sha256": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c", "size": [3072, 1728]},
+      "rows": [
+        {
+          "id": "other-near-01", "source": [1867, 88, 2071, 295], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-02", "source": [1748, 344, 2247, 775], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-03", "source": [1070, 248, 2876, 890], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-04", "source": [1599, 1105, 2456, 1362], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-05", "source": [666, 712, 3280, 1550], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-06", "source": [306, 1550, 753, 2120], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-07", "source": [3210, 1553, 3653, 2138], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-08", "source": [754, 1729, 1586, 2109], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-09", "source": [1489, 1714, 2612, 2036], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-10", "source": [2508, 1735, 3259, 2117], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-11", "source": [816, 2039, 1458, 2491], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-12", "source": [1593, 2018, 2510, 2456], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-13", "source": [2617, 2038, 3212, 2488], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "other-near-14", "source": [739, 2011, 3261, 2420], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "size", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        }
+      ]
+    },
+    {
+      "id": "castle-A-B",
+      "kind": "matched",
+      "source": {"sha256": "05de696ef02054a3d22af94f48fa3cb88df801cfe48561ad82010a130f408723", "size": [2832, 2128]},
+      "target": {"sha256": "e67d29ccf210fab3227fec99e5a32862d3266f81bf4694eeb30cbe984a0b309f", "size": [2832, 2128]},
+      "rows": [
+        {
+          "id": "castle-A-01", "source": [164, 316, 632, 847], "expected": [211, 502, 579, 952],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [216, 532, 565, 961], "support": 37, "iou": 0.8686685512116201, "decision": "hit"},
+          "assess": {"box": [312, 492, 644, 845], "support": 37, "iou": 0.4789425515780666, "decision": "misplaced"},
+          "final": {"box": [312, 492, 644, 845], "reason": "return", "support": 37, "iou": 0.4789425515780666, "decision": "misplaced"}
+        },
+        {
+          "id": "castle-A-02", "source": [195, 878, 582, 1226], "expected": [224, 988, 513, 1266],
+          "single": {"box": [232, 1000, 493, 1222], "count": 3, "reason": "ambiguous", "iou": 0.7211919046078017, "decision": "hit"},
+          "projected": {"box": [226, 985, 514, 1267], "support": 37, "iou": 0.9757129579807269, "decision": "hit"},
+          "assess": {"box": [227, 985, 514, 1267], "support": 37, "iou": 0.972360825750905, "decision": "hit"},
+          "final": {"box": [230, 991, 505, 1246], "reason": "both", "support": 37, "iou": 0.8728311468472281, "decision": "hit"}
+        },
+        {
+          "id": "castle-A-03", "source": [268, 1241, 481, 1636], "expected": [266, 1276, 434, 1597],
+          "single": {"box": [271, 1276, 421, 1592], "count": 3, "reason": "ambiguous", "iou": 0.8789497107254116, "decision": "hit"},
+          "projected": {"box": [270, 1278, 429, 1598], "support": 37, "iou": 0.9377669310555217, "decision": "hit"},
+          "assess": {"box": [271, 1277, 428, 1597], "support": 37, "iou": 0.9316125203975671, "decision": "hit"},
+          "final": {"box": [271, 1277, 425, 1594], "reason": "both", "support": 37, "iou": 0.9052440290758048, "decision": "hit"}
+        },
+        {
+          "id": "castle-A-04", "source": [300, 1679, 440, 1785], "expected": [278, 1631, 391, 1717],
+          "single": {"box": [282, 1625, 388, 1719], "count": 1, "reason": "", "iou": 0.8627673670263108, "decision": "hit"},
+          "projected": {"box": [285, 1631, 390, 1717], "support": 37, "iou": 0.9292035398230089, "decision": "hit"},
+          "assess": {"box": [283, 1632, 387, 1718], "support": 37, "iou": 0.9000203624516392, "decision": "hit"},
+          "final": {"box": [283, 1629, 387, 1718], "reason": "both", "support": 37, "iou": 0.8917248255234297, "decision": "hit"}
+        },
+        {
+          "id": "castle-A-05", "source": [1084, 514, 1190, 735], "expected": [1228, 577, 1303, 781],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1213, 568, 1313, 785], "support": 34, "iou": 0.7050691244239631, "decision": "hit"},
+          "assess": {"box": [1188, 572, 1281, 791], "support": 34, "iou": 0.43500301750150877, "decision": "misplaced"},
+          "final": {"box": [1188, 572, 1281, 791], "reason": "return", "support": 34, "iou": 0.43500301750150877, "decision": "misplaced"}
+        },
+        {
+          "id": "castle-A-06", "source": [822, 807, 981, 979], "expected": [872, 877, 1013, 1029],
+          "single": {"box": [1758, 873, 1903, 1029], "count": 3, "reason": "ambiguous", "iou": 0.0, "decision": "misplaced"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "miss"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "miss"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "castle-A-07", "source": [626, 978, 1179, 1645], "expected": [665, 1023, 1172, 1622],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [538, 1051, 950, 1593], "support": 37, "iou": 0.41465450826383055, "decision": "misplaced"},
+          "assess": {"box": [533, 1033, 974, 1612], "support": 37, "iou": 0.47066855027741167, "decision": "misplaced"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "castle-A-08", "source": [1210, 338, 1369, 620], "expected": [1334, 389, 1475, 658],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1332, 390, 1494, 658], "support": 29, "iou": 0.8675528617673394, "decision": "hit"},
+          "assess": {"box": [1339, 389, 1502, 659], "support": 29, "iou": 0.806614485723735, "decision": "hit"},
+          "final": {"box": [1345, 383, 1493, 662], "reason": "both", "support": 29, "iou": 0.7902646267880952, "decision": "hit"}
+        },
+        {
+          "id": "castle-A-09", "source": [1272, 738, 1516, 995], "expected": [1253, 775, 1495, 1015],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1360, 755, 1620, 994], "support": 37, "iou": 0.32612652363355576, "decision": "misplaced"},
+          "assess": {"box": [1274, 776, 1514, 1016], "support": 37, "iou": 0.8402507118881342, "decision": "hit"},
+          "final": {"box": [1277, 779, 1499, 1010], "reason": "both", "support": 37, "iou": 0.8534675615212528, "decision": "hit"}
+        },
+        {
+          "id": "castle-A-10", "source": [1183, 990, 1605, 1307], "expected": [1172, 1012, 1574, 1315],
+          "single": {"box": [1144, 1028, 1571, 1305], "count": 1, "reason": "", "iou": 0.8530510489186645, "decision": "hit"},
+          "projected": {"box": [1155, 1011, 1592, 1312], "support": 46, "iou": 0.9085224832947877, "decision": "hit"},
+          "assess": {"box": [1159, 1012, 1567, 1311], "support": 46, "iou": 0.9396306874686736, "decision": "hit"},
+          "final": {"box": [1153, 1018, 1570, 1308], "reason": "both", "support": 46, "iou": 0.9065631970844199, "decision": "hit"}
+        },
+        {
+          "id": "castle-A-11", "source": [1316, 1354, 1497, 1663], "expected": [1272, 1357, 1450, 1649],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1279, 1356, 1465, 1650], "support": 49, "iou": 0.8802002538428995, "decision": "hit"},
+          "assess": {"box": [1280, 1357, 1455, 1650], "support": 49, "iou": 0.9259293801645184, "decision": "hit"},
+          "final": {"box": [1274, 1357, 1458, 1647], "reason": "both", "support": 49, "iou": 0.940032414910859, "decision": "hit"}
+        },
+        {
+          "id": "castle-A-12", "source": [1158, 1594, 1730, 1776], "expected": [1081, 1590, 1599, 1754],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1110, 1580, 1694, 1752], "support": 50, "iou": 0.746058654009154, "decision": "hit"},
+          "assess": {"box": [1103, 1587, 1729, 1768], "support": 50, "iou": 0.6957592760490617, "decision": "hit"},
+          "final": {"box": [1109, 1590, 1697, 1765], "reason": "both", "support": 50, "iou": 0.7475905183641574, "decision": "hit"}
+        },
+        {
+          "id": "castle-A-13", "source": [1863, 895, 2002, 1038], "expected": [1939, 877, 2070, 1030],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1875, 879, 2022, 1028], "support": 41, "iou": 0.4181006795361574, "decision": "misplaced"},
+          "assess": {"box": [1914, 885, 2071, 1022], "support": 41, "iou": 0.7603050201228553, "decision": "hit"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "castle-A-14", "source": [1744, 1326, 1885, 1633], "expected": [1766, 1329, 1906, 1632],
+          "single": {"box": null, "count": 0, "reason": "ambiguous", "iou": null, "decision": "miss"},
+          "projected": {"box": [1708, 1332, 1854, 1648], "support": 43, "iou": 0.4247377566123946, "decision": "misplaced"},
+          "assess": {"box": [1755, 1325, 1912, 1642], "support": 43, "iou": 0.8523378006389519, "decision": "hit"},
+          "final": {"box": [1755, 1325, 1912, 1642], "reason": "return", "support": 43, "iou": 0.8523378006389519, "decision": "hit"}
+        },
+        {
+          "id": "castle-A-15", "source": [2271, 822, 2428, 982], "expected": [2267, 774, 2437, 946],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [2241, 766, 2443, 945], "support": 22, "iou": 0.8002092050209205, "decision": "hit"},
+          "assess": {"box": [2233, 770, 2478, 957], "support": 22, "iou": 0.6382189239332097, "decision": "hit"},
+          "final": {"box": [2233, 770, 2478, 957], "reason": "return", "support": 22, "iou": 0.6382189239332097, "decision": "hit"}
+        },
+        {
+          "id": "castle-A-16", "source": [2213, 979, 2563, 1622], "expected": [2139, 938, 2582, 1647],
+          "single": {"box": [2162, 945, 2584, 1670], "count": 1, "reason": "", "iou": 0.9066504303545235, "decision": "hit"},
+          "projected": {"box": [2146, 938, 2590, 1653], "support": 22, "iou": 0.9587529425630306, "decision": "hit"},
+          "assess": {"box": [2135, 938, 2579, 1653], "support": 22, "iou": 0.9761348240072344, "decision": "hit"},
+          "final": {"box": [2147, 941, 2582, 1662], "reason": "both", "support": 22, "iou": 0.9578867915112348, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "castle-A-wide",
+      "kind": "wrong-photo",
+      "source": {"sha256": "05de696ef02054a3d22af94f48fa3cb88df801cfe48561ad82010a130f408723", "size": [2832, 2128]},
+      "target": {"sha256": "4e365b83d59941d9dd0f70d8c4bfad986c4ea68f3f162e03daa0399292cd4e38", "size": [3000, 2000]},
+      "rows": [
+        {
+          "id": "wide-A-01", "source": [164, 316, 632, 847], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-02", "source": [195, 878, 582, 1226], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-03", "source": [268, 1241, 481, 1636], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-04", "source": [300, 1679, 440, 1785], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-05", "source": [1084, 514, 1190, 735], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-06", "source": [822, 807, 981, 979], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-07", "source": [626, 978, 1179, 1645], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-08", "source": [1210, 338, 1369, 620], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-09", "source": [1272, 738, 1516, 995], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-10", "source": [1183, 990, 1605, 1307], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-11", "source": [1316, 1354, 1497, 1663], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-12", "source": [1158, 1594, 1730, 1776], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-13", "source": [1863, 895, 2002, 1038], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-14", "source": [1744, 1326, 1885, 1633], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-15", "source": [2271, 822, 2428, 982], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-A-16", "source": [2213, 979, 2563, 1622], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        }
+      ]
+    },
+    {
+      "id": "castle-B-A",
+      "kind": "matched",
+      "source": {"sha256": "e67d29ccf210fab3227fec99e5a32862d3266f81bf4694eeb30cbe984a0b309f", "size": [2832, 2128]},
+      "target": {"sha256": "05de696ef02054a3d22af94f48fa3cb88df801cfe48561ad82010a130f408723", "size": [2832, 2128]},
+      "rows": [
+        {
+          "id": "castle-B-01", "source": [211, 502, 579, 952], "expected": [164, 316, 632, 847],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [154, 278, 652, 838], "support": 37, "iou": 0.8629562121147896, "decision": "hit"},
+          "assess": {"box": [109, 357, 517, 886], "support": 37, "iou": 0.5936438205717816, "decision": "hit"},
+          "final": {"box": [118, 357, 520, 865], "reason": "both", "support": 37, "iou": 0.62684164378836, "decision": "hit"}
+        },
+        {
+          "id": "castle-B-02", "source": [224, 988, 513, 1266], "expected": [195, 878, 582, 1226],
+          "single": {"box": [188, 900, 581, 1222], "count": 3, "reason": "ambiguous", "iou": 0.90770466661798, "decision": "hit"},
+          "projected": {"box": [191, 881, 582, 1227], "support": 37, "iou": 0.978511803117694, "decision": "hit"},
+          "assess": {"box": [191, 888, 582, 1234], "support": 37, "iou": 0.9399954008450947, "decision": "hit"},
+          "final": {"box": [188, 894, 582, 1228], "reason": "both", "support": 37, "iou": 0.9324759775887596, "decision": "hit"}
+        },
+        {
+          "id": "castle-B-03", "source": [266, 1276, 434, 1597], "expected": [268, 1241, 481, 1636],
+          "single": {"box": [259, 1265, 493, 1581], "count": 2, "reason": "ambiguous", "iou": 0.741514360313316, "decision": "hit"},
+          "projected": {"box": [261, 1237, 490, 1637], "support": 37, "iou": 0.918504366812227, "decision": "hit"},
+          "assess": {"box": [262, 1236, 490, 1636], "support": 37, "iou": 0.9225328947368421, "decision": "hit"},
+          "final": {"box": [262, 1248, 490, 1612], "reason": "both", "support": 37, "iou": 0.8653607902226687, "decision": "hit"}
+        },
+        {
+          "id": "castle-B-04", "source": [278, 1631, 391, 1717], "expected": [300, 1679, 440, 1785],
+          "single": {"box": [293, 1680, 449, 1786], "count": 1, "reason": "", "iou": 0.8815063564403934, "decision": "hit"},
+          "projected": {"box": [289, 1678, 442, 1786], "support": 37, "iou": 0.8980876301137739, "decision": "hit"},
+          "assess": {"box": [295, 1679, 449, 1786], "support": 37, "iou": 0.9005947323704333, "decision": "hit"},
+          "final": {"box": [295, 1679, 449, 1786], "reason": "both", "support": 37, "iou": 0.9005947323704333, "decision": "hit"}
+        },
+        {
+          "id": "castle-B-05", "source": [1228, 577, 1303, 781], "expected": [1084, 514, 1190, 735],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1100, 523, 1181, 731], "support": 35, "iou": 0.7192008879023307, "decision": "hit"},
+          "assess": {"box": [1126, 501, 1213, 753], "support": 35, "iou": 0.45324617060821637, "decision": "misplaced"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "castle-B-06", "source": [872, 877, 1013, 1029], "expected": [822, 807, 981, 979],
+          "single": {"box": [818, 806, 985, 979], "count": 3, "reason": "ambiguous", "iou": 0.9465923644041397, "decision": "hit"},
+          "projected": {"box": [1056, 775, 1247, 964], "support": 37, "iou": 0.0, "decision": "misplaced"},
+          "assess": {"box": [1014, 826, 1166, 983], "support": 37, "iou": 0.0, "decision": "misplaced"},
+          "final": {"box": null, "reason": "distant", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "castle-B-07", "source": [665, 1023, 1172, 1622], "expected": [626, 978, 1179, 1645],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [795, 950, 1480, 1693], "support": 37, "iou": 0.4119946338779883, "decision": "misplaced"},
+          "assess": {"box": [1032, 976, 1717, 1668], "support": 37, "iou": 0.13164084841747425, "decision": "misplaced"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "castle-B-08", "source": [1334, 389, 1475, 658], "expected": [1210, 338, 1369, 620],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1209, 344, 1360, 616], "support": 37, "iou": 0.9044557747727776, "decision": "hit"},
+          "assess": {"box": [1206, 345, 1357, 614], "support": 37, "iou": 0.8612405802151849, "decision": "hit"},
+          "final": {"box": [1212, 345, 1355, 617], "reason": "both", "support": 37, "iou": 0.8674784780766315, "decision": "hit"}
+        },
+        {
+          "id": "castle-B-09", "source": [1253, 775, 1495, 1015], "expected": [1272, 738, 1516, 995],
+          "single": {"box": [990, 801, 1184, 990], "count": 3, "reason": "ambiguous", "iou": 0.0, "decision": "misplaced"},
+          "projected": {"box": [1112, 739, 1376, 994], "support": 37, "iou": 0.25621208022568304, "decision": "misplaced"},
+          "assess": {"box": [988, 758, 1307, 1025], "support": 37, "iou": 0.059425730374106284, "decision": "misplaced"},
+          "final": {"box": null, "reason": "appearance", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "castle-B-10", "source": [1172, 1012, 1574, 1315], "expected": [1183, 990, 1605, 1307],
+          "single": {"box": [1250, 989, 1560, 1305], "count": 1, "reason": "", "iou": 0.7282748128039139, "decision": "hit"},
+          "projected": {"box": [1200, 991, 1590, 1307], "support": 45, "iou": 0.9212552513941423, "decision": "hit"},
+          "assess": {"box": [1197, 991, 1614, 1308], "support": 45, "iou": 0.9408399314043857, "decision": "hit"},
+          "final": {"box": [1221, 991, 1591, 1308], "reason": "both", "support": 45, "iou": 0.8716006679389313, "decision": "hit"}
+        },
+        {
+          "id": "castle-B-11", "source": [1272, 1357, 1450, 1649], "expected": [1316, 1354, 1497, 1663],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1308, 1349, 1484, 1653], "support": 49, "iou": 0.8484991807570819, "decision": "hit"},
+          "assess": {"box": [1315, 1348, 1490, 1653], "support": 49, "iou": 0.9083068542896051, "decision": "hit"},
+          "final": {"box": [1318, 1342, 1490, 1662], "reason": "both", "support": 49, "iou": 0.9134895590847171, "decision": "hit"}
+        },
+        {
+          "id": "castle-B-12", "source": [1081, 1590, 1599, 1754], "expected": [1158, 1594, 1730, 1776],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1127, 1591, 1636, 1763], "support": 49, "iou": 0.7286191034544962, "decision": "hit"},
+          "assess": {"box": [1141, 1599, 1650, 1771], "support": 49, "iou": 0.7906715999551519, "decision": "hit"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "castle-B-13", "source": [1939, 877, 2070, 1030], "expected": [1863, 895, 2002, 1038],
+          "single": {"box": [1017, 829, 1157, 984], "count": 3, "reason": "ambiguous", "iou": 0.0, "decision": "misplaced"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "miss"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "miss"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "castle-B-14", "source": [1766, 1329, 1906, 1632], "expected": [1744, 1326, 1885, 1633],
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "miss"},
+          "projected": {"box": [1802, 1320, 1940, 1612], "support": 47, "iou": 0.39665803325256915, "decision": "misplaced"},
+          "assess": {"box": [1758, 1334, 1880, 1612], "support": 47, "iou": 0.7835146810820801, "decision": "hit"},
+          "final": {"box": [1758, 1337, 1877, 1600], "reason": "both", "support": 47, "iou": 0.723011527710398, "decision": "hit"}
+        },
+        {
+          "id": "castle-B-15", "source": [2267, 774, 2437, 946], "expected": [2271, 822, 2428, 982],
+          "single": {"box": [829, 806, 980, 973], "count": 3, "reason": "ambiguous", "iou": 0.0, "decision": "misplaced"},
+          "projected": {"box": [2268, 820, 2407, 980], "support": 24, "iou": 0.8305504019789735, "decision": "hit"},
+          "assess": {"box": [2283, 820, 2422, 980], "support": 24, "iou": 0.8647137569887393, "decision": "hit"},
+          "final": {"box": null, "reason": "conflict", "support": 0, "iou": null, "decision": "miss"}
+        },
+        {
+          "id": "castle-B-16", "source": [2139, 938, 2582, 1647], "expected": [2213, 979, 2563, 1622],
+          "single": {"box": [2206, 983, 2556, 1603], "count": 1, "reason": "", "iou": 0.9270674397314617, "decision": "hit"},
+          "projected": {"box": [2207, 976, 2557, 1618], "support": 22, "iou": 0.9559960684370298, "decision": "hit"},
+          "assess": {"box": [2221, 976, 2543, 1618], "support": 22, "iou": 0.9103691774033696, "decision": "hit"},
+          "final": {"box": [2215, 979, 2549, 1612], "reason": "both", "support": 22, "iou": 0.9394445678738058, "decision": "hit"}
+        }
+      ]
+    },
+    {
+      "id": "castle-B-wide",
+      "kind": "wrong-photo",
+      "source": {"sha256": "e67d29ccf210fab3227fec99e5a32862d3266f81bf4694eeb30cbe984a0b309f", "size": [2832, 2128]},
+      "target": {"sha256": "4e365b83d59941d9dd0f70d8c4bfad986c4ea68f3f162e03daa0399292cd4e38", "size": [3000, 2000]},
+      "rows": [
+        {
+          "id": "wide-B-01", "source": [211, 502, 579, 952], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-02", "source": [224, 988, 513, 1266], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-03", "source": [266, 1276, 434, 1597], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-04", "source": [278, 1631, 391, 1717], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-05", "source": [1228, 577, 1303, 781], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-06", "source": [872, 877, 1013, 1029], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-07", "source": [665, 1023, 1172, 1622], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-08", "source": [1334, 389, 1475, 658], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-09", "source": [1253, 775, 1495, 1015], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-10", "source": [1172, 1012, 1574, 1315], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-11", "source": [1272, 1357, 1450, 1649], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-12", "source": [1081, 1590, 1599, 1754], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-13", "source": [1939, 877, 2070, 1030], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-14", "source": [1766, 1329, 1906, 1632], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-15", "source": [2267, 774, 2437, 946], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        },
+        {
+          "id": "wide-B-16", "source": [2139, 938, 2582, 1647], "expected": null,
+          "single": {"box": null, "count": 0, "reason": "weak", "iou": null, "decision": "reject"},
+          "projected": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "assess": {"box": null, "support": 0, "iou": null, "decision": "reject"},
+          "final": {"box": null, "reason": "geometry", "support": 0, "iou": null, "decision": "reject"}
+        }
+      ]
+    }
+  ]
+}

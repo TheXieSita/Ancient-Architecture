@@ -1,0 +1,3664 @@
+{
+  "config": {
+    "model": "Qwen3-VL-2B-Instruct Q4_K_M",
+    "hash": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae",
+    "binary": "cbbca3d2984b416e00911ee808567f64fa8092013ce920d8e5e3ad59cc52c2f8",
+    "args": [
+      "--offline",
+      "-cnv",
+      "-st",
+      "--no-warmup",
+      "--simple-io",
+      "--no-display-prompt",
+      "-ngl",
+      "99",
+      "-c",
+      "3072",
+      "--seed",
+      "42",
+      "--temp",
+      "0",
+      "-n",
+      "120",
+      "--color",
+      "off",
+      "--no-perf"
+    ],
+    "questions": "f143a9de82513d42fded8b227e15c7b289349c2d243728accd93479cc7613a47",
+    "system": "在本地手册中找出直接解答用户本轮问题的一张资料卡。上一问仅用于理解代词。先读每张卡片的正文，不能凭常识推断。若正文没有给出所问的条件、数值、要求或版本，选 X。只谈到同一主题但不能解答，也选 X。若能回答，选最合适的编号并逐字摘录正文中一段最关键的连续文字，不带卡号或题目，长度控制在4到40个字。选择 X 时摘录为空。只输出 JSON，choice 为字母，quote 为摘录。",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "choice",
+        "quote"
+      ],
+      "properties": {
+        "choice": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "X"
+          ]
+        },
+        "quote": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "calls": 120,
+  "seconds": 328.045,
+  "errors": 0,
+  "any_relevant": 89,
+  "counts": {
+    "primary": {
+      "positive": 90,
+      "top1": 57,
+      "miss": 8,
+      "negative": 30,
+      "provided": 25,
+      "declined": 5
+    },
+    "read": {
+      "positive": 90,
+      "top1": 59,
+      "miss": 17,
+      "negative": 30,
+      "provided": 11,
+      "declined": 19
+    },
+    "exact": {
+      "positive": 90,
+      "top1": 35,
+      "miss": 53,
+      "negative": 30,
+      "provided": 3,
+      "declined": 27
+    },
+    "agreement": {
+      "positive": 90,
+      "top1": 27,
+      "miss": 62,
+      "negative": 30,
+      "provided": 2,
+      "declined": 28
+    }
+  },
+  "cases": [
+    {
+      "seq": 1,
+      "targets": [
+        "tingyu.acceptance"
+      ],
+      "primary": "tingyu.acceptance",
+      "read": "tingyu.acceptance",
+      "unsupported": false,
+      "error": false,
+      "exact": "tingyu.acceptance",
+      "agreement": "tingyu.acceptance",
+      "available": true
+    },
+    {
+      "seq": 2,
+      "targets": [],
+      "primary": "manual.halo",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 3,
+      "targets": [
+        "manual.orientation"
+      ],
+      "primary": "manual.orientation",
+      "read": "manual.orientation",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.orientation",
+      "agreement": "manual.orientation",
+      "available": true
+    },
+    {
+      "seq": 4,
+      "targets": [
+        "desk.preview"
+      ],
+      "primary": "desk.timeline",
+      "read": "desk.preview",
+      "unsupported": false,
+      "error": false,
+      "exact": "desk.preview",
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 5,
+      "targets": [
+        "desk.effect"
+      ],
+      "primary": null,
+      "read": "desk.effect",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 6,
+      "targets": [
+        "settings.opening"
+      ],
+      "primary": "settings.opening",
+      "read": "settings.opening",
+      "unsupported": false,
+      "error": false,
+      "exact": "settings.opening",
+      "agreement": "settings.opening",
+      "available": true
+    },
+    {
+      "seq": 7,
+      "targets": [],
+      "primary": null,
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 8,
+      "targets": [
+        "lingling.roam"
+      ],
+      "primary": "lingling.roam",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 9,
+      "targets": [
+        "manual.copy"
+      ],
+      "primary": "manual.copy",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 10,
+      "targets": [],
+      "primary": "tingyu.rain",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 11,
+      "targets": [
+        "workshop.client"
+      ],
+      "primary": "workshop.client",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 12,
+      "targets": [
+        "manual.ack"
+      ],
+      "primary": "manual.ack",
+      "read": "manual.ack",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.ack",
+      "agreement": "manual.ack",
+      "available": true
+    },
+    {
+      "seq": 13,
+      "targets": [],
+      "primary": "tingyu.acceptance",
+      "read": "tingyu.acceptance",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 14,
+      "targets": [
+        "hall.layers"
+      ],
+      "primary": "hall.layers",
+      "read": "hall.layers",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 15,
+      "targets": [
+        "manual.identify"
+      ],
+      "primary": "manual.identify",
+      "read": "manual.identify",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.identify",
+      "agreement": "manual.identify",
+      "available": true
+    },
+    {
+      "seq": 16,
+      "targets": [],
+      "primary": "manual.uncertain",
+      "read": "manual.uncertain",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.uncertain",
+      "agreement": "manual.uncertain",
+      "available": false
+    },
+    {
+      "seq": 17,
+      "targets": [
+        "hall.joinery"
+      ],
+      "primary": "hall.joinery",
+      "read": "hall.joinery",
+      "unsupported": false,
+      "error": false,
+      "exact": "hall.joinery",
+      "agreement": "hall.joinery",
+      "available": true
+    },
+    {
+      "seq": 18,
+      "targets": [
+        "manual.move"
+      ],
+      "primary": null,
+      "read": "manual.move",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 19,
+      "targets": [
+        "manual.bays"
+      ],
+      "primary": "manual.bays",
+      "read": "manual.bays",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.bays",
+      "agreement": "manual.bays",
+      "available": true
+    },
+    {
+      "seq": 20,
+      "targets": [
+        "workshop.stack"
+      ],
+      "primary": "workshop.stack",
+      "read": "workshop.stack",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 21,
+      "targets": [
+        "desk.retake"
+      ],
+      "primary": "workshop.intro",
+      "read": "manual.carry",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 22,
+      "targets": [
+        "tingyu.action.timber_repair"
+      ],
+      "primary": "tingyu.action.protect",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 23,
+      "targets": [
+        "desk.crop"
+      ],
+      "primary": "settings.models",
+      "read": "desk.crop",
+      "unsupported": false,
+      "error": false,
+      "exact": "desk.crop",
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 24,
+      "targets": [
+        "manual.port"
+      ],
+      "primary": "workshop.client",
+      "read": "manual.port",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.port",
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 25,
+      "targets": [],
+      "primary": "manual.quality",
+      "read": "manual.download",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 26,
+      "targets": [],
+      "primary": null,
+      "read": "case.qinian",
+      "unsupported": false,
+      "error": false,
+      "exact": "case.qinian",
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 27,
+      "targets": [
+        "hall.courtyard"
+      ],
+      "primary": null,
+      "read": "hall.layers",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 28,
+      "targets": [],
+      "primary": "manual.color",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 29,
+      "targets": [
+        "hall.roof"
+      ],
+      "primary": "hall.layers",
+      "read": "hall.layers",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 30,
+      "targets": [],
+      "primary": "lingling.privacy",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 31,
+      "targets": [
+        "workshop.quickstart"
+      ],
+      "primary": "settings.models",
+      "read": "workshop.quickstart",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 32,
+      "targets": [
+        "manual.blender"
+      ],
+      "primary": "manual.blender",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 33,
+      "targets": [
+        "case.qinian"
+      ],
+      "primary": "case.qinian",
+      "read": "case.qinian",
+      "unsupported": false,
+      "error": false,
+      "exact": "case.qinian",
+      "agreement": "case.qinian",
+      "available": true
+    },
+    {
+      "seq": 34,
+      "targets": [
+        "manual.approve"
+      ],
+      "primary": "manual.approve",
+      "read": "manual.approve",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.approve",
+      "agreement": "manual.approve",
+      "available": true
+    },
+    {
+      "seq": 35,
+      "targets": [
+        "manual.ni"
+      ],
+      "primary": "manual.pu",
+      "read": "manual.rafter",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 36,
+      "targets": [
+        "manual.revoke"
+      ],
+      "primary": "manual.draft",
+      "read": "manual.draft",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 37,
+      "targets": [],
+      "primary": "manual.export",
+      "read": "manual.export",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 38,
+      "targets": [
+        "hall.columns"
+      ],
+      "primary": "manual.base",
+      "read": "manual.base",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.base",
+      "agreement": "manual.base",
+      "available": true
+    },
+    {
+      "seq": 39,
+      "targets": [
+        "manual.fold"
+      ],
+      "primary": "manual.fold",
+      "read": "manual.fold",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.fold",
+      "agreement": "manual.fold",
+      "available": true
+    },
+    {
+      "seq": 40,
+      "targets": [
+        "manual.ling"
+      ],
+      "primary": "manual.ling",
+      "read": "manual.ling",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.ling",
+      "agreement": "manual.ling",
+      "available": true
+    },
+    {
+      "seq": 41,
+      "targets": [
+        "manual.crop_read"
+      ],
+      "primary": "manual.crop_read",
+      "read": "manual.crop_read",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 42,
+      "targets": [
+        "manual.cai"
+      ],
+      "primary": "manual.cai",
+      "read": "manual.cai",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.cai",
+      "agreement": "manual.cai",
+      "available": true
+    },
+    {
+      "seq": 43,
+      "targets": [],
+      "primary": null,
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 44,
+      "targets": [
+        "manual.dispatch"
+      ],
+      "primary": "manual.dispatch",
+      "read": "manual.dispatch",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 45,
+      "targets": [
+        "manual.scale"
+      ],
+      "primary": "manual.scale",
+      "read": "manual.scale",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.scale",
+      "agreement": "manual.scale",
+      "available": true
+    },
+    {
+      "seq": 46,
+      "targets": [],
+      "primary": "hall.export",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 47,
+      "targets": [
+        "manual.pair"
+      ],
+      "primary": "manual.pair",
+      "read": "manual.port",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 48,
+      "targets": [
+        "tingyu.compare"
+      ],
+      "primary": "tingyu.compare",
+      "read": "tingyu.compare",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 49,
+      "targets": [
+        "manual.maintain"
+      ],
+      "primary": "desk.retake",
+      "read": "desk.retake",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 50,
+      "targets": [
+        "tingyu.action.timber_replace"
+      ],
+      "primary": "tingyu.start",
+      "read": "tingyu.action.timber_repair",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 51,
+      "targets": [
+        "manual.ridge"
+      ],
+      "primary": "hall.roof",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 52,
+      "targets": [
+        "workshop.scenes"
+      ],
+      "primary": "workshop.scenes",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 53,
+      "targets": [
+        "manual.dou"
+      ],
+      "primary": "manual.pu",
+      "read": "hall.dougong",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 54,
+      "targets": [],
+      "primary": "principle.k-9",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 55,
+      "targets": [],
+      "primary": "tingyu.action.timber_replace",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 56,
+      "targets": [
+        "manual.advice"
+      ],
+      "primary": "desk.crop",
+      "read": "manual.advice",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 57,
+      "targets": [
+        "archive.report"
+      ],
+      "primary": "manual.scope",
+      "read": "archive.report",
+      "unsupported": false,
+      "error": false,
+      "exact": "archive.report",
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 58,
+      "targets": [
+        "hall.tour"
+      ],
+      "primary": "hall.tour",
+      "read": "hall.tour",
+      "unsupported": false,
+      "error": false,
+      "exact": "hall.tour",
+      "agreement": "hall.tour",
+      "available": true
+    },
+    {
+      "seq": 59,
+      "targets": [],
+      "primary": "workshop.stack",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 60,
+      "targets": [],
+      "primary": "hall.tour",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 61,
+      "targets": [],
+      "primary": "tingyu.start",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 62,
+      "targets": [
+        "manual.pixel"
+      ],
+      "primary": "manual.pixel",
+      "read": "manual.pixel",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.pixel",
+      "agreement": "manual.pixel",
+      "available": true
+    },
+    {
+      "seq": 63,
+      "targets": [
+        "manual.juan"
+      ],
+      "primary": "hall.joinery",
+      "read": "manual.juan",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.juan",
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 64,
+      "targets": [
+        "manual.draft"
+      ],
+      "primary": null,
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 65,
+      "targets": [
+        "manual.pause"
+      ],
+      "primary": "manual.pause",
+      "read": "manual.revoke",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 66,
+      "targets": [
+        "manual.tiles"
+      ],
+      "primary": "manual.tiles",
+      "read": "manual.tiles",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.tiles",
+      "agreement": "manual.tiles",
+      "available": true
+    },
+    {
+      "seq": 67,
+      "targets": [
+        "manual.carry"
+      ],
+      "primary": "manual.carry",
+      "read": "manual.carry",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 68,
+      "targets": [
+        "manual.pu"
+      ],
+      "primary": "manual.pu",
+      "read": "manual.pu",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.pu",
+      "agreement": "manual.pu",
+      "available": true
+    },
+    {
+      "seq": 69,
+      "targets": [
+        "principle.k-16"
+      ],
+      "primary": "principle.k-9",
+      "read": "principle.k-16",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 70,
+      "targets": [
+        "tingyu.start"
+      ],
+      "primary": "tingyu.start",
+      "read": "tingyu.start",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 71,
+      "targets": [
+        "desk.upload"
+      ],
+      "primary": "desk.upload",
+      "read": "desk.upload",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 72,
+      "targets": [
+        "tingyu.action.protect"
+      ],
+      "primary": "tingyu.action.protect",
+      "read": "tingyu.action.protect",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 73,
+      "targets": [
+        "manual.prior"
+      ],
+      "primary": "manual.uncertain",
+      "read": "manual.prior",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.prior",
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 74,
+      "targets": [
+        "manual.import"
+      ],
+      "primary": "manual.import",
+      "read": "manual.import",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.import",
+      "agreement": "manual.import",
+      "available": true
+    },
+    {
+      "seq": 75,
+      "targets": [
+        "manual.reuse"
+      ],
+      "primary": "manual.reuse",
+      "read": "manual.addition",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.addition",
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 76,
+      "targets": [
+        "principle.k-12"
+      ],
+      "primary": "principle.k-12",
+      "read": "principle.k-12",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 77,
+      "targets": [],
+      "primary": null,
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 78,
+      "targets": [
+        "manual.water"
+      ],
+      "primary": null,
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 79,
+      "targets": [
+        "tingyu.action.roof"
+      ],
+      "primary": "tingyu.start",
+      "read": "tingyu.action.roof",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 80,
+      "targets": [],
+      "primary": "manual.ang",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 81,
+      "targets": [
+        "manual.beast"
+      ],
+      "primary": "manual.beast",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 82,
+      "targets": [
+        "hall.export"
+      ],
+      "primary": "hall.export",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 83,
+      "targets": [
+        "tingyu.action.wall"
+      ],
+      "primary": "tingyu.action.wall",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 84,
+      "targets": [
+        "settings.weather"
+      ],
+      "primary": "settings.weather",
+      "read": "settings.weather",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 85,
+      "targets": [],
+      "primary": "manual.beast",
+      "read": "manual.beast",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 86,
+      "targets": [
+        "manual.version"
+      ],
+      "primary": "manual.version",
+      "read": "manual.version",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.version",
+      "agreement": "manual.version",
+      "available": true
+    },
+    {
+      "seq": 87,
+      "targets": [],
+      "primary": "desk.upload",
+      "read": "desk.upload",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 88,
+      "targets": [
+        "desk.model"
+      ],
+      "primary": "desk.model",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 89,
+      "targets": [],
+      "primary": "manual.token",
+      "read": "manual.guide",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 90,
+      "targets": [],
+      "primary": "hall.roof",
+      "read": "hall.roof",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 91,
+      "targets": [
+        "hall.eaves",
+        "manual.tileend"
+      ],
+      "primary": "manual.tileend",
+      "read": "manual.tileend",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.tileend",
+      "agreement": "manual.tileend",
+      "available": true
+    },
+    {
+      "seq": 92,
+      "targets": [
+        "manual.corner"
+      ],
+      "primary": "manual.corner",
+      "read": "manual.corner",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.corner",
+      "agreement": "manual.corner",
+      "available": true
+    },
+    {
+      "seq": 93,
+      "targets": [],
+      "primary": "desk.upload",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 94,
+      "targets": [],
+      "primary": "workshop.client",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 95,
+      "targets": [
+        "hall.dougong"
+      ],
+      "primary": "hall.dougong",
+      "read": "hall.dougong",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 96,
+      "targets": [
+        "desk.scope"
+      ],
+      "primary": "desk.scope",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 97,
+      "targets": [
+        "manual.setting"
+      ],
+      "primary": "hall.courtyard",
+      "read": "manual.setting",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 98,
+      "targets": [
+        "manual.ang"
+      ],
+      "primary": "manual.ang",
+      "read": "manual.ang",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.ang",
+      "agreement": "manual.ang",
+      "available": true
+    },
+    {
+      "seq": 99,
+      "targets": [],
+      "primary": "manual.capture_quality",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 100,
+      "targets": [],
+      "primary": "manual.download",
+      "read": "manual.download",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.download",
+      "agreement": "manual.download",
+      "available": false
+    },
+    {
+      "seq": 101,
+      "targets": [
+        "manual.halo"
+      ],
+      "primary": "manual.method",
+      "read": "manual.halo",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.halo",
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 102,
+      "targets": [
+        "principle.k-9"
+      ],
+      "primary": "principle.k-9",
+      "read": "principle.k-9",
+      "unsupported": false,
+      "error": false,
+      "exact": "principle.k-9",
+      "agreement": "principle.k-9",
+      "available": true
+    },
+    {
+      "seq": 103,
+      "targets": [],
+      "primary": "manual.copy",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 104,
+      "targets": [
+        "tingyu.action.survey"
+      ],
+      "primary": null,
+      "read": "tingyu.action.survey",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 105,
+      "targets": [],
+      "primary": "manual.import",
+      "read": "manual.import",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 106,
+      "targets": [
+        "manual.roles"
+      ],
+      "primary": "manual.roles",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 107,
+      "targets": [],
+      "primary": null,
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": false
+    },
+    {
+      "seq": 108,
+      "targets": [
+        "manual.uncertain"
+      ],
+      "primary": "manual.uncertain",
+      "read": "manual.uncertain",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.uncertain",
+      "agreement": "manual.uncertain",
+      "available": true
+    },
+    {
+      "seq": 109,
+      "targets": [
+        "manual.capture_quality"
+      ],
+      "primary": "desk.retake",
+      "read": "desk.retake",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 110,
+      "targets": [
+        "manual.step"
+      ],
+      "primary": "hall.courtyard",
+      "read": "manual.step",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.step",
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 111,
+      "targets": [
+        "manual.field_sheet"
+      ],
+      "primary": "manual.field_sheet",
+      "read": "manual.field_sheet",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 112,
+      "targets": [
+        "manual.grant",
+        "manual.scope"
+      ],
+      "primary": null,
+      "read": "manual.grant",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 113,
+      "targets": [
+        "lingling.rag"
+      ],
+      "primary": "lingling.rag",
+      "read": "lingling.rag",
+      "unsupported": false,
+      "error": false,
+      "exact": "lingling.rag",
+      "agreement": "lingling.rag",
+      "available": true
+    },
+    {
+      "seq": 114,
+      "targets": [
+        "manual.stop"
+      ],
+      "primary": "manual.stop",
+      "read": "manual.takeover",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 115,
+      "targets": [
+        "manual.jade"
+      ],
+      "primary": "manual.jade",
+      "read": "manual.jade",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.jade",
+      "agreement": "manual.jade",
+      "available": true
+    },
+    {
+      "seq": 116,
+      "targets": [
+        "lingling.privacy"
+      ],
+      "primary": "lingling.privacy",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 117,
+      "targets": [
+        "tingyu.rain"
+      ],
+      "primary": "tingyu.rain",
+      "read": null,
+      "unsupported": true,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 118,
+      "targets": [
+        "manual.lan"
+      ],
+      "primary": "manual.lan",
+      "read": "manual.lan",
+      "unsupported": false,
+      "error": false,
+      "exact": "manual.lan",
+      "agreement": "manual.lan",
+      "available": true
+    },
+    {
+      "seq": 119,
+      "targets": [
+        "manual.layers"
+      ],
+      "primary": null,
+      "read": "manual.layers",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    },
+    {
+      "seq": 120,
+      "targets": [
+        "manual.rafter"
+      ],
+      "primary": "hall.eaves",
+      "read": "manual.rafter",
+      "unsupported": false,
+      "error": false,
+      "exact": null,
+      "agreement": null,
+      "available": true
+    }
+  ],
+  "records": [
+    {
+      "seq": 1,
+      "base": [
+        "tingyu.acceptance"
+      ],
+      "cards": {
+        "A": "tingyu.acceptance",
+        "B": "settings.scenery",
+        "C": "tingyu.action.timber_replace",
+        "D": "tingyu.action.timber_repair",
+        "E": "tingyu.start",
+        "F": "workshop.quickstart"
+      },
+      "input_sha256": "aba546fbc16c6615a30f10ea334842385249c55ba2fe84f5ad75985615c8176d",
+      "raw": "{\r\n  \"choice\": \"A\",\r\n  \"quote\": \"通过后可在「决策档案」选择一个节点，点「从此处重新决策」创建独立分支，对比支出和天数。\"\r\n} [end of text]",
+      "time": 8.055
+    },
+    {
+      "seq": 2,
+      "base": [
+        "manual.halo"
+      ],
+      "cards": {
+        "A": "manual.bays",
+        "B": "manual.color",
+        "C": "manual.layers",
+        "D": "manual.mcp",
+        "E": "manual.halo",
+        "F": "settings.scenery"
+      },
+      "input_sha256": "df577a3cb98d1f90b1a09c63bc4a2034ea3f8773be697b5b599a1df198cac7d5",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.31
+    },
+    {
+      "seq": 3,
+      "base": [
+        "manual.orientation"
+      ],
+      "cards": {
+        "A": "manual.scale",
+        "B": "manual.field_sheet",
+        "C": "desk.timeline",
+        "D": "manual.capture_quality",
+        "E": "manual.orientation",
+        "F": "workshop.intro"
+      },
+      "input_sha256": "3c189e51aeb4bd84411adac40c4ce7a458b3a4006b2e56916aa9083142c81e98",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"在平面草图上注明机位、朝向与对象编号。为补拍保留可辨的固定参照物，照片裁剪另记原图位置。\"\r\n} [end of text]",
+      "time": 2.068
+    },
+    {
+      "seq": 4,
+      "base": [
+        "desk.timeline"
+      ],
+      "cards": {
+        "A": "desk.retake",
+        "B": "desk.preview",
+        "C": "desk.timeline",
+        "D": "desk.upload",
+        "E": "desk.model",
+        "F": "settings.models"
+      },
+      "input_sha256": "25c79b4feefdd6a91a4cebcb5c263844ebf9d63ca63298f07d2dbac4f0718498",
+      "raw": "{\r\n  \"choice\": \"B\",\r\n  \"quote\": \"先复核选区的证据，再推演修缮并比较保护行动。配置图片编辑服务后可以生成效果预览，确认版本后再考虑三维任务。\"\r\n} [end of text]",
+      "time": 2.019
+    },
+    {
+      "seq": 5,
+      "base": [],
+      "cards": {
+        "A": "lingling.roam",
+        "B": "workshop.quickstart",
+        "C": "desk.upload",
+        "D": "desk.effect",
+        "E": "lingling.options",
+        "F": "manual.pixel"
+      },
+      "input_sha256": "c000814590e931766fce6246541476bcbb43ba6c60128fc5dcf3148395dbea40",
+      "raw": "{ \"choice\": \"D\", \"quote\": \"相机取景用光圈和上下往返的金线，点击取景框可选择文件，不开启摄像头。线描可拖动对照。首页演示只在本机播放。选图后可在「观察动效」切换，只有在等待观察回复时才显示扫线。低功耗或关闭动效时不自动扫描。\" } [end of text]",
+      "time": 2.178
+    },
+    {
+      "seq": 6,
+      "base": [
+        "settings.opening"
+      ],
+      "cards": {
+        "A": "manual.assign",
+        "B": "manual.connect",
+        "C": "manual.revoke",
+        "D": "manual.quality",
+        "E": "workshop.quickstart",
+        "F": "settings.opening"
+      },
+      "input_sha256": "3ece63e25cfa61e6ef064802dc0dcab53237ea448c661db37fb24d79cbd601f5",
+      "raw": "{ \"choice\": \"F\", \"quote\": \"直达案例或展厅会跳过序章，系统减少动态时不自动播放。\" } [end of text]",
+      "time": 1.913
+    },
+    {
+      "seq": 7,
+      "base": [],
+      "cards": {
+        "A": "manual.cai",
+        "B": "settings.scenery",
+        "C": "manual.quality",
+        "D": "manual.color",
+        "E": "manual.red",
+        "F": "settings.weather"
+      },
+      "input_sha256": "4fb924ca67105e3484a309ff234989eea829ae540ba4287226e303d903f7c5e3",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 1.825
+    },
+    {
+      "seq": 8,
+      "base": [
+        "lingling.roam"
+      ],
+      "cards": {
+        "A": "lingling.hover",
+        "B": "workshop.quickstart",
+        "C": "lingling.roam",
+        "D": "lingling.help",
+        "E": "hall.eaves",
+        "F": "lingling.options"
+      },
+      "input_sha256": "ad4451d4b6d662715d9531f53ff46c24292bbbbf3dff481b395cad1fd3593ba2",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 1.928
+    },
+    {
+      "seq": 9,
+      "base": [
+        "manual.copy"
+      ],
+      "cards": {
+        "A": "manual.export",
+        "B": "manual.pixel",
+        "C": "desk.retake",
+        "D": "manual.carry",
+        "E": "manual.crop_read",
+        "F": "manual.copy"
+      },
+      "input_sha256": "7d5cdfca646fab94568527c7bf8b173f6c7c3b82bfdbb017a970158f9537cd64",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 1.821
+    },
+    {
+      "seq": 10,
+      "base": [
+        "tingyu.rain"
+      ],
+      "cards": {
+        "A": "workshop.intro",
+        "B": "tingyu.acceptance",
+        "C": "workshop.scenes",
+        "D": "tingyu.action.protect",
+        "E": "tingyu.rain",
+        "F": "tingyu.start"
+      },
+      "input_sha256": "6790047abf76235ce4f659aaf8946dafc553200d1cc9a6c428da75003b103adc",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 1.892
+    },
+    {
+      "seq": 11,
+      "base": [
+        "workshop.client"
+      ],
+      "cards": {
+        "A": "workshop.client",
+        "B": "manual.quality",
+        "C": "manual.port",
+        "D": "manual.blender",
+        "E": "manual.copy",
+        "F": "tingyu.acceptance"
+      },
+      "input_sha256": "436d8096bcd6194794c57914e1d3c2d6078d108297037fbe894e47dbb7fec37e",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 1.811
+    },
+    {
+      "seq": 12,
+      "base": [
+        "manual.ack"
+      ],
+      "cards": {
+        "A": "manual.stop",
+        "B": "manual.takeover",
+        "C": "manual.ack",
+        "D": "manual.revoke",
+        "E": "manual.pair",
+        "F": "desk.effect"
+      },
+      "input_sha256": "4abb7099d0bb8131d717270e6a5647ff23cba361fcf077d759bc6bb7eaf6d0be",
+      "raw": "{ \"choice\": \"C\", \"quote\": \"须等页面回执 succeeded 且 ok 为真。超时应报告未确认，先查状态，避免重复派发。\" } [end of text]",
+      "time": 2.249
+    },
+    {
+      "seq": 13,
+      "base": [
+        "tingyu.acceptance",
+        "tingyu.start"
+      ],
+      "cards": {
+        "A": "workshop.ai",
+        "B": "tingyu.start",
+        "C": "tingyu.action.timber_repair",
+        "D": "workshop.scenes",
+        "E": "tingyu.acceptance",
+        "F": "tingyu.action.protect"
+      },
+      "input_sha256": "e1155bcbee3d9dba125f067f56b4411d59f48ea841e7f90141ffa5d0852bbf30",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"验收要逐项核对屋面、调查记录、木构件和墙体，还要检查工期、支出加应急预留、替换范围。通过后可在「决策档案」选择一个节点，点「从此处重新决策」创建独立分支，对比支出和天数。\"\r\n} [end of text]",
+      "time": 2.868
+    },
+    {
+      "seq": 14,
+      "base": [
+        "hall.layers"
+      ],
+      "cards": {
+        "A": "hall.export",
+        "B": "workshop.scenes",
+        "C": "workshop.quickstart",
+        "D": "hall.tour",
+        "E": "hall.layers",
+        "F": "desk.effect"
+      },
+      "input_sha256": "edd4e1eee70ae29c193429cb21674dcddbc6b82c1803e5fe72001fa385852852",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"揭顶看梁架与结构分解，在「3D 展厅」选择听雨轩。点「揭顶」移开屋盖，切到俯视能看清梁架和联系柱头的额枋。点「结构分解」可对照柱网、铺作和屋盖的层次。看完选「完整建筑」或「恢复默认视角」。\"\r\n} [end of text]",
+      "time": 2.563
+    },
+    {
+      "seq": 15,
+      "base": [
+        "manual.identify"
+      ],
+      "cards": {
+        "A": "manual.pixel",
+        "B": "archive.report",
+        "C": "manual.scope",
+        "D": "manual.download",
+        "E": "manual.identify",
+        "F": "lingling.privacy"
+      },
+      "input_sha256": "dc3c4809d90e82da2439427c0545a69163dd460315eecba56a818bd896bfd286",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"文件摘要用于比对文件，不能代替建筑或构件编号。\"\r\n} [end of text]",
+      "time": 2.178
+    },
+    {
+      "seq": 16,
+      "base": [
+        "manual.uncertain"
+      ],
+      "cards": {
+        "A": "manual.uncertain",
+        "B": "manual.capture_quality",
+        "C": "manual.field_sheet",
+        "D": "manual.export",
+        "E": "desk.timeline",
+        "F": "manual.connect"
+      },
+      "input_sha256": "e15db9305a8bbf5fa515915197b1c3ab74c9bff2f68e81e31b1bcfcb73b5471b",
+      "raw": "{\r\n  \"choice\": \"A\",\r\n  \"quote\": \"若不是同一处或无法确认，不合并新判断。保留请求供复查，重新核对机位与周边构件后再决定是否补拍。\"\r\n} [end of text]",
+      "time": 2.31
+    },
+    {
+      "seq": 17,
+      "base": [
+        "hall.joinery"
+      ],
+      "cards": {
+        "A": "hall.tour",
+        "B": "manual.tiles",
+        "C": "hall.joinery",
+        "D": "hall.eaves",
+        "E": "workshop.quickstart",
+        "F": "desk.effect"
+      },
+      "input_sha256": "28ae13897b1e2b4bd084dc8ddfe0fcd5413fe20b073a587939fb56b81dc49780",
+      "raw": "{ \"choice\": \"C\", \"quote\": \"榫是木件凸出的部分，卯是与它配合的孔槽。两者咬合后能限制木件相对移动。\" } [end of text]",
+      "time": 2.272
+    },
+    {
+      "seq": 18,
+      "base": [],
+      "cards": {
+        "A": "manual.reuse",
+        "B": "manual.field_sheet",
+        "C": "manual.move",
+        "D": "manual.setting",
+        "E": "desk.timeline",
+        "F": "lingling.privacy"
+      },
+      "input_sha256": "468f5e12290790a8cf1cdc88be2df8ccfdb23c39fa7ac9fe03ce01e9cb8974a2",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"古迹迁移｜第 7 条强调古迹与历史和环境的联系。原址、朝向和周边关系都是记录要点，迁移决策需要独立论证。\"\r\n} [end of text]",
+      "time": 2.348
+    },
+    {
+      "seq": 19,
+      "base": [
+        "manual.bays"
+      ],
+      "cards": {
+        "A": "manual.pixel",
+        "B": "manual.draft",
+        "C": "manual.bays",
+        "D": "manual.assign",
+        "E": "desk.model",
+        "F": "manual.dispatch"
+      },
+      "input_sha256": "4508b9e2a3ee201703aeaa8cf9cd27bd4f086438fbb1017efd490d71d63807f2",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"开间按面阔方向的柱间划分。建模参数中的宽度指总宽，单位米。若没有实测值，须取得同意并把假设写入备注。\"\r\n} [end of text]",
+      "time": 2.451
+    },
+    {
+      "seq": 20,
+      "base": [
+        "workshop.stack"
+      ],
+      "cards": {
+        "A": "manual.connect",
+        "B": "manual.revoke",
+        "C": "lingling.options",
+        "D": "workshop.stack",
+        "E": "manual.approve",
+        "F": "manual.pair"
+      },
+      "input_sha256": "5feb218064a93eb3e105a343793ae0d4473ccf38b0a6c7623564b7cc0f98c6fb",
+      "raw": "{\r\n  \"choice\": \"D\",\r\n  \"quote\": \"完整工作台可在项目虚拟环境运行 python -m backend.local_server。只启动基础服务会缺少协作中心。\"\r\n} [end of text]",
+      "time": 2.428
+    },
+    {
+      "seq": 21,
+      "base": [
+        "workshop.intro"
+      ],
+      "cards": {
+        "A": "workshop.intro",
+        "B": "desk.effect",
+        "C": "desk.timeline",
+        "D": "manual.carry",
+        "E": "workshop.ai",
+        "F": "desk.retake"
+      },
+      "input_sha256": "9eb4e7052a2012e4875a2714b8ce132e410bccc68e63141c93b38146462063aa",
+      "raw": "{\r\n  \"choice\": \"D\",\r\n  \"quote\": \"沿用意见的照片｜定向补拍只更新指定意见。其余意见沿用上次实际复核的版本和裁剪，不能把本轮新图当成它们的证据。\"\r\n} [end of text]",
+      "time": 2.398
+    },
+    {
+      "seq": 22,
+      "base": [
+        "tingyu.action.protect",
+        "tingyu.action.timber_repair",
+        "tingyu.action.timber_replace"
+      ],
+      "cards": {
+        "A": "tingyu.compare",
+        "B": "tingyu.rain",
+        "C": "tingyu.action.timber_repair",
+        "D": "tingyu.start",
+        "E": "tingyu.action.protect",
+        "F": "tingyu.action.timber_replace"
+      },
+      "input_sha256": "5a371d571e41617868d97b50c011d55092038e36b33943e8bd75825c5388c726",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.04
+    },
+    {
+      "seq": 23,
+      "base": [
+        "settings.models"
+      ],
+      "cards": {
+        "A": "archive.report",
+        "B": "desk.crop",
+        "C": "workshop.quickstart",
+        "D": "lingling.rag",
+        "E": "lingling.privacy",
+        "F": "settings.models"
+      },
+      "input_sha256": "eb707870ba3f1c79d4ea3c5e449dbb8554e64440a6a9a3599f3616f5cf15dfb0",
+      "raw": "{\r\n  \"choice\": \"B\",\r\n  \"quote\": \"点选区卡片可回到原图检查位置。没有视觉密钥时也可以保存和核对裁剪。\"\r\n} [end of text]",
+      "time": 2.205
+    },
+    {
+      "seq": 24,
+      "base": [
+        "workshop.client",
+        "manual.port"
+      ],
+      "cards": {
+        "A": "workshop.stack",
+        "B": "manual.connect",
+        "C": "manual.ack",
+        "D": "manual.pair",
+        "E": "manual.port",
+        "F": "workshop.client"
+      },
+      "input_sha256": "f4f2e001aaeba260d72f50a1b5329bbce75ee57234986a98fdc76d748b1b13a4",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"桌面版使用启动时分配的端口，按「连接与授权」显示配置；重启后重新核对，不能混用令牌。\"\r\n} [end of text]",
+      "time": 2.29
+    },
+    {
+      "seq": 25,
+      "base": [
+        "manual.quality",
+        "workshop.client",
+        "manual.blender"
+      ],
+      "cards": {
+        "A": "manual.blender",
+        "B": "manual.quality",
+        "C": "manual.download",
+        "D": "manual.takeover",
+        "E": "workshop.client",
+        "F": "manual.port"
+      },
+      "input_sha256": "de3950365546a999d07ffa8e6407bc0669e559ef15452cdebb89a421c31db104",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"新建本机模型和独立质检需要可用的 Blender。真实视觉会勘另需视觉模型。\"\r\n} [end of text]",
+      "time": 2.328
+    },
+    {
+      "seq": 26,
+      "base": [],
+      "cards": {
+        "A": "workshop.intro",
+        "B": "workshop.quickstart",
+        "C": "workshop.scenes",
+        "D": "manual.blender",
+        "E": "desk.timeline",
+        "F": "case.qinian"
+      },
+      "input_sha256": "1eb7fd59b9a7a214474362ffece3f3570c679e60bf99d66d79a468f05cae4409",
+      "raw": "{\r\n  \"choice\": \"F\",\r\n  \"quote\": \"两张公开照片拍于不同年份，远景做过受控遮挡。\"\r\n} [end of text]",
+      "time": 2.183
+    },
+    {
+      "seq": 27,
+      "base": [],
+      "cards": {
+        "A": "manual.port",
+        "B": "workshop.scenes",
+        "C": "hall.tour",
+        "D": "case.qinian",
+        "E": "hall.courtyard",
+        "F": "hall.layers"
+      },
+      "input_sha256": "fbd0b15867657c1d45e4f587b1204f5f77ec95fbab5fac85e26815bdfadda0e5",
+      "raw": "{ \"choice\": \"F\", \"quote\": \"点\\\"揭顶\\\"移开屋盖，切到俯视能看清梁架和联系柱头的额枋。点\\\"结构分解\\\"可对照柱网、铺作和屋盖的层次。看完选\\\"完整建筑\\\"或\\\"恢复默认视角\\\"。\" } [end of text]",
+      "time": 2.492
+    },
+    {
+      "seq": 28,
+      "base": [
+        "manual.color",
+        "manual.jade"
+      ],
+      "cards": {
+        "A": "workshop.intro",
+        "B": "manual.jade",
+        "C": "settings.scenery",
+        "D": "manual.color",
+        "E": "manual.cai",
+        "F": "manual.prior"
+      },
+      "input_sha256": "bdd7f379dd4632ee7958e00a28d11613642f962795ba9209ff73665323691285",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.099
+    },
+    {
+      "seq": 29,
+      "base": [
+        "hall.layers",
+        "hall.roof",
+        "hall.tour"
+      ],
+      "cards": {
+        "A": "workshop.scenes",
+        "B": "hall.roof",
+        "C": "hall.layers",
+        "D": "hall.tour",
+        "E": "workshop.quickstart",
+        "F": "hall.courtyard"
+      },
+      "input_sha256": "4ebac2fac7823b49a4fa81f85c2418d83b01c380acafc44a3c2f6884b3d396e4",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"点「揭顶」移开屋盖，切到俯视能看清梁架和联系柱头的额枋。点「结构分解」可对照柱网、铺作和屋盖的层次。看完选「完整建筑」或「恢复默认视角」。\"\r\n} [end of text]",
+      "time": 2.513
+    },
+    {
+      "seq": 30,
+      "base": [
+        "lingling.privacy"
+      ],
+      "cards": {
+        "A": "settings.models",
+        "B": "lingling.rag",
+        "C": "lingling.privacy",
+        "D": "lingling.options",
+        "E": "workshop.ai",
+        "F": "manual.approve"
+      },
+      "input_sha256": "a48c7f3a582c734db440b22ccad5a367c0d976343a9f95501c0bf9d9d36c59db",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.187
+    },
+    {
+      "seq": 31,
+      "base": [
+        "settings.models",
+        "workshop.quickstart",
+        "manual.roles"
+      ],
+      "cards": {
+        "A": "manual.roles",
+        "B": "settings.models",
+        "C": "workshop.quickstart",
+        "D": "tingyu.start",
+        "E": "manual.download",
+        "F": "hall.tour"
+      },
+      "input_sha256": "13463c2c38bb7e02fb8ff6c3501edf81901bf0486f397ba7c7fe41bc15ca3aa8",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"先打开「祈年殿案例」比对照片，再到「听雨书院」试排预算和工期，最后进「3D 展厅」揭开听雨轩屋顶。这三个内置体验都不需要模型密钥。用自己的照片做 AI 观察时才需要可用的视觉服务。\"\r\n} [end of text]",
+      "time": 2.484
+    },
+    {
+      "seq": 32,
+      "base": [
+        "manual.blender"
+      ],
+      "cards": {
+        "A": "manual.blender",
+        "B": "hall.tour",
+        "C": "hall.export",
+        "D": "workshop.quickstart",
+        "E": "desk.model",
+        "F": "manual.download"
+      },
+      "input_sha256": "6ba388bda8a0048fc77fe8e6da11c60bd8a32ac6cfa982485f19ad9120685681",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.309
+    },
+    {
+      "seq": 33,
+      "base": [
+        "case.qinian"
+      ],
+      "cards": {
+        "A": "manual.blender",
+        "B": "desk.timeline",
+        "C": "workshop.intro",
+        "D": "workshop.scenes",
+        "E": "workshop.quickstart",
+        "F": "case.qinian"
+      },
+      "input_sha256": "74f705d52c8cd74c8f655fb4612951a0efa85d94b19ce22ee504ba00a05e06f7",
+      "raw": "{\r\n  \"choice\": \"F\",\r\n  \"quote\": \"两张公开照片拍于不同年份，远景做过受控遮挡。案例没有已确认的修复图或同源三维模型。\"\r\n} [end of text]",
+      "time": 2.765
+    },
+    {
+      "seq": 34,
+      "base": [
+        "manual.approve",
+        "manual.token"
+      ],
+      "cards": {
+        "A": "manual.grant",
+        "B": "manual.pair",
+        "C": "manual.approve",
+        "D": "manual.token",
+        "E": "manual.connect",
+        "F": "manual.revoke"
+      },
+      "input_sha256": "7b9c7b19c7ae39f790a93442d530e02fb3d66890e0bbcdb55888d72514200ed9",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"协作中心的视觉会勘和本机 Codex 建模规划工单需本人逐单审批。\"\r\n} [end of text]",
+      "time": 2.893
+    },
+    {
+      "seq": 35,
+      "base": [
+        "manual.pu",
+        "hall.dougong",
+        "manual.dou"
+      ],
+      "cards": {
+        "A": "manual.dou",
+        "B": "manual.ni",
+        "C": "manual.rafter",
+        "D": "manual.hua",
+        "E": "hall.dougong",
+        "F": "manual.pu"
+      },
+      "input_sha256": "6fb0aecdc3684938dbfe479e5b5a6bb909805194ef14278a7fd18cf31dd2186c",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"椽与飞椽\"\r\n} [end of text]",
+      "time": 2.931
+    },
+    {
+      "seq": 36,
+      "base": [
+        "manual.draft"
+      ],
+      "cards": {
+        "A": "manual.revoke",
+        "B": "manual.grant",
+        "C": "manual.draft",
+        "D": "manual.carry",
+        "E": "hall.export",
+        "F": "manual.field_sheet"
+      },
+      "input_sha256": "1f6e85e21b8c27080ad79ef7ffc254c8a378207854b115a02446849609a98b7b",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"只编辑尚未执行的草稿。外部助手应先取最新工单，带回原更新时间并只提交指定字段。版本冲突时先重读。本人编辑会收回原授权对草稿的修改权。\"\r\n} [end of text]",
+      "time": 3.056
+    },
+    {
+      "seq": 37,
+      "base": [
+        "manual.export",
+        "archive.report"
+      ],
+      "cards": {
+        "A": "manual.field_sheet",
+        "B": "archive.report",
+        "C": "manual.guide",
+        "D": "desk.scope",
+        "E": "manual.export",
+        "F": "desk.preview"
+      },
+      "input_sha256": "5c95f5e022632c83bbc4bdded0326df79035b679194512de18ce3305362a0f08",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"打开会勘报告，选择「打印 / 另存为 PDF」可查看原图、选区、版本与复核栏。用「导出 Markdown」保留文字记录，机器处理可选「导出报告 JSON」。\"\r\n} [end of text]",
+      "time": 3.012
+    },
+    {
+      "seq": 38,
+      "base": [
+        "manual.base"
+      ],
+      "cards": {
+        "A": "manual.base",
+        "B": "hall.layers",
+        "C": "hall.columns",
+        "D": "hall.courtyard",
+        "E": "hall.dougong",
+        "F": "hall.tour"
+      },
+      "input_sha256": "d7d72c9071a5ffedd465d94b2c501b4cea19c593a4a9d0f17fe9279056cf3698",
+      "raw": "{\r\n  \"choice\": \"A\",\r\n  \"quote\": \"柱础处在柱脚下。近拍可记录接触边界、缺角和表面颜色，另用全景交代柱列位置，不能以水迹推断内部状况。\"\r\n} [end of text]",
+      "time": 3.506
+    },
+    {
+      "seq": 39,
+      "base": [
+        "manual.fold",
+        "desk.effect"
+      ],
+      "cards": {
+        "A": "hall.layers",
+        "B": "desk.effect",
+        "C": "workshop.quickstart",
+        "D": "hall.roof",
+        "E": "manual.fold",
+        "F": "manual.scale"
+      },
+      "input_sha256": "c8f7f02989c43c3608233476fe0c14a83dad620c57f1dd0ae7ef9f1b3866fda0",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"举折用各段屋架高差组织屋面坡度。正面照片受透视影响，仅凭弯曲的檐线不能反推完整的举折尺寸。\"\r\n} [end of text]",
+      "time": 3.163
+    },
+    {
+      "seq": 40,
+      "base": [
+        "manual.ling"
+      ],
+      "cards": {
+        "A": "hall.dougong",
+        "B": "manual.hua",
+        "C": "manual.rafter",
+        "D": "manual.ni",
+        "E": "manual.ling",
+        "F": "manual.lan"
+      },
+      "input_sha256": "9646d9ad4bd06a83c00097f131e0788b7a6d5730b0c4b15533f6ed827a6f1e13",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"观察出跳最外端沿檐面横向设置的栱，可与令栱图样对照。拍摄斜侧面有助于确认它与里层的前后关系。\"\r\n} [end of text]",
+      "time": 3.117
+    },
+    {
+      "seq": 41,
+      "base": [
+        "manual.crop_read"
+      ],
+      "cards": {
+        "A": "manual.quality",
+        "B": "manual.capture_quality",
+        "C": "archive.report",
+        "D": "manual.field_sheet",
+        "E": "manual.crop_read",
+        "F": "manual.version"
+      },
+      "input_sha256": "7edd5c5d4897645151b932513937fe1fd36515590bd801a2988b1121221af2d2",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"只有明确启用并校验通过的本机服务才提供「本机局部盲读」。它只看刚检查的选区预览，收不到整图、旧判断或备注。描述与推测仍需另证，切换选区即清除，不会写入正式报告或自动转到云端。\"\r\n} [end of text]",
+      "time": 3.261
+    },
+    {
+      "seq": 42,
+      "base": [
+        "manual.cai",
+        "hall.dougong"
+      ],
+      "cards": {
+        "A": "manual.hua",
+        "B": "tingyu.action.timber_replace",
+        "C": "hall.dougong",
+        "D": "manual.cai",
+        "E": "manual.scale",
+        "F": "manual.juan"
+      },
+      "input_sha256": "81090b2b813acf12a8d9c2238f37eee87a96611886d505e5d3e4263b04e9596c",
+      "raw": "{\r\n  \"choice\": \"D\",\r\n  \"quote\": \"宋式大木用「材」协调不同构件的尺寸，「分」用于细分比例。看到斗拱轮廓不能直接换算出实物的米数。\"\r\n} [end of text]",
+      "time": 3.052
+    },
+    {
+      "seq": 43,
+      "base": [],
+      "cards": {
+        "A": "lingling.roam",
+        "B": "hall.export",
+        "C": "hall.tour",
+        "D": "workshop.scenes",
+        "E": "workshop.quickstart",
+        "F": "hall.layers"
+      },
+      "input_sha256": "0a15344d54067307be3a8fa58e7a82513422536456946fe820895698636365a7",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.892
+    },
+    {
+      "seq": 44,
+      "base": [
+        "manual.dispatch",
+        "lingling.help"
+      ],
+      "cards": {
+        "A": "manual.advice",
+        "B": "lingling.help",
+        "C": "manual.pause",
+        "D": "tingyu.start",
+        "E": "manual.assign",
+        "F": "manual.dispatch"
+      },
+      "input_sha256": "36aa94b211992aeb36ccc3d1a8f8598d3115a8e4c9808afd7757bd3fd27e5820",
+      "raw": "{ \"choice\": \"F\", \"quote\": \"点顶栏「调用 Agent」（手机先点「更多」），或明确说出想办的任务。灵灵会打开核对窗口，先检查照片、选区、执行方和参数，再决定是否保存。单纯询问步骤不会创建任务。\" } [end of text]",
+      "time": 3.165
+    },
+    {
+      "seq": 45,
+      "base": [
+        "manual.scale"
+      ],
+      "cards": {
+        "A": "manual.pixel",
+        "B": "manual.base",
+        "C": "manual.roles",
+        "D": "manual.bays",
+        "E": "manual.scale",
+        "F": "workshop.intro"
+      },
+      "input_sha256": "f198f33dc66b74370f2cf88fa12449c034b6f7e01ac12b0da84d0241565652f0",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"记录测量方法、单位和精度。参照物与目标不在同一平面时存在透视差，应注明限制并将尺寸留待实测。\"\r\n} [end of text]",
+      "time": 2.919
+    },
+    {
+      "seq": 46,
+      "base": [
+        "hall.export"
+      ],
+      "cards": {
+        "A": "lingling.options",
+        "B": "hall.layers",
+        "C": "manual.scale",
+        "D": "hall.export",
+        "E": "workshop.quickstart",
+        "F": "manual.field_sheet"
+      },
+      "input_sha256": "2397d5f0346794ca7a5eb5338b30edbd08c1ef0e1524f9c543904e571fe3fd43",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.796
+    },
+    {
+      "seq": 47,
+      "base": [
+        "manual.pair"
+      ],
+      "cards": {
+        "A": "workshop.stack",
+        "B": "manual.token",
+        "C": "manual.port",
+        "D": "workshop.client",
+        "E": "manual.connect",
+        "F": "manual.pair"
+      },
+      "input_sha256": "039ab51b15245810f90d48fd3ac4f6cda01a4c339f396c452b8a2d3e0b3f0619",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"重启后重新配对，不能混用令牌。\"\r\n} [end of text]",
+      "time": 2.76
+    },
+    {
+      "seq": 48,
+      "base": [
+        "tingyu.compare"
+      ],
+      "cards": {
+        "A": "workshop.scenes",
+        "B": "tingyu.action.timber_replace",
+        "C": "tingyu.compare",
+        "D": "tingyu.action.timber_repair",
+        "E": "tingyu.action.roof",
+        "F": "tingyu.start"
+      },
+      "input_sha256": "1c4012993192212b36ed71e74c7de5e89a6bb636b1c397f49eea6f7b50199b4f",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"保留优先先做防护和调查，争取保留修补。节用优先把屋面处理提前，调查后再考虑局部替换。两种木构件行动互斥。调查前后续方案显示「待确认」，实际调查后再核对范围、费用及工期。\"\r\n} [end of text]",
+      "time": 3.14
+    },
+    {
+      "seq": 49,
+      "base": [
+        "desk.retake"
+      ],
+      "cards": {
+        "A": "manual.prior",
+        "B": "tingyu.action.wall",
+        "C": "manual.scale",
+        "D": "manual.capture_quality",
+        "E": "desk.retake",
+        "F": "workshop.intro"
+      },
+      "input_sha256": "9ce51945416b4625594554a118ee467f79741b91337fd2aec82462121db67962",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"补拍同一部位｜在需要核实的意见上发起补拍，在新图上重新框选同一部位。先对照相邻构件确认位置，再比较两次裁剪。新版本会保留旧判断和证据，遮挡或模糊仍在时应保留不确定结论。\"\r\n} [end of text]",
+      "time": 3.07
+    },
+    {
+      "seq": 50,
+      "base": [
+        "tingyu.start"
+      ],
+      "cards": {
+        "A": "tingyu.rain",
+        "B": "tingyu.action.timber_replace",
+        "C": "workshop.quickstart",
+        "D": "tingyu.start",
+        "E": "tingyu.action.timber_repair",
+        "F": "tingyu.action.survey"
+      },
+      "input_sha256": "c1478cf9224d1dc060e681e0fa0655a5f5ee3f26afd8acf873b699582140cd25",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"木构件保留修补的基础费用为65000元，耗时10天。需先完成局部调查。需先完成临时防护或屋面处理。以上是教学参数，请在执行前核对本局的确认窗口。\"\r\n} [end of text]",
+      "time": 3.002
+    },
+    {
+      "seq": 51,
+      "base": [
+        "hall.roof",
+        "manual.ridge",
+        "hall.layers"
+      ],
+      "cards": {
+        "A": "hall.roof",
+        "B": "manual.fold",
+        "C": "manual.ridge",
+        "D": "manual.chi",
+        "E": "manual.beast",
+        "F": "hall.layers"
+      },
+      "input_sha256": "97138543655bf8f65de025694854ab4d3206554bfda98010d0831b1b20711be8",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.688
+    },
+    {
+      "seq": 52,
+      "base": [
+        "workshop.scenes"
+      ],
+      "cards": {
+        "A": "hall.tour",
+        "B": "workshop.scenes",
+        "C": "tingyu.start",
+        "D": "workshop.quickstart",
+        "E": "case.qinian",
+        "F": "workshop.intro"
+      },
+      "input_sha256": "ba5c6e40859b98b770b2d7937ba25f4345269ba98e9b7276b73445988d874746",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.688
+    },
+    {
+      "seq": 53,
+      "base": [
+        "manual.pu",
+        "hall.dougong",
+        "manual.dou"
+      ],
+      "cards": {
+        "A": "manual.beam",
+        "B": "manual.dou",
+        "C": "manual.base",
+        "D": "manual.lan",
+        "E": "manual.pu",
+        "F": "hall.dougong"
+      },
+      "input_sha256": "23a31fd7c0bc33bca469ec86fd335ed94a4df4c6119781c3b02b62dfc87829b9",
+      "raw": "{\r\n  \"choice\": \"F\",\r\n  \"quote\": \"斗拱位于柱头或额枋上。斗像小木座，栱像横托臂，一起承托出檐，把上部荷载传给柱子。在听雨轩点「独看斗拱」，或在「定位构件」里选「斗拱」，可近看层层交搭的位置。\"\r\n} [end of text]",
+      "time": 3.1
+    },
+    {
+      "seq": 54,
+      "base": [
+        "principle.k-9",
+        "principle.k-16",
+        "principle.k-12"
+      ],
+      "cards": {
+        "A": "manual.reuse",
+        "B": "principle.k-16",
+        "C": "principle.k-9",
+        "D": "principle.k-12",
+        "E": "manual.move",
+        "F": "manual.layers"
+      },
+      "input_sha256": "25919bd196e0c3ef47342a401cf0f99d2a1d2ca04820c88cd4deb04197381237",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.662
+    },
+    {
+      "seq": 55,
+      "base": [
+        "tingyu.action.timber_replace",
+        "tingyu.acceptance",
+        "tingyu.compare"
+      ],
+      "cards": {
+        "A": "tingyu.action.timber_replace",
+        "B": "tingyu.compare",
+        "C": "tingyu.acceptance",
+        "D": "tingyu.action.survey",
+        "E": "workshop.scenes",
+        "F": "tingyu.action.timber_repair"
+      },
+      "input_sha256": "06f8aaa8275c3bab20beaafb871f3ab9aea8a6308674cb46fa61cf0657e5fc66",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.687
+    },
+    {
+      "seq": 56,
+      "base": [
+        "desk.crop"
+      ],
+      "cards": {
+        "A": "manual.cai",
+        "B": "lingling.help",
+        "C": "workshop.intro",
+        "D": "manual.assign",
+        "E": "manual.advice",
+        "F": "desk.crop"
+      },
+      "input_sha256": "0197cb3bcd2fa813e9b9a61f51202151bb98ffc8ebc1822f9c590128da0f0826",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"在协作工作台点「新建任务」，选照片或已保存的选区，任务类型选「修缮建议」，核对分派给「档案复核」，指定斗拱、柱身等对应构件。写明范围及起草要求，先保存草稿，核对后运行。打开任务查看建议，结果仍须人工复核，不能直接用于工程。\"\r\n} [end of text]",
+      "time": 3.239
+    },
+    {
+      "seq": 57,
+      "base": [
+        "manual.scope"
+      ],
+      "cards": {
+        "A": "manual.scope",
+        "B": "desk.upload",
+        "C": "workshop.quickstart",
+        "D": "manual.crop_read",
+        "E": "archive.report",
+        "F": "manual.prior"
+      },
+      "input_sha256": "649ff425a012aa5d48d9be3b93f3cc28c1ee3097c834d56e30af826af74ef6a7",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"只做全图预览或观察还不会立卷，需先确认局部框选。\"\r\n} [end of text]",
+      "time": 2.879
+    },
+    {
+      "seq": 58,
+      "base": [
+        "hall.tour"
+      ],
+      "cards": {
+        "A": "hall.courtyard",
+        "B": "hall.roof",
+        "C": "hall.tour",
+        "D": "lingling.help",
+        "E": "lingling.roam",
+        "F": "manual.scale"
+      },
+      "input_sha256": "89b5b52155ac897a7bc81a83925d12fbb509dbd25c24ce0552927cf2efe65706",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"模型精度可选轻量、标准、高清或 Blender 精修。窄屏先展开「版本与精度」。\"\r\n} [end of text]",
+      "time": 2.887
+    },
+    {
+      "seq": 59,
+      "base": [
+        "workshop.stack",
+        "manual.advice",
+        "manual.draft"
+      ],
+      "cards": {
+        "A": "manual.advice",
+        "B": "workshop.stack",
+        "C": "manual.approve",
+        "D": "manual.connect",
+        "E": "manual.draft",
+        "F": "manual.revoke"
+      },
+      "input_sha256": "8d27ad43c21fe543e18907b81192899ec68bfb6c66255c0da97040dd0f91b031",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.801
+    },
+    {
+      "seq": 60,
+      "base": [
+        "hall.tour"
+      ],
+      "cards": {
+        "A": "workshop.scenes",
+        "B": "manual.version",
+        "C": "hall.eaves",
+        "D": "hall.tour",
+        "E": "hall.courtyard",
+        "F": "hall.layers"
+      },
+      "input_sha256": "67ff50c2da9fe7e063c2e0e1c9c63c81383288484898792c405e43320584e57d",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.745
+    },
+    {
+      "seq": 61,
+      "base": [
+        "tingyu.start",
+        "tingyu.acceptance"
+      ],
+      "cards": {
+        "A": "workshop.scenes",
+        "B": "workshop.ai",
+        "C": "tingyu.start",
+        "D": "tingyu.rain",
+        "E": "workshop.quickstart",
+        "F": "tingyu.acceptance"
+      },
+      "input_sha256": "434653957ebfbab99ca159e138b17d11a1b825ec62b4cb33f3611370cb76c71b",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.748
+    },
+    {
+      "seq": 62,
+      "base": [
+        "manual.pixel",
+        "manual.pu",
+        "manual.dou"
+      ],
+      "cards": {
+        "A": "manual.pu",
+        "B": "manual.dou",
+        "C": "desk.crop",
+        "D": "lingling.options",
+        "E": "hall.roof",
+        "F": "manual.pixel"
+      },
+      "input_sha256": "ad49f252243e1b9fa9159e60015a2296088efbd5e5305c5bbae9ecb03ae90602",
+      "raw": "{\r\n  \"choice\": \"F\",\r\n  \"quote\": \"像素框依次记录左、上、右、下边界。按照片显示方向核对裁剪，同一构件在补图里仍需独立框选。\"\r\n} [end of text]",
+      "time": 2.919
+    },
+    {
+      "seq": 63,
+      "base": [
+        "hall.joinery"
+      ],
+      "cards": {
+        "A": "desk.upload",
+        "B": "hall.joinery",
+        "C": "manual.pu",
+        "D": "manual.juan",
+        "E": "manual.base",
+        "F": "tingyu.action.timber_replace"
+      },
+      "input_sha256": "3134a278852c9f6f5eda23611f4d25f86e4b6f728ad5d02cbbb5b3a3a51d1f8b",
+      "raw": "{\r\n  \"choice\": \"D\",\r\n  \"quote\": \"卷杀是对构件端部等处作分段削收的处理。端部收窄可能是原设计，记录时宜和相邻同类构件对照。\"\r\n} [end of text]",
+      "time": 3.931
+    },
+    {
+      "seq": 64,
+      "base": [],
+      "cards": {
+        "A": "manual.connect",
+        "B": "lingling.help",
+        "C": "manual.draft",
+        "D": "manual.takeover",
+        "E": "manual.mcp",
+        "F": "manual.advice"
+      },
+      "input_sha256": "fef0b918fab9a1217e3107fa161dc7e684fc66eb4ae3c2213288aaedf3e1c1d1",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.849
+    },
+    {
+      "seq": 65,
+      "base": [
+        "manual.pause"
+      ],
+      "cards": {
+        "A": "manual.revoke",
+        "B": "manual.approve",
+        "C": "manual.pair",
+        "D": "manual.connect",
+        "E": "lingling.options",
+        "F": "manual.pause"
+      },
+      "input_sha256": "9a361eecd57aaafd4dddd0933a39098fb3d29cf2d3a458c897da74909ac42913",
+      "raw": "{ \"choice\": \"A\", \"quote\": \"暂停后恢复会从当前工单重新执行，先核对执行记录、费用和输入。\" } [end of text]",
+      "time": 2.953
+    },
+    {
+      "seq": 66,
+      "base": [
+        "manual.tiles"
+      ],
+      "cards": {
+        "A": "hall.roof",
+        "B": "hall.eaves",
+        "C": "manual.beast",
+        "D": "manual.tiles",
+        "E": "manual.beam",
+        "F": "hall.joinery"
+      },
+      "input_sha256": "90649162b8e3643a314cf630fd61867ae9ee4ff254144b8d174f26fc0b1d8346",
+      "raw": "{\r\n  \"choice\": \"D\",\r\n  \"quote\": \"板瓦形成排水的凹面，筒瓦常覆盖相邻瓦列的接缝。顺坡拍摄有助于区分瓦垄和阴影。\"\r\n} [end of text]",
+      "time": 3.105
+    },
+    {
+      "seq": 67,
+      "base": [
+        "manual.carry"
+      ],
+      "cards": {
+        "A": "desk.timeline",
+        "B": "workshop.intro",
+        "C": "desk.retake",
+        "D": "manual.carry",
+        "E": "manual.mcp",
+        "F": "manual.field_sheet"
+      },
+      "input_sha256": "42489b5a956fcf7c43f50a70c2518bda32f43b07c8d4279a9656c636264e121c",
+      "raw": "{\r\n  \"choice\": \"D\",\r\n  \"quote\": \"沿用意见的照片｜定向补拍只更新指定意见。其余意见沿用上次实际复核的版本和裁剪，不能把本轮新图当成它们的证据。\"\r\n} [end of text]",
+      "time": 2.869
+    },
+    {
+      "seq": 68,
+      "base": [
+        "manual.pu"
+      ],
+      "cards": {
+        "A": "manual.beam",
+        "B": "manual.rail",
+        "C": "manual.base",
+        "D": "manual.dou",
+        "E": "manual.bays",
+        "F": "manual.pu"
+      },
+      "input_sha256": "6e656135b65006b83c087cead08efd817105d78da5d2e15978b6a29da7231755",
+      "raw": "{\r\n  \"choice\": \"F\",\r\n  \"quote\": \"宋式铺作可按所在位置区分。先沿柱网找柱头，再辨认两柱之间的补间铺作和角部的转角铺作。\"\r\n} [end of text]",
+      "time": 2.941
+    },
+    {
+      "seq": 69,
+      "base": [
+        "principle.k-9",
+        "principle.k-16"
+      ],
+      "cards": {
+        "A": "manual.layers",
+        "B": "manual.reuse",
+        "C": "principle.k-16",
+        "D": "principle.k-12",
+        "E": "principle.k-9",
+        "F": "manual.export"
+      },
+      "input_sha256": "8b12312e1cb18b2bba08fa4691a6dcd05667efa1c0e17527107277078e80f236",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"保护过程需要记录｜《威尼斯宪章》第16条要求以分析、照片和图示等记录保护及修复工作。教学释义。\"\r\n} [end of text]",
+      "time": 2.893
+    },
+    {
+      "seq": 70,
+      "base": [
+        "tingyu.start"
+      ],
+      "cards": {
+        "A": "tingyu.start",
+        "B": "tingyu.action.protect",
+        "C": "workshop.scenes",
+        "D": "tingyu.rain",
+        "E": "workshop.quickstart",
+        "F": "workshop.ai"
+      },
+      "input_sha256": "acbd309782307d43b6f0bf0780b369746199b7d375b5a25b68f5e1f48b926680",
+      "raw": "{\r\n  \"choice\": \"A\",\r\n  \"quote\": \"听雨书院的初始教学预算为 200000 元，工期 30 天。查看方案不会扣费，确认执行才结算。进入书院问「当前进度」可核对这一局的实际余额和天数。\"\r\n} [end of text]",
+      "time": 3.073
+    },
+    {
+      "seq": 71,
+      "base": [
+        "desk.upload"
+      ],
+      "cards": {
+        "A": "lingling.roam",
+        "B": "desk.effect",
+        "C": "desk.upload",
+        "D": "manual.scale",
+        "E": "manual.import",
+        "F": "manual.quality"
+      },
+      "input_sha256": "d788a34cd3b591534e01023f66c3652eb1a2d9ad21d0e8caf1771fbe0ed01184",
+      "raw": "{ \"choice\": \"C\", \"quote\": \"单张不超过 10 MiB 和 2400 万像素。先看原图，点「开始观察」后才把照片发给已配置的视觉服务。观察时请区分可见细节、值得放大的位置和看不清的部分。\" } [end of text]",
+      "time": 3.065
+    },
+    {
+      "seq": 72,
+      "base": [
+        "tingyu.action.protect"
+      ],
+      "cards": {
+        "A": "tingyu.start",
+        "B": "tingyu.rain",
+        "C": "tingyu.action.wall",
+        "D": "tingyu.action.timber_repair",
+        "E": "tingyu.action.timber_replace",
+        "F": "tingyu.action.protect"
+      },
+      "input_sha256": "cb3e4523fca805d964d5f3a891f209459b2f92d0328b900bc8bbf2fb1d95cb49",
+      "raw": "{ \"choice\": \"F\", \"quote\": \"临时防护的基础费用为10000元，耗时1天。\" } [end of text]",
+      "time": 2.969
+    },
+    {
+      "seq": 73,
+      "base": [
+        "manual.uncertain"
+      ],
+      "cards": {
+        "A": "manual.carry",
+        "B": "manual.prior",
+        "C": "desk.timeline",
+        "D": "manual.orientation",
+        "E": "manual.uncertain",
+        "F": "desk.retake"
+      },
+      "input_sha256": "71b87e7bab76771592c1bc4e151a100cbe6352f712aad7c2a41a6752eeda3e62",
+      "raw": "{\r\n  \"choice\": \"B\",\r\n  \"quote\": \"比较照片时交代日期和机位差异，无法对应的部位注明不确定。\"\r\n} [end of text]",
+      "time": 2.902
+    },
+    {
+      "seq": 74,
+      "base": [
+        "manual.import"
+      ],
+      "cards": {
+        "A": "manual.import",
+        "B": "manual.field_sheet",
+        "C": "workshop.client",
+        "D": "manual.takeover",
+        "E": "workshop.intro",
+        "F": "desk.model"
+      },
+      "input_sha256": "94c343ded99579d63f47d0b8be4c4d8e9ce2430921dc319a453f887603231c32",
+      "raw": "{\r\n  \"choice\": \"A\",\r\n  \"quote\": \"导入文件须为自包含 GLB，大小不超过 24 MiB。优化时引用源版本建新任务，并保留原件。外链资源不能随模型自动加载。\"\r\n} [end of text]",
+      "time": 2.926
+    },
+    {
+      "seq": 75,
+      "base": [
+        "manual.reuse"
+      ],
+      "cards": {
+        "A": "archive.report",
+        "B": "manual.guide",
+        "C": "workshop.ai",
+        "D": "desk.timeline",
+        "E": "manual.reuse",
+        "F": "manual.addition"
+      },
+      "input_sha256": "565892ac6f4256795145a31eb1b7ddf830de390ad828929c676a190f8e6cbfea",
+      "raw": "{\r\n  \"choice\": \"F\",\r\n  \"quote\": \"第 13 条关注增建对有价值部分、整体构图和周边关系的影响。单张局部图不足以评估这些关系。\"\r\n} [end of text]",
+      "time": 2.919
+    },
+    {
+      "seq": 76,
+      "base": [
+        "principle.k-12",
+        "principle.k-9",
+        "principle.k-16"
+      ],
+      "cards": {
+        "A": "principle.k-16",
+        "B": "settings.scenery",
+        "C": "manual.reuse",
+        "D": "manual.addition",
+        "E": "principle.k-9",
+        "F": "principle.k-12"
+      },
+      "input_sha256": "5434516d6438ff74f4a908d84e4c2f20b9573b693d3911152e3af0b3cba34742",
+      "raw": "{ \"choice\": \"F\", \"quote\": \"补配应尊重整体并可辨识\" } [end of text]",
+      "time": 2.792
+    },
+    {
+      "seq": 77,
+      "base": [],
+      "cards": {
+        "A": "settings.scenery",
+        "B": "desk.effect",
+        "C": "hall.joinery",
+        "D": "case.qinian",
+        "E": "manual.base",
+        "F": "manual.bays"
+      },
+      "input_sha256": "8e9fedf4d9b3e80f781bc73f4c0db2475bcc87b73729cc46ae491a02230b2f34",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.793
+    },
+    {
+      "seq": 78,
+      "base": [],
+      "cards": {
+        "A": "manual.tileend",
+        "B": "manual.water",
+        "C": "manual.tiles",
+        "D": "manual.base",
+        "E": "hall.columns",
+        "F": "lingling.privacy"
+      },
+      "input_sha256": "8e53fbc8257dc73f66d8c79440d2e8cb6befff2ba51bab367e5e9e40bd069f02",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.56
+    },
+    {
+      "seq": 79,
+      "base": [
+        "tingyu.start",
+        "tingyu.action.roof"
+      ],
+      "cards": {
+        "A": "tingyu.action.wall",
+        "B": "tingyu.rain",
+        "C": "tingyu.action.timber_repair",
+        "D": "hall.tour",
+        "E": "tingyu.action.roof",
+        "F": "tingyu.start"
+      },
+      "input_sha256": "3ee2175cc6cef81c526a3b3d4dec62e6ac0da22f6a6e7be37ac2bd37cb2ebe3c",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"屋面处理｜听雨书院里，「屋面处理」的基础费用为 55000 元，耗时 6 天。以上是教学参数，请在执行前核对本局的确认窗口。\"\r\n} [end of text]",
+      "time": 2.944
+    },
+    {
+      "seq": 80,
+      "base": [
+        "manual.ang",
+        "manual.pu",
+        "hall.dougong"
+      ],
+      "cards": {
+        "A": "manual.pu",
+        "B": "manual.ang",
+        "C": "workshop.ai",
+        "D": "hall.dougong",
+        "E": "manual.prior",
+        "F": "manual.hua"
+      },
+      "input_sha256": "26ab914c0a8d80d1d8c9ef565440208550845e2546aa2f68c241d4b5faf1a4c2",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.654
+    },
+    {
+      "seq": 81,
+      "base": [
+        "manual.beast"
+      ],
+      "cards": {
+        "A": "manual.grant",
+        "B": "manual.addition",
+        "C": "manual.beast",
+        "D": "lingling.roam",
+        "E": "manual.corner",
+        "F": "manual.fold"
+      },
+      "input_sha256": "b0e0528995596e879f18a00894986fb6630242c4ace140ef62418e0dfe35aa03",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.548
+    },
+    {
+      "seq": 82,
+      "base": [
+        "hall.export"
+      ],
+      "cards": {
+        "A": "hall.export",
+        "B": "workshop.quickstart",
+        "C": "manual.import",
+        "D": "hall.tour",
+        "E": "manual.download",
+        "F": "manual.export"
+      },
+      "input_sha256": "6b65c1c05ba9622188e7780d9781283e9d7ae2ed0c20e72517bffd7d39d908fd",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.655
+    },
+    {
+      "seq": 83,
+      "base": [
+        "tingyu.action.wall",
+        "tingyu.rain",
+        "hall.layers"
+      ],
+      "cards": {
+        "A": "tingyu.start",
+        "B": "tingyu.action.wall",
+        "C": "hall.layers",
+        "D": "tingyu.action.roof",
+        "E": "tingyu.rain",
+        "F": "tingyu.action.timber_repair"
+      },
+      "input_sha256": "5ef9918c40b544e224f6da4b674d0e219b1db00cdb2bad84c199bdb0ede01467",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.603
+    },
+    {
+      "seq": 84,
+      "base": [
+        "settings.weather"
+      ],
+      "cards": {
+        "A": "hall.tour",
+        "B": "workshop.scenes",
+        "C": "lingling.privacy",
+        "D": "principle.k-16",
+        "E": "tingyu.rain",
+        "F": "settings.weather"
+      },
+      "input_sha256": "b89ddece770db8da8712a78d4392a133b0bddb5b5a31fe46a0a01f0ff2cc3c42",
+      "raw": "{\r\n  \"choice\": \"F\",\r\n  \"quote\": \"在「设置 → 界面意境」选天气，展开「高级设置」调帧率。天气默认每秒 60 帧，可选 30、60、90、120、144 帧或跟随屏幕。上限不代表设备一定能达到。若只能看见静帧，检查动态背景、低性能模式和系统减少动态设置。\"\r\n} [end of text]",
+      "time": 3.122
+    },
+    {
+      "seq": 85,
+      "base": [
+        "manual.beast"
+      ],
+      "cards": {
+        "A": "settings.scenery",
+        "B": "manual.mcp",
+        "C": "lingling.roam",
+        "D": "manual.tiles",
+        "E": "manual.beast",
+        "F": "hall.tour"
+      },
+      "input_sha256": "314f0539456c21944f8d2429824cb92101d3dd1e465c83c6d766143126b91379",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"脊兽辨认｜屋脊上可见多种兽形装饰。先标明所在屋脊、朝向及可见数量，遮挡部分留空，不能凭单张照片推定建筑等级。\"\r\n} [end of text]",
+      "time": 3.035
+    },
+    {
+      "seq": 86,
+      "base": [
+        "manual.version",
+        "manual.quality",
+        "workshop.quickstart"
+      ],
+      "cards": {
+        "A": "workshop.quickstart",
+        "B": "manual.roles",
+        "C": "manual.version",
+        "D": "workshop.intro",
+        "E": "lingling.roam",
+        "F": "manual.quality"
+      },
+      "input_sha256": "8bdb2b3f33671d098d1b3fe81e5eefe3edf145479afbd3f37509590fca042f30",
+      "raw": "{\r\n  \"choice\": \"C\",\r\n  \"quote\": \"采用或拒绝由本人决定，质检通过不表示符合历史原貌。\"\r\n} [end of text]",
+      "time": 2.946
+    },
+    {
+      "seq": 87,
+      "base": [
+        "desk.upload"
+      ],
+      "cards": {
+        "A": "desk.effect",
+        "B": "manual.capture_quality",
+        "C": "manual.crop_read",
+        "D": "tingyu.compare",
+        "E": "manual.approve",
+        "F": "desk.upload"
+      },
+      "input_sha256": "9eea4379c3ff11f164cb31647215d775c6f3266ef9a246d7d1fff2037dfe1d20",
+      "raw": "{\r\n  \"choice\": \"F\",\r\n  \"quote\": \"在「照片会勘」选择或拖入 JPG、PNG 或静态 WebP，单张不超过 10 MiB 和 2400 万像素。先看原图，点「开始观察」后才把照片发给已配置的视觉服务。观察时请区分可见细节、值得放大的位置和看不清的部分。\"\r\n} [end of text]",
+      "time": 3.265
+    },
+    {
+      "seq": 88,
+      "base": [
+        "desk.model"
+      ],
+      "cards": {
+        "A": "desk.model",
+        "B": "desk.scope",
+        "C": "manual.roles",
+        "D": "hall.export",
+        "E": "manual.approve",
+        "F": "desk.preview"
+      },
+      "input_sha256": "fa547343f5c8503d408e97fbb59562a848ee7c16ead977f128dd5286f72a0049",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.767
+    },
+    {
+      "seq": 89,
+      "base": [
+        "manual.token"
+      ],
+      "cards": {
+        "A": "manual.connect",
+        "B": "manual.revoke",
+        "C": "manual.approve",
+        "D": "manual.token",
+        "E": "manual.grant",
+        "F": "manual.guide"
+      },
+      "input_sha256": "fb4d579edd6d74a9fcea2764d75d967deb0e6e2326f5eca3d8174ae3d10fe8a9",
+      "raw": "{\r\n  \"choice\": \"F\",\r\n  \"quote\": \"按最少权限与有效期签发，核对照片编号后将令牌填入可信客户端的安全设置，不要发到对话中。已有授权需单独管理。\"\r\n} [end of text]",
+      "time": 3.022
+    },
+    {
+      "seq": 90,
+      "base": [
+        "hall.roof"
+      ],
+      "cards": {
+        "A": "manual.uncertain",
+        "B": "manual.fold",
+        "C": "workshop.ai",
+        "D": "settings.scenery",
+        "E": "manual.beast",
+        "F": "hall.roof"
+      },
+      "input_sha256": "ac400cdad9ccceec619f0e1412188076e408accf1e3426f0c78af839e3580537",
+      "raw": "{\r\n  \"choice\": \"F\",\r\n  \"quote\": \"在听雨轩的「定位构件」里选「正脊」，可看到两坡在最高处相接。换到「歇山屋顶」，观察上部两坡转到下部四坡的位置。看实景照片时，可以沿着屋脊找错动或缺损，转折处看瓦垄是否连续。\"\r\n} [end of text]",
+      "time": 3.237
+    },
+    {
+      "seq": 91,
+      "base": [
+        "manual.tileend",
+        "hall.eaves"
+      ],
+      "cards": {
+        "A": "workshop.scenes",
+        "B": "manual.tileend",
+        "C": "hall.eaves",
+        "D": "manual.tiles",
+        "E": "manual.beast",
+        "F": "manual.rafter"
+      },
+      "input_sha256": "395f1fa2a80f4ae0b0592cd9c809c531ab28c6c28fca0ce8d0dcbe0c27ecdf20",
+      "raw": "{\r\n  \"choice\": \"B\",\r\n  \"quote\": \"檐端可对照筒瓦端头与板瓦前端。前者常见圆形瓦当，后者常有下垂的滴水边，宜正面和斜侧面各存一图。\"\r\n} [end of text]",
+      "time": 5.027
+    },
+    {
+      "seq": 92,
+      "base": [
+        "manual.corner",
+        "hall.eaves"
+      ],
+      "cards": {
+        "A": "workshop.ai",
+        "B": "manual.corner",
+        "C": "manual.move",
+        "D": "manual.beast",
+        "E": "hall.eaves",
+        "F": "manual.revoke"
+      },
+      "input_sha256": "10fab99b119d84381ceded0da09abb654289dcd65920015eb6240971d2f65a3c",
+      "raw": "{ \"choice\": \"B\", \"quote\": \"从檐角向内查找可能的角梁，只记录看得见的轮廓。被遮挡部分的走向和连接方式需另查剖面或测绘记录。\" } [end of text]",
+      "time": 3.037
+    },
+    {
+      "seq": 93,
+      "base": [
+        "desk.upload"
+      ],
+      "cards": {
+        "A": "desk.model",
+        "B": "desk.upload",
+        "C": "manual.takeover",
+        "D": "manual.connect",
+        "E": "manual.scale",
+        "F": "workshop.intro"
+      },
+      "input_sha256": "eff4ce43c1cfb0313819ad4aec1760b71b6d6b124218ddc7eb46fd4fba7000c6",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.735
+    },
+    {
+      "seq": 94,
+      "base": [
+        "workshop.client"
+      ],
+      "cards": {
+        "A": "manual.mcp",
+        "B": "manual.grant",
+        "C": "workshop.client",
+        "D": "manual.approve",
+        "E": "workshop.stack",
+        "F": "manual.cli"
+      },
+      "input_sha256": "53322d71d1d6c9a23edc429c5616e1138f06fbe21a45676be653e758253725d5",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.818
+    },
+    {
+      "seq": 95,
+      "base": [
+        "hall.dougong"
+      ],
+      "cards": {
+        "A": "hall.courtyard",
+        "B": "workshop.scenes",
+        "C": "hall.columns",
+        "D": "hall.dougong",
+        "E": "hall.eaves",
+        "F": "hall.tour"
+      },
+      "input_sha256": "3badf6ea59fb2dbf27028713e8b230cca6aca61a7b08a0e1a0055869d039e668",
+      "raw": "{ \"choice\": \"D\", \"quote\": \"斗拱位于柱头或额枋上。斗像小木座，栱像横托臂，一起承托出檐，把上部荷载传给柱子。在听雨轩点「独看斗拱」，或在「定位构件」里选「斗拱」，可近看层层交搭的位置。\" } [end of text]",
+      "time": 3.756
+    },
+    {
+      "seq": 96,
+      "base": [
+        "desk.scope"
+      ],
+      "cards": {
+        "A": "desk.scope",
+        "B": "manual.carry",
+        "C": "manual.export",
+        "D": "manual.base",
+        "E": "hall.columns",
+        "F": "desk.timeline"
+      },
+      "input_sha256": "d9490f23e2b45138afe17c21c9e2d9328521afe3f066906d45d214ecb529232e",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.965
+    },
+    {
+      "seq": 97,
+      "base": [
+        "hall.courtyard"
+      ],
+      "cards": {
+        "A": "manual.move",
+        "B": "manual.addition",
+        "C": "manual.field_sheet",
+        "D": "lingling.roam",
+        "E": "hall.courtyard",
+        "F": "manual.setting"
+      },
+      "input_sha256": "843d3186ffb3e5b9897567b2cc2f959f82f6ae1503673a0b3bb5bbaaed288b5f",
+      "raw": "{ \"choice\": \"F\", \"quote\": \"第1、6条把周边环境纳入保护视野。近景照片之外，还应留一张能交代街巷、地形和邻近建筑的远景。\" } [end of text]",
+      "time": 2.88
+    },
+    {
+      "seq": 98,
+      "base": [
+        "manual.ang",
+        "hall.layers"
+      ],
+      "cards": {
+        "A": "manual.prior",
+        "B": "manual.short",
+        "C": "hall.layers",
+        "D": "manual.ang",
+        "E": "manual.ling",
+        "F": "manual.corner"
+      },
+      "input_sha256": "36f00aa0b19595da770da2828ccf5c436cf2d5fe926214b0a548bf5471e0e0e7",
+      "raw": "{\r\n  \"choice\": \"D\",\r\n  \"quote\": \"昂可在铺作中斜向伸出。照片常只拍到外露的昂嘴，里端与梁架如何连接要另找剖面或现场记录。\"\r\n} [end of text]",
+      "time": 2.595
+    },
+    {
+      "seq": 99,
+      "base": [
+        "manual.capture_quality"
+      ],
+      "cards": {
+        "A": "manual.quality",
+        "B": "manual.crop_read",
+        "C": "manual.layers",
+        "D": "desk.upload",
+        "E": "workshop.quickstart",
+        "F": "manual.capture_quality"
+      },
+      "input_sha256": "53922da44e0b5ed8faa29bbedca7d7544f3118a3a3adfc1f86c128aef900cd98",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.304
+    },
+    {
+      "seq": 100,
+      "base": [
+        "manual.download"
+      ],
+      "cards": {
+        "A": "manual.approve",
+        "B": "manual.download",
+        "C": "settings.models",
+        "D": "manual.mcp",
+        "E": "lingling.privacy",
+        "F": "workshop.ai"
+      },
+      "input_sha256": "59300e188640186e27a5f4ea9411e25b1f901e2a483a526de5130806e2eb513f",
+      "raw": "{ \"choice\": \"B\", \"quote\": \"按分片顺序组装并比对长度与 SHA-256\" } [end of text]",
+      "time": 2.37
+    },
+    {
+      "seq": 101,
+      "base": [
+        "manual.method"
+      ],
+      "cards": {
+        "A": "manual.record",
+        "B": "manual.color",
+        "C": "manual.short",
+        "D": "manual.method",
+        "E": "manual.base",
+        "F": "manual.halo"
+      },
+      "input_sha256": "7cba2e84308c687c2792ad2133c4135f187b74b1c0ae52216638e5dd7ce55039",
+      "raw": "{\r\n  \"choice\": \"F\",\r\n  \"quote\": \"应记录色带顺序、宽度和轮廓，并排除反光或压缩造成的假边缘。\"\r\n} [end of text]",
+      "time": 2.497
+    },
+    {
+      "seq": 102,
+      "base": [
+        "principle.k-9"
+      ],
+      "cards": {
+        "A": "principle.k-9",
+        "B": "desk.upload",
+        "C": "manual.reuse",
+        "D": "lingling.rag",
+        "E": "principle.k-12",
+        "F": "principle.k-16"
+      },
+      "input_sha256": "e53a4a2f1c2d8e764046e26b98b0a3ba93e0d68fde739137e02f660f008123c3",
+      "raw": "{\r\n  \"choice\": \"A\",\r\n  \"quote\": \"《威尼斯宪章》第 9 条强调尊重原有材料和可靠文献，推测开始的地方应停止修复。\"\r\n} [end of text]",
+      "time": 2.431
+    },
+    {
+      "seq": 103,
+      "base": [
+        "manual.copy",
+        "archive.report"
+      ],
+      "cards": {
+        "A": "manual.grant",
+        "B": "manual.copy",
+        "C": "desk.scope",
+        "D": "lingling.roam",
+        "E": "archive.report",
+        "F": "manual.crop_read"
+      },
+      "input_sha256": "061464a86236bac27c39506ca44b2bf9ade9369e70f134fb824d2bc22a947c06",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.364
+    },
+    {
+      "seq": 104,
+      "base": [],
+      "cards": {
+        "A": "tingyu.compare",
+        "B": "tingyu.action.timber_repair",
+        "C": "lingling.roam",
+        "D": "tingyu.action.survey",
+        "E": "tingyu.start",
+        "F": "tingyu.action.timber_replace"
+      },
+      "input_sha256": "7befb5e6dfbda07824b7c2d812e742052c4ac66ad91af89fde51bc827ca03f44",
+      "raw": "{ \"choice\": \"D\", \"quote\": \"局部调查的基础费用为15000元，耗时3天。以上是教学参数，请在执行前核对本局的确认窗口。\" } [end of text]",
+      "time": 2.627
+    },
+    {
+      "seq": 105,
+      "base": [
+        "manual.import"
+      ],
+      "cards": {
+        "A": "desk.upload",
+        "B": "settings.models",
+        "C": "hall.export",
+        "D": "manual.import",
+        "E": "manual.download",
+        "F": "manual.quality"
+      },
+      "input_sha256": "9edad3711befda1cf64aad194e43378e5359e1b192b49b45fbe8c51a1008d743",
+      "raw": "{\r\n  \"choice\": \"D\",\r\n  \"quote\": \"导入已有模型｜导入文件须为自包含 GLB，大小不超过 24 MiB。优化时引用源版本建新任务，并保留原件。外链资源不能随模型自动加载。\"\r\n} [end of text]",
+      "time": 2.578
+    },
+    {
+      "seq": 106,
+      "base": [
+        "manual.roles"
+      ],
+      "cards": {
+        "A": "manual.roles",
+        "B": "workshop.ai",
+        "C": "hall.export",
+        "D": "manual.mcp",
+        "E": "workshop.intro",
+        "F": "hall.tour"
+      },
+      "input_sha256": "6030eee1f6ad6fa4f40088280482821fff8bee9707ca345693c33a64608bef1c",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.128
+    },
+    {
+      "seq": 107,
+      "base": [],
+      "cards": {
+        "A": "lingling.rag",
+        "B": "manual.takeover",
+        "C": "workshop.intro",
+        "D": "manual.grant",
+        "E": "manual.scale",
+        "F": "manual.reuse"
+      },
+      "input_sha256": "46ceafcb36871648389f110ba182da93c6b88acc0a05640023041e58cb5f70da",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.146
+    },
+    {
+      "seq": 108,
+      "base": [
+        "manual.uncertain",
+        "manual.carry",
+        "desk.retake"
+      ],
+      "cards": {
+        "A": "desk.timeline",
+        "B": "manual.carry",
+        "C": "manual.pu",
+        "D": "desk.retake",
+        "E": "manual.uncertain",
+        "F": "workshop.ai"
+      },
+      "input_sha256": "2fd60c805bc46da738ec56fe02fbba6d0816d069fa6f19192ad3621b03291aac",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"若不是同一处或无法确认，不合并新判断。保留请求供复查，重新核对机位与周边构件后再决定是否补拍。\"\r\n} [end of text]",
+      "time": 2.392
+    },
+    {
+      "seq": 109,
+      "base": [
+        "desk.retake"
+      ],
+      "cards": {
+        "A": "manual.capture_quality",
+        "B": "desk.retake",
+        "C": "manual.field_sheet",
+        "D": "manual.uncertain",
+        "E": "manual.pixel",
+        "F": "manual.carry"
+      },
+      "input_sha256": "8ec86ce3b85f42a55948d872abeece2fa98cdf0409d7483e54332b97e5cfccc7",
+      "raw": "{\r\n  \"choice\": \"B\",\r\n  \"quote\": \"补拍同一部位｜在需要核实的意见上发起补拍，在新图上重新框选同一部位。先对照相邻构件确认位置，再比较两次裁剪。新版本会保留旧判断和证据，遮挡或模糊仍在时应保留不确定结论。\"\r\n} [end of text]",
+      "time": 2.558
+    },
+    {
+      "seq": 110,
+      "base": [
+        "hall.courtyard",
+        "manual.step"
+      ],
+      "cards": {
+        "A": "manual.pu",
+        "B": "workshop.quickstart",
+        "C": "manual.chi",
+        "D": "manual.step",
+        "E": "manual.export",
+        "F": "hall.courtyard"
+      },
+      "input_sha256": "4c0eb48f6e42a5e335c9c5fe4074910f4a0f6356f0ee29397beb262f0775d695",
+      "raw": "{\r\n  \"choice\": \"D\",\r\n  \"quote\": \"踏道连接不同标高的地面。可按级编号，分别记录踏面、前缘和接缝，区分缺损与铺砌接缝。\"\r\n} [end of text]",
+      "time": 2.395
+    },
+    {
+      "seq": 111,
+      "base": [
+        "manual.field_sheet"
+      ],
+      "cards": {
+        "A": "workshop.intro",
+        "B": "archive.report",
+        "C": "tingyu.acceptance",
+        "D": "manual.field_sheet",
+        "E": "manual.export",
+        "F": "manual.capture_quality"
+      },
+      "input_sha256": "95aa861691c510d4a817e69371ac77d96dc8b76df9f4ebd0963a1c82b5bee683",
+      "raw": "{\r\n  \"choice\": \"D\",\r\n  \"quote\": \"在报告里点「导出现场复拍单」。现场勾选并填照片编号，另存交接副本或导出无图 JSON。回到同一报告展开「核对现场复拍记录」，选择 JSON，逐项核对。其他照片或已变化的版本不能套用。记录只在本页显示，原片需另行核查。\"\r\n} [end of text]",
+      "time": 2.748
+    },
+    {
+      "seq": 112,
+      "base": [],
+      "cards": {
+        "A": "manual.grant",
+        "B": "manual.draft",
+        "C": "manual.mcp",
+        "D": "manual.dispatch",
+        "E": "workshop.client",
+        "F": "archive.report"
+      },
+      "input_sha256": "fa3e33307ba15b90b7b2607d56f0fa10ccafc380fc4e46f5c7e8063099a2957b",
+      "raw": "{\r\n  \"choice\": \"A\",\r\n  \"quote\": \"在目标照片的「连接与授权」核对接入方与已有权限，确需接入时点「新建授权」。只查档案用 read，看照片还需 photos。按最少权限与有效期签发，核对照片编号后将令牌填入可信客户端的安全设置，不要发到对话中。已有授权需单独管理。\"\r\n} [end of text]",
+      "time": 2.761
+    },
+    {
+      "seq": 113,
+      "base": [
+        "lingling.rag",
+        "lingling.privacy"
+      ],
+      "cards": {
+        "A": "lingling.help",
+        "B": "manual.approve",
+        "C": "manual.pair",
+        "D": "lingling.privacy",
+        "E": "lingling.rag",
+        "F": "workshop.client"
+      },
+      "input_sha256": "2030ac65c2e068b2a081f2699bdb7c7520de1a6c5959a263da9b1e7aadc463ae",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"知识库不收录你的照片、个人会话或密钥。\"\r\n} [end of text]",
+      "time": 2.475
+    },
+    {
+      "seq": 114,
+      "base": [
+        "manual.stop"
+      ],
+      "cards": {
+        "A": "manual.ack",
+        "B": "manual.stop",
+        "C": "manual.token",
+        "D": "archive.report",
+        "E": "manual.revoke",
+        "F": "manual.takeover"
+      },
+      "input_sha256": "e44228431786502da0c50aa043c2b00e84579bd1bb25d7eaf34e3b961664461e",
+      "raw": "{ \"choice\": \"F\", \"quote\": \"开启本页接管\" } [end of text]",
+      "time": 2.364
+    },
+    {
+      "seq": 115,
+      "base": [
+        "manual.jade"
+      ],
+      "cards": {
+        "A": "manual.jade",
+        "B": "manual.chi",
+        "C": "workshop.scenes",
+        "D": "manual.blender",
+        "E": "manual.color",
+        "F": "hall.joinery"
+      },
+      "input_sha256": "d0836e7749f6e0f4a2a70c7f27b9b756008b0741d24821d36f1f01550a0b5434",
+      "raw": "{\r\n  \"choice\": \"A\",\r\n  \"quote\": \"碾玉装是彩画做法的名称，与青绿设色有关。不能由「玉」字推断构件材质，更不能仅凭绿色认定年代。\"\r\n} [end of text]",
+      "time": 3.653
+    },
+    {
+      "seq": 116,
+      "base": [
+        "lingling.privacy"
+      ],
+      "cards": {
+        "A": "lingling.help",
+        "B": "lingling.hover",
+        "C": "lingling.rag",
+        "D": "desk.crop",
+        "E": "lingling.privacy",
+        "F": "settings.models"
+      },
+      "input_sha256": "43bb92df2f4cd85dedf4e930aba9879c448e980675a4c2ba4f29bb274536b85a",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.049
+    },
+    {
+      "seq": 117,
+      "base": [
+        "tingyu.rain",
+        "tingyu.action.protect",
+        "hall.layers"
+      ],
+      "cards": {
+        "A": "tingyu.rain",
+        "B": "hall.layers",
+        "C": "tingyu.action.wall",
+        "D": "tingyu.action.roof",
+        "E": "tingyu.start",
+        "F": "tingyu.action.protect"
+      },
+      "input_sha256": "379dd6ba60454e6d67041ee73aabedea81618fff499120c8c7d7c79e4fc69008",
+      "raw": "{\r\n  \"choice\": \"X\",\r\n  \"quote\": \"\"\r\n} [end of text]",
+      "time": 2.105
+    },
+    {
+      "seq": 118,
+      "base": [
+        "manual.lan"
+      ],
+      "cards": {
+        "A": "manual.beam",
+        "B": "manual.lan",
+        "C": "manual.dou",
+        "D": "hall.dougong",
+        "E": "manual.pu",
+        "F": "manual.rail"
+      },
+      "input_sha256": "6d745d65ef53f6b1a4e5a1da3a63ee0c63502b5ae148fd0718d15059d813977c",
+      "raw": "{\r\n  \"choice\": \"B\",\r\n  \"quote\": \"观察时先找两端的柱，再看构件与斗拱的上下关系，不凭彩画花纹给构件定名。\"\r\n} [end of text]",
+      "time": 2.44
+    },
+    {
+      "seq": 119,
+      "base": [],
+      "cards": {
+        "A": "desk.retake",
+        "B": "manual.capture_quality",
+        "C": "desk.timeline",
+        "D": "manual.prior",
+        "E": "manual.layers",
+        "F": "tingyu.rain"
+      },
+      "input_sha256": "a3bff881a6d27a23b726e840b13ae3255fee2f3ed16fe477834ddefee6ad26b3",
+      "raw": "{\r\n  \"choice\": \"E\",\r\n  \"quote\": \"不同年代的遗存｜第 11 条要求重视不同时期留下的贡献。新旧痕迹并存时，分别标出位置和依据，不能直接判为应去掉的后加部分。\"\r\n} [end of text]",
+      "time": 2.61
+    },
+    {
+      "seq": 120,
+      "base": [
+        "hall.eaves"
+      ],
+      "cards": {
+        "A": "manual.tiles",
+        "B": "manual.water",
+        "C": "manual.hua",
+        "D": "manual.rafter",
+        "E": "hall.eaves",
+        "F": "hall.joinery"
+      },
+      "input_sha256": "fcb75c2030c2c147ba71251263685453ef80ad880802b7c67e306055f3bcc656",
+      "raw": "{\r\n  \"choice\": \"D\",\r\n  \"quote\": \"椽与飞椽｜椽沿屋面坡向密排，檐口能看到椽头。飞椽在檐端继续挑出，观察时应区分上下两层。\"\r\n} [end of text]",
+      "time": 2.341
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+/* The shared mast owns navigation. The project toolbar and work area divide the remaining height. */
+.ac.ac-integrated, .ac-integrated .ac-paper {
+  --room:calc(100dvh - var(--mast-height));
+  --bar:clamp(64px,8.4dvh,86px);
+  --floor:clamp(14px,2dvh,26px);
+  min-height:var(--room);background:none;
+}
+.ac-integrated .ac-context {min-height:var(--bar);padding:8px 0;gap:clamp(6px,.8vw,16px)}
+.ac-integrated .ac-context nav {display:flex;align-items:center;margin-right:auto;gap:4px}
+.ac-integrated .ac-context nav button {
+  position:relative;background:none;border:none;color:var(--ink-2);border-radius:8px;
+  padding:0 clamp(8px,1.05vw,21px);font-size:clamp(14px,1.05vw,18px);min-height:40px;gap:8px;white-space:nowrap
+}
+.ac-integrated .ac-context nav button:hover {background:var(--sheet-colour)}
+.ac-integrated .ac-context nav button[aria-current] {color:var(--pine);font-weight:650}
+.ac-integrated .ac-context nav button .ac-tab-marker {inset:0;border-radius:8px;z-index:-1;background:var(--soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pine) 26%,transparent);height:auto}
+.ac-integrated .ac-context .ac-project select {width:clamp(150px,14vw,300px)}
+.ac-integrated .ac-context :is(a,button,select) {min-height:38px}
+.ac-integrated .ac-context-meta .ac-link {font-size:0;gap:0;min-width:36px;justify-content:center;padding:0}
+.ac-integrated .ac-context-meta, .ac-integrated .ac-emergency {gap:4px}
+.ac-integrated .ac-context-meta .quiet {min-width:36px}
+.ac-integrated .ac-emergency {gap:10px}
+.ac-integrated .ac-context .ac-halt {font-size:14px;gap:6px;white-space:nowrap}
+.ac-integrated .ac-work {padding-bottom:var(--floor)}
+.ac-integrated .ac-board {align-items:stretch;min-height:max(510px,calc(var(--room) - var(--bar) - var(--floor)))}
+.ac-integrated .ac-gallery {display:flex;flex-direction:column;min-height:0;gap:clamp(10px,1.5dvh,20px)}
+.ac-integrated .ac-display {display:flex;flex:1;flex-direction:column;min-height:0}
+.ac-integrated .ac-display-head {min-height:clamp(50px,6dvh,64px)}
+.ac-integrated .ac-display-head small {font-size:13px;gap:6px}
+.ac-integrated .ac-display .ac-viewport {position:relative;flex:1;min-height:284px}
+.ac-integrated .ac-display .ac-scene:not([data-enlarged]) {position:absolute;inset:0;height:auto}
+.ac-integrated .ac-display .ac-specs {min-height:clamp(62px,7.8dvh,86px);gap:12px;flex-wrap:nowrap;padding-block:8px}
+.ac-integrated .ac-display .ac-specs button.primary {width:auto}
+.ac-integrated .ac-display .ac-facts {gap:10px}
+.ac-integrated .ac-facts dd {font-variant-numeric:tabular-nums}
+.ac-integrated .ac-roll {display:flex;align-items:center;gap:clamp(12px,1.8vw,32px);margin:0;min-height:70px}
+.ac-integrated .ac-roll h2 {white-space:nowrap;font-size:17px}
+.ac-integrated .ac-version-index {display:grid;gap:5px}
+.ac-integrated .ac-version-index select {width:140px;min-height:34px;text-overflow:ellipsis;font-size:13px}
+.ac-integrated .ac-film {overflow:visible;flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+.ac-integrated .ac-film button {min-width:0;gap:12px;padding:7px;justify-content:flex-start}
+.ac-integrated .ac-film img {height:clamp(46px,6dvh,75px);width:clamp(70px,6vw,120px)}
+.ac-integrated .ac-film b,.ac-integrated .ac-film small {max-width:none;text-overflow:ellipsis}
+.ac-integrated .ac-film button[aria-pressed=true] {box-shadow:inset 0 0 0 .5px var(--pine)}
+.ac-integrated .ac-display .ac-photo {display:flex;flex:1;flex-direction:column;justify-content:center;align-items:center;min-height:0;padding:10px 12px 0;container-type:size}
+.ac-integrated .ac-photo .ac-original img {max-height:calc(100cqh - 46px);width:auto}
+.ac-integrated .ac-photo figcaption {min-height:44px;flex-wrap:nowrap;max-width:100%;gap:10px}
+.ac-integrated .ac-photo figcaption b {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-integrated .ac-photo figcaption a {flex:none}
+.ac-integrated .ac-compare {flex:1;display:flex;flex-direction:column;padding-block:10px;justify-content:space-between}
+.ac-integrated .ac-compare .spread {font-size:14px}
+.ac-integrated .ac-compare select {min-height:36px}
+.ac-integrated .ac-compare :is(th,td) {padding:clamp(2px,.42dvh,7px) 4px;font-size:clamp(12px,1.52dvh,16px)}
+.ac-integrated .ac-pair-images {flex:1;margin:8px 0;min-height:120px}
+.ac-integrated .ac-pair-images figure {position:relative;min-width:0}
+.ac-integrated .ac-pair-images img {position:absolute;inset:0;width:100%;height:calc(100% - 25px)}
+.ac-integrated .ac-pair-images figcaption {position:absolute;bottom:0;inset-inline:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-integrated .ac-tasks {display:flex;flex-direction:column;container-type:inline-size}
+.ac-integrated .ac-tasks>header,.ac-integrated .ac-tasks .ac-reference {padding-block:clamp(10px,1.55dvh,20px)}
+.ac-integrated .ac-tasks>header h2 {font:650 clamp(18px,1.45vw,24px)/1.4 var(--serif)}
+.ac-integrated .ac-tasks .ac-reference {gap:12px}
+.ac-integrated .ac-reference img {width:68px;height:50px;object-fit:cover}
+.ac-integrated .ac-reference span:nth-child(2) {flex:1}
+.ac-integrated .ac-reference b,.ac-integrated .ac-task-title strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-integrated .ac-reference span:last-child {font-size:14px}
+.ac-integrated .ac-job {padding:clamp(8px,1.5dvh,18px) 0 10px}
+.ac-integrated .ac-tasks .quiet {font-size:14px;min-height:36px;background:transparent;border:0;padding:4px 0}
+.ac-integrated .ac-tasks .quiet:hover {text-decoration:underline}
+.ac-integrated .ac-job > .spread {margin-bottom:8px}
+.ac-integrated .ac-task-title {flex-wrap:nowrap}
+.ac-integrated .ac-task-title .ac-tag {flex:none}
+.ac-integrated .ac-task-actions:not(:empty) {margin:6px 0}
+.ac-integrated .ac-task-actions button {min-height:36px}
+.ac-integrated .ac-links-row {display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--edge);padding:4px 0 10px}
+.ac-integrated .ac-activity-heading {padding-top:10px}
+.ac-integrated .ac-activity-heading h4 {margin:0}
+.ac-integrated .ac-job>.ac-timeline li {padding-bottom:clamp(5px,1.2dvh,17px)}
+.ac-integrated .ac-job>.ac-timeline li:last-child {padding-bottom:0}
+.ac-integrated .ac-job>.ac-timeline p {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-integrated .ac-tasks .ac-empty {padding:26px 0}
+.ac-integrated .ac-job>.ac-timeline li:nth-child(n+4) {display:none}
+@media(min-height:870px) {
+  .ac-integrated .ac-job>.ac-timeline li:nth-child(4) {display:list-item}
+}
+@media(max-height:800px) {
+  .ac-integrated .ac-job:has(.ac-task-actions button)>.ac-timeline li:nth-child(n+3) {display:none}
+  .ac-integrated .ac-tasks>header,.ac-integrated .ac-tasks .ac-reference {padding-block:10px}
+  .ac-integrated .ac-job>.spread {margin-bottom:4px}
+  .ac-integrated .ac-activity-heading {padding-top:5px}
+  .ac-integrated .ac-links-row {padding:0 0 6px}
+  .ac-integrated .ac-job>.ac-timeline li {padding-bottom:5px}
+}
+@media(max-height:714px) {
+  .ac-integrated .ac-job>.ac-timeline li:nth-child(n+3) {display:none}
+}
+.ac-integrated .ac-gate {min-height:var(--room);padding-bottom:var(--floor);align-content:center}
+.ac-integrated .ac-intro {padding:12px 0 clamp(12px,2.5dvh,30px)}
+.ac-integrated .ac-intro h1 {font-size:clamp(28px,2.2vw,42px)}
+.ac-integrated .ac-intro p {margin-top:3px}
+.ac-integrated .ac-gate :is(form,.ac-first) {padding:clamp(20px,2vw,36px);gap:12px}
+.ac-integrated .ac-gate .ac-scene:not([data-enlarged]) {min-height:clamp(400px,calc(var(--room) - 170px),760px)}
+.ac-integrated .ac-loading {min-height:var(--room)}
+.ac-pane-toggle, .ac-review-mode {display:none}
+.ac .ac-area .modal-head, .ac .ac-review .modal-head {padding-block:8px}
+.ac .ac-area .modal-body, .ac .ac-review .modal-body {padding-block:14px}
+.ac .ac-area .ac-stack, .ac .ac-review .ac-stack {gap:10px}
+.ac .ac-area .ac-crop[data-draw] img {max-height:min(38dvh,max(180px,calc(100dvh - 472px)))}
+.ac dialog.modal.ac-modal.ac-review {width:min(980px,calc(100vw - 32px))}
+.ac .ac-review .ac-detail {margin:0;padding:0}
+.ac .ac-review .ac-note {padding:11px 14px;font-size:14px}
+.ac .ac-review .ac-actions {margin-top:0}
+.ac .ac-review-grid {display:grid;align-items:start;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
+.ac .ac-review-grid h3 {margin:0 0 6px}
+.ac .ac-downloads {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);padding-top:8px}
+.ac .ac-downloads a {gap:6px;min-height:40px;font-size:14px;justify-content:start}
+.ac .ac-decision:empty {display:none}
+@media(max-width:799px) {
+  .ac .ac-review .modal-body {padding:12px}
+  .ac .ac-review .ac-stack {gap:8px}
+  .ac .ac-review .ac-note {padding:8px 10px;line-height:1.5}
+  .ac .ac-review .ac-note p {margin-top:4px}
+  .ac .ac-review-mode {display:flex;gap:6px}
+  .ac .ac-review-mode button {flex:1;min-height:38px}
+  .ac .ac-review-mode button[aria-pressed=true] {background:var(--pine);color:var(--paper-solid)}
+  .ac .ac-review-grid {display:block}
+  .ac .ac-review-grid[data-files=false]>div:last-child, .ac .ac-review-grid[data-files=true]>div:first-child,
+  .ac .ac-decision[data-files=true] {display:none}
+  .ac .ac-review .ac-actions {gap:6px}
+  .ac .ac-review .ac-actions button {padding-inline:12px}
+}
+@media(max-width:1199px) {
+  .ac-integrated .ac-context nav button {padding-inline:9px;gap:5px}
+  .ac-integrated .ac-context .ac-upload {min-width:38px;font-size:0;gap:0;padding:8px}
+  .ac-integrated .ac-display-head small {font-size:0;gap:0}
+  .ac-integrated .ac-display-head small svg {display:none}
+  .ac-integrated .ac-display-head small::after {content:'须现场复核';font-size:12px}
+  .ac-integrated .ac-roll {gap:12px}
+  .ac-integrated .ac-film {gap:7px}
+  .ac-integrated .ac-film button {gap:6px;min-width:0}
+  .ac-integrated .ac-film img {width:60px}
+  .ac-integrated .ac-film button svg {display:none}
+  .ac-integrated .ac-display .ac-specs {padding-inline:12px}
+  .ac-integrated .ac-display .ac-specs button {padding-inline:10px;font-size:13px}
+}
+@media(max-width:960px) {
+  .ac-integrated .ac-context {display:flex;flex-wrap:wrap;gap:6px}
+  .ac-integrated .ac-context nav {width:100%;justify-content:center}
+  .ac-integrated .ac-context .ac-project {margin-right:auto}
+  .ac-integrated .ac-context .ac-project select {width:min(36vw,270px);max-width:none}
+  .ac-integrated .ac-emergency {padding:0;gap:4px}
+  .ac-integrated .ac-context .ac-project>span {display:none}
+  .ac-integrated .ac-board {min-height:0;display:block}
+  .ac-integrated .ac-board[data-pane=tasks] .ac-gallery,.ac-integrated .ac-board[data-pane=versions] .ac-tasks {display:none}
+  .ac-integrated .ac-pane-toggle {display:flex;gap:5px;background:var(--soft);border-radius:8px;padding:3px;margin:0 0 9px}
+  .ac-integrated .ac-pane-toggle button {min-height:36px;flex:1;border:0;box-shadow:none;color:var(--muted);background:transparent}
+  .ac-integrated .ac-pane-toggle [aria-pressed=true] {background:var(--sheet);color:var(--pine)}
+  .ac-integrated .ac-display .ac-viewport {min-height:clamp(245px,calc(100dvh - 576px),520px)}
+  /* A size container inside an auto-height column can report zero cqh on phones. */
+  .ac-integrated .ac-display .ac-photo {--photo-pane:clamp(245px,calc(100dvh - 576px),520px);container-type:normal;flex:none;height:var(--photo-pane)}
+  .ac-integrated .ac-photo .ac-original img {max-height:calc(var(--photo-pane) - 56px)}
+  .ac-integrated .ac-gate {grid-template-columns:1fr;display:grid}
+  .ac-integrated .ac-gate .ac-scene:not([data-enlarged]) {height:28dvh;min-height:186px}
+  .ac-integrated .ac-gate :is(form,.ac-first) {padding:18px;gap:8px}
+}
+@media(max-width:720px) {
+  .ac-integrated .ac-context .ac-halt {font-size:0;gap:0;min-width:38px;padding:7px}
+  .ac-integrated .ac-context nav {justify-content:space-between;gap:0}
+  .ac-integrated .ac-context nav button {padding:4px;min-height:36px;font-size:13px}
+  .ac-integrated .ac-context .ac-project {min-width:0;max-width:55vw}
+  .ac-integrated .ac-context .ac-project select {width:100%;min-width:0;max-width:none}
+  .ac-integrated .ac-context-meta .ac-link {display:none}
+  .ac-integrated .ac-context .ac-upload {padding:6px}
+  .ac-integrated .ac-display .ac-specs {gap:6px;flex-wrap:wrap}
+  .ac-integrated .ac-display .ac-specs button.primary {width:100%;min-height:38px}
+  .ac-integrated .ac-display .ac-facts {gap:4px}
+  .ac-integrated .ac-compare {padding:6px 10px}
+  .ac-integrated .ac-compare .spread {gap:3px;font-size:13px}
+  .ac-integrated .ac-compare label {display:flex;align-items:center;gap:8px;width:100%}
+  .ac-integrated .ac-compare label select {flex:1;min-width:0;height:36px}
+  .ac-integrated .ac-compare :is(th,td) {padding:2px 3px;font-size:12px}
+  .ac-integrated .ac-compare .ac-pair-images {margin-block:4px;min-height:clamp(90px,calc(100dvh - 726px),150px)}
+  .ac-integrated .ac-compare ~ .ac-specs .ac-facts {display:none}
+  .ac-integrated .ac-compare ~ .ac-specs {min-height:0}
+  .ac-integrated .ac-job>.ac-timeline li:nth-child(n+3) {display:none}
+  .ac-integrated .ac-job:has(.ac-task-actions button)>.ac-timeline li:nth-child(n+2) {display:none}
+  .ac-integrated .ac-facts dd {font-size:13px}
+  .ac-integrated .ac-display-head {justify-content:center}
+  .ac-integrated .ac-display-head small {display:none}
+  .ac-integrated .ac-modes {gap:3px}
+  .ac-integrated .ac-modes button {padding:6px;font-size:13px}
+  .ac-integrated .ac-roll {display:grid;gap:6px}
+  .ac-integrated .ac-version-index {display:flex;align-items:center;justify-content:space-between}
+  .ac-integrated .ac-version-index h2 {font-size:15px}
+  .ac-integrated .ac-film img {width:46px}
+  .ac-integrated .ac-film button {padding:4px;gap:6px}
+  .ac-integrated .ac-film b,.ac-integrated .ac-film small {max-width:24vw}
+  .ac-integrated .ac-gate .ac-intro p {font-size:14px}
+}
+@media(max-width:375px) {
+  .ac-integrated .ac-context nav button svg,.ac-integrated .ac-modes button svg {display:none}
+}
+
+.ac.ac-integrated .ac-gate .ac-scene.ac-pair-photo {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;
+  contain:size;
+  height:auto;
+  min-height:clamp(360px,calc(var(--room) - 160px),760px);
+  gap:8px;
+  padding:12px;
+  margin:0;
+  background:#182e30;
+  color:#f6f7f2;
+}
+.ac-pair-photo.ac-scene::before,.ac-pair-photo.ac-scene::after {display:none}
+.ac-pair-photo img {width:100%;height:100%;min-height:0;min-width:0;object-fit:contain}
+.ac-pair-photo figcaption {min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
+@media (max-width:960px) {
+  .ac-integrated .ac-gate:has(.ac-pair-photo) .ac-intro {padding-block:6px}
+  .ac.ac-integrated .ac-gate .ac-scene.ac-pair-photo {min-height:0;height:clamp(155px,22dvh,260px);padding:8px;gap:4px}
+}
+@media (max-height:740px) and (min-width:961px) {
+  .ac-integrated .ac-gate:has(.ac-pair-photo) form {gap:7px;padding-block:14px}
+  .ac-integrated .ac-gate:has(.ac-pair-photo) .ac-intro {padding-block:8px}
+}

@@ -1,0 +1,25 @@
+.route-note,.route-check{font-size:14px;line-height:1.65;color:var(--ink-2,#364e48);margin:12px 0;overflow-wrap:anywhere}
+.school-plans>.route-check,.school-plans>.route-note{margin:4px 20px 18px}
+.route-check{border-top:1px solid var(--line,#bacdc1);border-bottom:1px solid var(--line,#bacdc1)}
+.route-check>summary{min-height:50px;padding:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;cursor:pointer;list-style:none}
+.route-check>summary::-webkit-details-marker{display:none}
+.route-check>summary svg{margin-inline-start:auto}
+.route-check[open]>summary svg{transform:rotate(180deg)}
+.route-check>summary b,.route-check .route-numbers b{color:var(--ink,#152e27)}
+.route-check .route-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px}
+.route-check .route-paths article{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border-left:3px solid var(--lacquer,#1f644e);background:var(--tint,#eef5ed);padding:12px}
+.route-check .route-numbers{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;font-variant-numeric:tabular-nums}
+.route-check .route-paths article button{min-height:44px;margin-top:auto}
+.route-check .route-paths p{margin:0}
+.route-check .route-body>p{margin:0 0 12px}.route-check .route-paths+p{margin:12px 0}
+.route-check small{font-size:13px;line-height:1.6}
+.route-note.warning{color:var(--warning,#8a400e)}
+@media(max-width:480px){.school-plans>.route-check,.school-plans>.route-note{margin-inline:12px}.route-check>summary{font-size:13px}}
+
+.school-plans > .route-check,.school-plans > .route-note {margin-inline:clamp(12px,2vw,20px)}
+.school-plans > .route-note.warning {padding:12px 0 0;font-weight:600}
+.school-plans .budget-gap > div:last-child,.school-plans .sequence > span[data-blocked=true]{color:var(--danger,#913e26)}
+.school-plans .sequence > span[data-blocked=true]{background:var(--warn-soft,#fff0e6);font-weight:600}
+.school-plans .sequence > span[data-pending=true]{background:transparent;border:1px dashed var(--line);color:var(--ink-2)}
+.school-plans .plan-clarification,.school-plans .plan-partial {font-size:var(--text-caption);line-height:1.65;color:var(--ink-2)}
+.school-plans .plan-partial {font-variant-numeric:tabular-nums;font-weight:600}

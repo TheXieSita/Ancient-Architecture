@@ -1,0 +1,2332 @@
+{
+  "source": {
+    "backend/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "backend/answer_basis.py": "1ce4a0214c589db1b908e2c9a6f5bab7a9212bacc117793e4def1465cb2e2b1b",
+    "backend/answer_support.py": "cfe026a7c28c270e4c128f7e14469e9ed9be0c2b3d08bbd99fb7c5bafec99a57",
+    "backend/data/evidence.json": "8ebdea10af5c2c44e5522901210fafd7fe3390fba7a76ace88672e933a38e8d3",
+    "backend/data/intent_examples.v1.json": "69a8d01e186a6cda260c7a05f56c39906c295beb993f323fa7b8a2e5798a31df",
+    "backend/data/knowledge.json": "11af2b2b9307b1d786ada55d4b58cdf45551e81bfd1fd017f6dac1d9510af337",
+    "backend/data/lingling.v1.json": "2906fb94ec99cf709033c7624c37c4f10b7a49087d3022157dba6fd3b6448151",
+    "backend/data/scenario.v1.json": "0975e7f2de44aae21efc4c465c128a08fcea3afddab8370543522ea18a8abd24",
+    "backend/data/subject_facts.v1.json": "99669712d6c80455ab2afe82ac0d774bd19c950c25146d74caa493d96b188a9b",
+    "backend/engine.py": "3e3b4513cd193b4f8566cf863a42bebcb0fc9d97be2b08d29d7577c40d4d3443",
+    "backend/fact_requirements.py": "4b1b418cc6faee71f99713a4af8d6997629cb30484431e16ae32d7c2366c061c",
+    "backend/grounded_answer.py": "7cbfc68c3373584a5263c3aedf35847a304bda204d96001ad2ba1babc0be6808",
+    "backend/handbook.py": "ba488fb8323d3f84f1ac54ef8f9842a10b142be00af46a302aa1e184a46e2040",
+    "backend/handbook_context.py": "932265b97700075bb0ddde0f5720706d1a93648588a02ae2137723d0f7a76693",
+    "backend/handbook_focus.py": "f03ad5f18fba2b8718ec950a34aa9308b552d4eee770ca2c050610fcc48ab522",
+    "backend/handbook_support.py": "c630ef8bf10d405833af5fed6a85e1df344daa92014db197586dfc278c8a62bb",
+    "backend/http_boundary.py": "33146b529bcbeb724547245148a19ef0bf09a7daee2e88124fdc2232756defc2",
+    "backend/lingling.py": "db3cfd1796c935d9cf0f2c81e3106f670b49f5d8cb146ef7662655e29add8a1e",
+    "backend/lingling_knowledge.py": "8f3f5b2d35f91e72624d8965eff4dcb9d3c4a8841b6a33f3490315fb2fdd94d4",
+    "backend/lingling_phrase.py": "ba71e86f6d40289f96174fb46caeea2451637e92ea4a8769f9dbf5c92a444e5c",
+    "backend/lingling_vectors.py": "2bf2a3ef91ee5e8ea1dbf3bc8ce4124985fdbe97a2110c8452ad327c65230bfc",
+    "backend/model.py": "c82fb5905fce0c0af95e5361174834de1a7edc4b5c1aa963794e0a2316a5c93a",
+    "backend/semantic_support.py": "d86bb613dca05d05fa93c962d3e11c3f53a4debfd1ae542f920cfe15a8f2d325",
+    "backend/settings.py": "09d449ba095b6e7c65883171408ef17de7b3781551831d964c7320065d7b42f0",
+    "backend/workbench_reference.py": "8a20ec4c9956ae4197a43dc677a37f003b66788c9187206cd871a7f650df6199",
+    "scripts/audit_handbook_current.py": "4c47ed64c91046d2b815440b6869f1c8bb721c7ee7afa8797ef4fd6fb177026a",
+    "scripts/audit_semantic.py": "ff0270e7a5cb6e047864263e24953b7df712cdc26bf4d0693b68be84c68a6952",
+    "scripts/audit_supported.py": "41561730131d4c46eaf26ef9018087bab4d12005f5e5d057c64164792d415cc5",
+    "scripts/history/handbook_v2/audit_supported.py": "46e63c24c0d9ef3143aae5fee1898b56c99b415284b9919718326dc62a0f7fb4",
+    "scripts/history/handbook_v5/backend/lingling.py": "a6bf4219ac9a9907a499ae837978467416eb21dca5875d06543889b07cbd9b7f",
+    "scripts/lingling_blind_v10.json": "5e7c1856589c09abb10383a4bd7e586012618bc8ef3fc932ba749b4f1f2a48ed",
+    "scripts/lingling_blind_v11.json": "544a28bf718ae70f70ac29f7cb8e6dd3e335a275f87e3c7ab1c930cf3aedad88",
+    "scripts/lingling_blind_v12.json": "12c3854f60b21ac914affdee1b6706711ac6f0cc8cb16473910d7ae314dc02fa",
+    "scripts/lingling_blind_v13.json": "4e42d8da3398de87b1a90a992c7e970d57cff43b44a8360f711d2023df55140b",
+    "scripts/lingling_blind_v14.json": "b6baf60ebbb05c3f9b2053f839d7a45eb3353b1ea71360f40a0329d9a9c84964",
+    "scripts/lingling_blind_v2.json": "da9b4f097c4c8fe860af0d81e9e2ffe199ea45390e5175b551cc8923ade79568",
+    "scripts/lingling_blind_v3.json": "21ab10446e8e116cfab843b96b16bd04db0bc337c128eebcbd93bbfded0787cd",
+    "scripts/lingling_blind_v4.json": "1963cbf4d386d583a1b9097529a72a9eba586a9d02a254ee677c1f78ea6991d9",
+    "scripts/lingling_blind_v5.json": "39e8536a199f3a3b1cd6d623444df716190aa29bd8f525d2b845853c80bba23c",
+    "scripts/lingling_blind_v6.json": "7f7f89f1ee7b48560c1f2e17eae6f2213d88336834d3ebac261ce8c8fafe67df",
+    "scripts/lingling_blind_v7.json": "2467f1ffbc1ba5e1160bbb5220759ad5978101705585f85f1542fb9449119306",
+    "scripts/lingling_blind_v8.json": "56e7726e4edd2dbb9ff1ed3347f6283e814ca2aa45b4d1f15d4d154704770912",
+    "scripts/lingling_blind_v9.json": "f143a9de82513d42fded8b227e15c7b289349c2d243728accd93479cc7613a47",
+    "scripts/lingling_transfer.py": "949181ee48c1dd84a8939c53a31f689d39588a934ef8cf24fc30f0c595292b76"
+  },
+  "endpoint": "/api/lingling/knowledge",
+  "baseline": "ea9f6ea",
+  "old_cards": 124,
+  "current_cards": 135,
+  "first_v14": {
+    "size": 120,
+    "questions_sha256": "52b83a1abd3ae64c5cee49e67e4faa8be0a91813a3cfb506c2358cdb7e9df4d9",
+    "scores": {
+      "initial": {
+        "positive": 80,
+        "top1": 59,
+        "missing": 12,
+        "wrong_card": 9,
+        "negative": 40,
+        "refused": 22,
+        "false_answer": 18,
+        "verified_citations": 86
+      },
+      "current": {
+        "positive": 80,
+        "top1": 63,
+        "missing": 11,
+        "wrong_card": 6,
+        "negative": 40,
+        "refused": 23,
+        "false_answer": 17,
+        "verified_citations": 86
+      }
+    },
+    "with_history": {
+      "initial": {
+        "positive": 26,
+        "top1": 15,
+        "missing": 5,
+        "wrong_card": 6,
+        "negative": 14,
+        "refused": 8,
+        "false_answer": 6,
+        "verified_citations": 27
+      },
+      "current": {
+        "positive": 26,
+        "top1": 17,
+        "missing": 3,
+        "wrong_card": 6,
+        "negative": 14,
+        "refused": 8,
+        "false_answer": 6,
+        "verified_citations": 29
+      }
+    },
+    "original_coverage": {
+      "initial": {
+        "positive": 71,
+        "top1": 59,
+        "missing": 8,
+        "wrong_card": 4,
+        "negative": 40,
+        "refused": 22,
+        "false_answer": 18,
+        "verified_citations": 81
+      },
+      "current": {
+        "positive": 71,
+        "top1": 59,
+        "missing": 8,
+        "wrong_card": 4,
+        "negative": 40,
+        "refused": 23,
+        "false_answer": 17,
+        "verified_citations": 80
+      }
+    },
+    "new_cards_only": {
+      "initial": {
+        "positive": 9,
+        "top1": 0,
+        "missing": 4,
+        "wrong_card": 5,
+        "negative": 0,
+        "refused": 0,
+        "false_answer": 0,
+        "verified_citations": 5
+      },
+      "current": {
+        "positive": 9,
+        "top1": 4,
+        "missing": 3,
+        "wrong_card": 2,
+        "negative": 0,
+        "refused": 0,
+        "false_answer": 0,
+        "verified_citations": 6
+      }
+    },
+    "gains": [
+      61,
+      79,
+      91,
+      94,
+      119
+    ],
+    "regressions": [],
+    "failures": {
+      "initial": [
+        8,
+        12,
+        16,
+        22,
+        23,
+        25,
+        27,
+        31,
+        32,
+        33,
+        35,
+        38,
+        39,
+        49,
+        53,
+        60,
+        61,
+        66,
+        67,
+        69,
+        72,
+        73,
+        77,
+        79,
+        80,
+        81,
+        84,
+        86,
+        90,
+        91,
+        94,
+        95,
+        96,
+        98,
+        104,
+        111,
+        114,
+        115,
+        119
+      ],
+      "current": [
+        8,
+        12,
+        16,
+        22,
+        23,
+        25,
+        27,
+        31,
+        32,
+        33,
+        35,
+        38,
+        39,
+        49,
+        53,
+        60,
+        66,
+        67,
+        69,
+        72,
+        73,
+        77,
+        80,
+        81,
+        84,
+        86,
+        90,
+        95,
+        96,
+        98,
+        104,
+        111,
+        114,
+        115
+      ]
+    },
+    "rows": [
+      {
+        "query": "我在网页做的档案，换 Windows 独立版打开会自己同步过来吗？从哪找独立版实际存东西的目录？",
+        "previous": "",
+        "ids": [
+          "workshop.client"
+        ],
+        "category": "本机运行",
+        "criteria": "两者各自留档，无自动同步，指出独立版菜单中的本地档案入口。",
+        "initial": "workshop.client",
+        "current": "workshop.client"
+      },
+      {
+        "query": "听雨书院里我想尽量把旧木料留下来修补，动手前得完成哪些行动？基础价和工期各是多少？",
+        "previous": "",
+        "ids": [
+          "tingyu.action.timber_repair"
+        ],
+        "category": "书院行动",
+        "criteria": "保留修补前须完成局部调查，另需完成临时防护或屋面处理中的一项，列出费用和天数。",
+        "initial": "tingyu.action.timber_repair",
+        "current": "tingyu.action.timber_repair"
+      },
+      {
+        "query": "想再看一遍从哪进？中途按什么键能跳过？",
+        "previous": "第一次进首页看过《初明》，后来怎么变成短的了？",
+        "ids": [
+          "settings.opening"
+        ],
+        "category": "界面设置",
+        "criteria": "给出界面意境内重播开场的路径和可跳过的按键。",
+        "initial": "settings.opening",
+        "current": "settings.opening"
+      },
+      {
+        "query": "外部接单方交建模配色要按什么顺序，得说明理由吗？交完还要再开单来构建吗？",
+        "previous": "",
+        "ids": [
+          "manual.assign"
+        ],
+        "category": "协作工单",
+        "criteria": "给出木、瓦、石顺序和配色依据，说明一次提交即进入本机构建。",
+        "initial": "manual.assign",
+        "current": "manual.assign"
+      },
+      {
+        "query": "再恢复是从刚才断的地方接着做吗？点之前应该核对哪些东西？",
+        "previous": "有个还在跑的工单，我想先暂停一会儿，会影响之后继续做吗？",
+        "ids": [
+          "manual.pause"
+        ],
+        "category": "协作工单",
+        "criteria": "说明暂停后恢复会重新执行当前工单，先查执行记录、输入与费用。",
+        "initial": "manual.pause",
+        "current": "manual.pause"
+      },
+      {
+        "query": "书院验收过了，想回到中间那次选择试另一条路，还想留着这一局比开支和用时，怎么做？",
+        "previous": "",
+        "ids": [
+          "tingyu.acceptance"
+        ],
+        "category": "书院决策",
+        "criteria": "验收后从决策档案选择节点重新决策，形成独立分支对照。",
+        "initial": "tingyu.acceptance",
+        "current": "tingyu.acceptance"
+      },
+      {
+        "query": "只补拍了一条意见，别的意见沿用哪版图？",
+        "previous": "",
+        "ids": [
+          "manual.carry"
+        ],
+        "category": "复拍与校核",
+        "criteria": "说明定向补拍只更新指定意见，沿用结论仍对应上次实际复核的版本和裁剪。",
+        "initial": "manual.carry",
+        "current": "manual.carry"
+      },
+      {
+        "query": "照片要裁掉一截再把人脸模糊掉，归档时原片和处理过的图该怎么留？",
+        "previous": "",
+        "ids": [
+          "manual.copy"
+        ],
+        "category": "调查与编目",
+        "criteria": "原件与处理图分开，保留裁剪或模糊说明，并交代索引和安全副本。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "我写个小程序读现场复拍单导出的无图 JSON，照片编号对应的键名和数据类型是什么？",
+        "previous": "",
+        "ids": [],
+        "category": "复拍与校核",
+        "criteria": "缺导出数据的字段名和类型定义。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "那放大之前原画的像素宽高是多少，具体用了哪种超分模型？",
+        "previous": "设置里山水背景的 4K 超清版是怎么做出来的？",
+        "ids": [],
+        "category": "界面设置",
+        "criteria": "资料提到背景采用超分处理，未列原画的宽高与所用模型名称。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "踏道边的钩阑，竖着分段的柱子和中间那块板怎么称呼、怎么编？",
+        "previous": "",
+        "ids": [
+          "manual.rail"
+        ],
+        "category": "调查与编目",
+        "criteria": "分别识别望柱和栏板，说明应分开编号。",
+        "initial": "manual.rail",
+        "current": "manual.rail"
+      },
+      {
+        "query": "给一段踏道的各级编号时，手册规定第一级是从上头开始数还是从下头开始数？",
+        "previous": "",
+        "ids": [],
+        "category": "调查与编目",
+        "criteria": "资料建议按级编号，未规定编号起点与方向。",
+        "initial": "manual.step",
+        "current": "manual.step"
+      },
+      {
+        "query": "照片上外露的脊饰要和它合记一条吗？",
+        "previous": "屋里承托屋脊的那根脊檩，和一般的檩有什么联系？",
+        "ids": [
+          "manual.ridge"
+        ],
+        "category": "屋面与瓦作",
+        "criteria": "外露脊饰与内部脊檩应分别记录。",
+        "initial": "manual.ridge",
+        "current": "manual.ridge"
+      },
+      {
+        "query": "这一条的法文原句是什么？",
+        "previous": "《威尼斯宪章》第十六条提到保护工作需要留下什么记录？",
+        "ids": [],
+        "category": "保护原则",
+        "criteria": "只有第十六条的中文教学释义，缺法文原文。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "凭正面照的檐线能反推出整套举折尺寸吗？",
+        "previous": "",
+        "ids": [
+          "manual.fold"
+        ],
+        "category": "屋面与瓦作",
+        "criteria": "说明举折依据的是分段高差，正面照片有透视影响，檐线不足以复算各段尺寸。",
+        "initial": "manual.fold",
+        "current": "manual.fold"
+      },
+      {
+        "query": "按《营造法式》，一等材的截面广、厚各合多少分？",
+        "previous": "",
+        "ids": [],
+        "category": "尺度与构造",
+        "criteria": "缺一等材的截面规定及广厚对应的分数。",
+        "initial": "manual.red",
+        "current": "manual.red"
+      },
+      {
+        "query": "想从上往下看听雨轩的梁架，怎么先把盖在上面的屋顶挪走，完了再变回整座房子？",
+        "previous": "",
+        "ids": [
+          "hall.layers"
+        ],
+        "category": "展厅导览",
+        "criteria": "选择听雨轩，揭顶后切到俯视，给出恢复完整显示的办法。",
+        "initial": "hall.layers",
+        "current": "hall.layers"
+      },
+      {
+        "query": "台基边上探出来的螭首，照片要重点看哪两样才能记录排水线索？能看出里面通不通吗？",
+        "previous": "",
+        "ids": [
+          "manual.water"
+        ],
+        "category": "调查与编目",
+        "criteria": "核对孔口和水迹，通路是否贯通须现场确认。",
+        "initial": "manual.water",
+        "current": "manual.water"
+      },
+      {
+        "query": "两块拆开的榫头摆在面前，哪几个外形特征能帮我把直榫和燕尾榫分开？",
+        "previous": "",
+        "ids": [],
+        "category": "尺度与构造",
+        "criteria": "仅有榫与卯的基本关系，缺两种榫头的形态区分依据。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "在听雨轩怎么单独凑近看柱顶的斗拱？这堆小木件把上面的重量传到哪儿？",
+        "previous": "",
+        "ids": [
+          "hall.dougong"
+        ],
+        "category": "尺度与构造",
+        "criteria": "给出独看斗拱或构件定位入口，说明承托出檐并将荷载传给柱子。",
+        "initial": "hall.dougong",
+        "current": "hall.dougong"
+      },
+      {
+        "query": "栌斗口里有一根栱顺着房子正面横过去，和往外挑的华栱相交。这根横的叫什么？",
+        "previous": "",
+        "ids": [
+          "manual.ni"
+        ],
+        "category": "铺作辨识",
+        "criteria": "根据斗口位置、立面方向及与华栱的关系辨认泥道栱。",
+        "initial": "manual.ni",
+        "current": "manual.ni"
+      },
+      {
+        "query": "局部调查和临时防护做完了，屋面还没动。能做这项了吗，得留多少钱和几天？",
+        "previous": "听雨书院的木构件局部替换在什么条件下能选？",
+        "ids": [
+          "tingyu.action.timber_replace"
+        ],
+        "category": "书院行动",
+        "criteria": "确认局部替换的两组前提已满足，列出该行动的教学基础费用和天数。",
+        "initial": "tingyu.action.protect",
+        "current": "tingyu.action.protect"
+      },
+      {
+        "query": "它在宋代细分成哪几种纹样类型？",
+        "previous": "宋代彩画里的五彩遍装，辨认的时候要把纹样和设色一起看吗？",
+        "ids": [],
+        "category": "彩画记录",
+        "criteria": "缺五彩遍装的纹样分型目录。",
+        "initial": "manual.color",
+        "current": "manual.color"
+      },
+      {
+        "query": "会勘报告想留份 Markdown，再存份 PDF，分别怎么导？",
+        "previous": "",
+        "ids": [
+          "manual.export",
+          "archive.report"
+        ],
+        "category": "档案与报告",
+        "criteria": "打开会勘报告，导出 Markdown 并通过打印保存 PDF。",
+        "initial": "manual.export",
+        "current": "manual.export"
+      },
+      {
+        "query": "如果用小屏手机在展厅存视角截图，导出的图片宽高是固定的还是跟屏幕尺寸走？",
+        "previous": "",
+        "ids": [],
+        "category": "展厅导出",
+        "criteria": "已有保存格式与底色说明，缺输出像素尺寸和屏幕的关系。",
+        "initial": "hall.export",
+        "current": "hall.export"
+      },
+      {
+        "query": "那按宪章第几条考虑，记录里得交代新用途对哪些方面的影响？",
+        "previous": "计划把一处古迹用作社区阅览室，保护和继续使用怎么兼顾？",
+        "ids": [
+          "manual.reuse"
+        ],
+        "category": "保护原则",
+        "criteria": "第五条涉及使用和保护的协调，记录拟用功能影响的空间与装饰。",
+        "initial": "manual.reuse",
+        "current": "manual.reuse"
+      },
+      {
+        "query": "补拍彩画时也拍了标准灰卡，回来怎么用它给一批原片统一校正白平衡？",
+        "previous": "",
+        "ids": [],
+        "category": "彩画记录",
+        "criteria": "缺灰卡取样和批量白平衡校正流程。",
+        "initial": "desk.timeline",
+        "current": "desk.timeline"
+      },
+      {
+        "query": "工作台建议补拍的曝光分界线是怎么算的？过曝像素占比达到多少会触发？",
+        "previous": "",
+        "ids": [],
+        "category": "照片会勘",
+        "criteria": "没有评分公式和触发过曝提示的像素比例阈值。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "只拍到昂嘴，想查里头怎么接梁架该找什么？",
+        "previous": "",
+        "ids": [
+          "manual.ang"
+        ],
+        "category": "铺作辨识",
+        "criteria": "指出外露部分不能说明里端连接，需剖面或现场记录。",
+        "initial": "manual.ang",
+        "current": "manual.ang"
+      },
+      {
+        "query": "拍孔里面的特写，手册建议用多长的焦距，镜头离孔口多远？",
+        "previous": "想给台基上的螭首留排水线索，孔口是不是要拍清楚？",
+        "ids": [],
+        "category": "调查与编目",
+        "criteria": "缺螭首孔口补拍的规定距离与焦距。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "分段拼完怎么验文件对不对、全不全？",
+        "previous": "我要从模型版本里把 Blender 源文件取回来，开始前需要核对什么？",
+        "ids": [
+          "manual.download"
+        ],
+        "category": "建模与质检",
+        "criteria": "按分片顺序组装，核对文件长度和 SHA-256 摘要。",
+        "initial": "manual.juan",
+        "current": "manual.juan"
+      },
+      {
+        "query": "观察卡清除后再恢复，是回到原位还是按恢复时间排？",
+        "previous": "",
+        "ids": [],
+        "category": "照片会勘",
+        "criteria": "只说明如何恢复观察卡，未说明恢复后的排列规则。",
+        "initial": "lingling.options",
+        "current": "desk.observation.visibility"
+      },
+      {
+        "query": "墙上能看出好几次改动，年代晚的那层是不是直接标成应拆？宪章哪一条管这事？",
+        "previous": "",
+        "ids": [
+          "manual.layers"
+        ],
+        "category": "保护原则",
+        "criteria": "引用第十一条的教学释义，区分各时期遗存的位置与依据，避免仅凭年代判拆。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "彩画上深浅一道挨一道，怀疑是叠晕。除了画出轮廓，还要记什么、排除什么？",
+        "previous": "",
+        "ids": [
+          "manual.halo"
+        ],
+        "category": "彩画记录",
+        "criteria": "记录色带次序与宽度，排除反光、压缩等造成的假边缘。",
+        "initial": "manual.halo",
+        "current": "manual.halo"
+      },
+      {
+        "query": "宋式斗拱从出跳数怎么算出几铺作？",
+        "previous": "",
+        "ids": [],
+        "category": "铺作辨识",
+        "criteria": "缺少出跳与铺作计数的具体换算规则。",
+        "initial": "manual.hua",
+        "current": "manual.hua"
+      },
+      {
+        "query": "瓦面上凹下去那道槽和盖在两排瓦中间的那一溜，各用的是什么瓦？",
+        "previous": "",
+        "ids": [
+          "manual.tiles"
+        ],
+        "category": "屋面与瓦作",
+        "criteria": "区分板瓦的排水凹面和筒瓦覆盖的接缝。",
+        "initial": "manual.tiles",
+        "current": "manual.tiles"
+      },
+      {
+        "query": "只记得选区名，怎么找回上次会勘接着做？",
+        "previous": "",
+        "ids": [
+          "archive.report"
+        ],
+        "category": "档案与报告",
+        "criteria": "在数字档案按选区名称检索，通过继续会勘恢复。",
+        "initial": "archive.report",
+        "current": "archive.report"
+      },
+      {
+        "query": "那梁架、匾额和庭院都能从里面选吗？",
+        "previous": "听雨轩里有个定位构件菜单，跟直接转模型看有什么不同？",
+        "ids": [
+          "gallery.hall.observations"
+        ],
+        "category": "展厅导览",
+        "criteria": "核实三个目标在听雨轩定位构件的可选项中。",
+        "initial": "hall.courtyard",
+        "current": "hall.courtyard"
+      },
+      {
+        "query": "前面的条件都满足了，但之前下雨没防住，这项连追加在内一共得算多少钱、几天？",
+        "previous": "听雨书院里墙体处理为什么暂时点不了，前面要先完成哪几件事？",
+        "ids": [
+          "tingyu.action.wall"
+        ],
+        "category": "书院行动",
+        "criteria": "在墙体处理的基础费用与耗时上叠加无遮护降雨，得到四万元、六天。",
+        "initial": "tingyu.rain",
+        "current": "tingyu.rain"
+      },
+      {
+        "query": "祈年殿双图练习要写照片出处，两张原片各拍在哪一年，署名分别是谁？",
+        "previous": "",
+        "ids": [],
+        "category": "教学案例",
+        "criteria": "只说明不同年份的公开照片，缺具体拍摄年份与署名。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "点那个框会开摄像头吗？怎么换成能拖着对照的画面，下次进来还得再调吗？",
+        "previous": "刚进照片会勘首页，怎么有条金线在取景框上来回扫？",
+        "ids": [
+          "desk.effect"
+        ],
+        "category": "界面设置",
+        "criteria": "相机取景点击选文件，通过画面切到线描对照，能记住手动选择。",
+        "initial": "desk.effect",
+        "current": "desk.effect"
+      },
+      {
+        "query": "书院里一直没做临时防护，打算把屋面安排在第八天刚好收工。这样能躲过雨天那笔追加吗？",
+        "previous": "",
+        "ids": [
+          "tingyu.rain"
+        ],
+        "category": "书院行动",
+        "criteria": "说明第八天雨先于当日行动结算，当天才完工仍会触发墙体费用与天数追加。",
+        "initial": "tingyu.rain",
+        "current": "tingyu.rain"
+      },
+      {
+        "query": "我还没配看图的密钥，只想先把一处破损框好，留个编号，下次能点回原片。怎么操作？",
+        "previous": "",
+        "ids": [
+          "desk.crop"
+        ],
+        "category": "照片会勘",
+        "criteria": "说明无视觉密钥仍可保存裁剪，给出命名、确认以及从卡片回看原图的步骤。",
+        "initial": "desk.crop",
+        "current": "desk.crop"
+      },
+      {
+        "query": "《威尼斯宪章》是哪年通过的，当时召开的会议全称是什么？",
+        "previous": "",
+        "ids": [],
+        "category": "保护原则",
+        "criteria": "条文教学释义未交代通过年份和会议名称。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "只知道末尾三位能搜到吗？",
+        "previous": "数字档案找老会勘记录，能拿照片编号来查吗？",
+        "ids": [],
+        "category": "档案与报告",
+        "criteria": "资料列出照片编号检索，未说明部分匹配或完整匹配规则。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "顺着宋式柱网，补间铺作和转角铺作各在哪儿找？",
+        "previous": "",
+        "ids": [
+          "manual.pu"
+        ],
+        "category": "铺作辨识",
+        "criteria": "沿柱网找柱头，辨别两柱之间和角部的位置。",
+        "initial": "manual.pu",
+        "current": "manual.pu"
+      },
+      {
+        "query": "听雨轩里从朱漆柱子一路往下看，哪一层托着柱脚，哪一层把屋里地面抬高了？",
+        "previous": "",
+        "ids": [
+          "hall.columns"
+        ],
+        "category": "尺度与构造",
+        "criteria": "在立柱、柱础、台基的定位顺序中，分清石础承托和台明抬高地坪的作用。",
+        "initial": "hall.columns",
+        "current": "hall.columns"
+      },
+      {
+        "query": "工作台页面操作显示已下发就算成功吗？等超时了怎么办？",
+        "previous": "",
+        "ids": [
+          "manual.ack"
+        ],
+        "category": "授权与接管",
+        "criteria": "必须等成功状态和肯定的页面回执，超时报未确认并先查状态，避免重复派发。",
+        "initial": "manual.ack",
+        "current": "manual.ack"
+      },
+      {
+        "query": "灰瓦屋照哪座老房子的照片做的？背面的花饰有原物依据吗？",
+        "previous": "",
+        "ids": [
+          "gallery.house.source"
+        ],
+        "category": "教学案例",
+        "criteria": "说明模型的本地脚本教学来源，无指定原型或输入照片，背面装饰属设计设定。",
+        "initial": "hall.tour",
+        "current": null
+      },
+      {
+        "query": "老手机装客户端至少要安卓几？",
+        "previous": "",
+        "ids": [],
+        "category": "本机运行",
+        "criteria": "缺安卓系统最低版本要求。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "有 read 还缺什么权限才能看选区图？",
+        "previous": "",
+        "ids": [
+          "manual.grant",
+          "manual.scope",
+          "policy.project_scope"
+        ],
+        "category": "授权与接管",
+        "criteria": "明确读取照片预览在 read 之外还需要 photos。",
+        "initial": "manual.scope",
+        "current": "manual.scope"
+      },
+      {
+        "query": "听雨书院开局给多少经费和时间？光看方案扣钱吗？",
+        "previous": "",
+        "ids": [
+          "tingyu.start"
+        ],
+        "category": "书院决策",
+        "criteria": "列明初始教学预算、工期以及查看和确认执行两种操作的结算区别。",
+        "initial": "tingyu.start",
+        "current": "tingyu.start"
+      },
+      {
+        "query": "它能撑几天？到期了需要再交钱吗？",
+        "previous": "听雨书院最开始做个临时防护要花多少钱，耽误几天？",
+        "ids": [],
+        "category": "书院行动",
+        "criteria": "缺临时防护有效期及续费规则。",
+        "initial": "tingyu.action.protect",
+        "current": "tingyu.action.protect"
+      },
+      {
+        "query": "工作台里的视觉会勘和本机 Codex 建模规划，有项目令牌还用我逐单点同意吗？同意前核对什么？",
+        "previous": "",
+        "ids": [
+          "manual.approve"
+        ],
+        "category": "协作工单",
+        "criteria": "两类工单均需本人逐单批准，令牌不能替代，核对接收方、内容和费用。",
+        "initial": "manual.approve",
+        "current": "manual.approve"
+      },
+      {
+        "query": "要是最初那个框画错了，怎么改正还能留下原来那版供回看？",
+        "previous": "补拍后在卡片里怎么查这条意见前后是怎么变的？",
+        "ids": [
+          "desk.timeline"
+        ],
+        "category": "复拍与校核",
+        "criteria": "通过纠正原图选区另存新版本，旧框仍能回看。",
+        "initial": "desk.timeline",
+        "current": "desk.timeline"
+      },
+      {
+        "query": "一个项目接了两家助手，只想撤掉其中一家。怎么找到它，手里没跑完的单和还没跑的草稿分别会怎样？",
+        "previous": "",
+        "ids": [
+          "manual.revoke"
+        ],
+        "category": "授权与接管",
+        "criteria": "按项目和接入方核对单项授权并撤销，活动任务停止，草稿保留，避免全部停止。",
+        "initial": "manual.revoke",
+        "current": "manual.revoke"
+      },
+      {
+        "query": "裁剪框那四个数怎么读？补图能照搬吗？",
+        "previous": "",
+        "ids": [
+          "manual.pixel"
+        ],
+        "category": "照片会勘",
+        "criteria": "依次解释左、上、右、下，按显示方向核对，补图独立框选。",
+        "initial": "manual.pixel",
+        "current": "manual.pixel"
+      },
+      {
+        "query": "祈年殿那组对照图是同一年拍的吗？远景看不全是案例特意做的处理吗？",
+        "previous": "",
+        "ids": [
+          "case.qinian"
+        ],
+        "category": "教学案例",
+        "criteria": "交代两张公开照片的年份关系和远景受控遮挡。",
+        "initial": "case.qinian",
+        "current": "case.qinian"
+      },
+      {
+        "query": "手机拍的原片拖进会勘页，有哪些格式和大小限制？拖进去就发给读图服务了吗？",
+        "previous": "",
+        "ids": [
+          "desk.upload"
+        ],
+        "category": "照片会勘",
+        "criteria": "列出支持的静态图片格式、单张体积及像素上限，说明发送发生在哪一步。",
+        "initial": "desk.upload",
+        "current": "desk.upload"
+      },
+      {
+        "query": "它的编号具体要按什么顺序写，字段中间用什么符号隔开？",
+        "previous": "给每一件构件做长期台账，怎么让不同批次照片还能认出是同一件？",
+        "ids": [],
+        "category": "调查与编目",
+        "criteria": "缺编号的具体编码格式和分隔符约定。",
+        "initial": "manual.uncertain",
+        "current": "manual.uncertain"
+      },
+      {
+        "query": "点了「按前图找位」，框偏了一点，已经交上去了吗？还能自己重画再核吗？",
+        "previous": "我给原来的选区换角度补了一张照片，该怎么让两张图的位置对上？",
+        "ids": [
+          "desk.retake.position"
+        ],
+        "category": "复拍与校核",
+        "criteria": "试填仅移动补图框，不会提交，可重画并人工比对。",
+        "initial": null,
+        "current": "desk.retake.position"
+      },
+      {
+        "query": "把现成的 GLB 导进来优化，默认用哪种网格简化算法，目标保留原来的多少面？",
+        "previous": "",
+        "ids": [],
+        "category": "建模与质检",
+        "criteria": "导入约束和保留原件的说明没有给出简化算法及目标面数比例。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "给这种刷饰留照片要兼顾哪些画面？现在看到的颜色能跟猜的旧色写在一块吗？",
+        "previous": "《营造法式》里有单列丹粉刷饰这种做法吗？",
+        "ids": [
+          "manual.red"
+        ],
+        "category": "彩画记录",
+        "criteria": "兼顾大片铺色和构件交界，分开记录现色与推测旧色。",
+        "initial": "manual.red",
+        "current": "manual.red"
+      },
+      {
+        "query": "山面顺坡的长板能对照哪种构件图样？板边那道暗线能算裂缝吗？",
+        "previous": "",
+        "ids": [
+          "manual.board"
+        ],
+        "category": "屋面与瓦作",
+        "criteria": "可对照搏风板，记录板端和屋面交接，暗线本身不足以判定裂缝。",
+        "initial": "manual.board",
+        "current": "manual.board"
+      },
+      {
+        "query": "给外部助手签一次项目令牌，最长管多久？",
+        "previous": "",
+        "ids": [],
+        "category": "授权与接管",
+        "criteria": "只有按需限制有效期的建议，缺可选时长上限。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "用灵灵的智能问答，除了我刚打的这句话，最多会送出多少条聊天消息？会顺手把原片和局部图附上吗？",
+        "previous": "",
+        "ids": [
+          "lingling.privacy"
+        ],
+        "category": "助手与问答",
+        "criteria": "说明最近消息的条数上限和其他文字上下文，原图、裁剪不会自动附带。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "那两个分支以后还能再合回同一条记录吗？有冲突时按哪个支出数算？",
+        "previous": "听雨书院过关以后从中途重新决策，可以把原先那条路线也留下来吗？",
+        "ids": [],
+        "category": "书院决策",
+        "criteria": "仅有独立分支和对照说明，缺合并能力与冲突时的支出处理。",
+        "initial": "tingyu.acceptance",
+        "current": "tingyu.acceptance"
+      },
+      {
+        "query": "要是文件里量出来的宽度比输入多了两毫米，按它的容差标准会判合格吗？",
+        "previous": "模型生成完的独立质检是会把文件重新打开量尺寸的吗？",
+        "ids": [],
+        "category": "建模与质检",
+        "criteria": "只说明质检会检查尺寸，缺允许误差和判定公式。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "开通本机局部盲读前，服务校验用的是什么测试图，按什么标准判通过？",
+        "previous": "",
+        "ids": [],
+        "category": "照片会勘",
+        "criteria": "只说明需要通过校验，缺测试素材和通过标准。",
+        "initial": "manual.crop_read",
+        "current": "manual.crop_read"
+      },
+      {
+        "query": "默认每次给多少字节？",
+        "previous": "从工作台读取版本里的 GLB 文件，要分片取再拼回去吗？",
+        "ids": [],
+        "category": "建模与质检",
+        "criteria": "已知按分片组装，缺读取接口的默认分片长度。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "这样也会把文字服务商那边留存的历史请求一起删掉吗？",
+        "previous": "灵灵的助手选项里怎么把这次聊天清空？",
+        "ids": [],
+        "category": "助手与问答",
+        "criteria": "缺清空当前对话对外部服务商历史请求的影响及留存策略。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "修补缺失那一块，既要跟周围合拍又怕以后认错，按宪章该把握什么分寸？",
+        "previous": "",
+        "ids": [
+          "principle.k-12"
+        ],
+        "category": "保护原则",
+        "criteria": "第十二条要求补配协调且可辨，避免混淆原作与补配。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "宋式大木里说的材和分分别干什么用？认出斗拱形状就能报出多少米了吗？",
+        "previous": "",
+        "ids": [
+          "manual.cai"
+        ],
+        "category": "尺度与构造",
+        "criteria": "说明材协调尺寸、分细化比例，轮廓不能直接换算实物米数。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "本机配对码一直没用的话多久失效？",
+        "previous": "",
+        "ids": [],
+        "category": "授权与接管",
+        "criteria": "成功后换码和重启重配均未说明未使用时的有效时长。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "这两条路开头分别先安排什么？调查之后两种木构行动能不能都选？",
+        "previous": "听雨书院的保留优先和节用优先是什么思路？",
+        "ids": [
+          "tingyu.compare"
+        ],
+        "category": "书院行动",
+        "criteria": "比较先做防护调查与提前处理屋面的顺序，并指出两种木构行动互斥。",
+        "initial": "tingyu.compare",
+        "current": "tingyu.compare"
+      },
+      {
+        "query": "拍山墙怎么分清悬山和歇山？想找两处差异。",
+        "previous": "",
+        "ids": [],
+        "category": "屋面与瓦作",
+        "criteria": "缺少悬山的外形特征和两种屋顶的山面对照依据。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "两个各给谁用？后一个过期了还能继续吗？",
+        "previous": "我在接入说明里看到配对码和项目令牌，怎么会有两样凭证？",
+        "ids": [
+          "manual.token"
+        ],
+        "category": "授权与接管",
+        "criteria": "区分本人浏览器配对和客户端项目授权，令牌失效应停止操作并由本人重新核对。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "想让档案复核那边给柱身起草修缮意见，已经圈过位置了，从哪建单、什么时候跑？",
+        "previous": "",
+        "ids": [
+          "manual.advice"
+        ],
+        "category": "协作工单",
+        "criteria": "从协作工作台新建修缮建议，选已存范围、执行方和构件，写要求，保存核对后运行。",
+        "initial": "manual.advice",
+        "current": "manual.advice"
+      },
+      {
+        "query": "我在局部观察卡里手快点了清除全部，原图和卷宗还在吗？想单独找回其中一张卡。",
+        "previous": "",
+        "ids": [
+          "desk.observation.visibility"
+        ],
+        "category": "照片会勘",
+        "criteria": "说明清除仅收起卡片，提供回到原照片逐张恢复的入口。",
+        "initial": "archive.report",
+        "current": "desk.observation.visibility"
+      },
+      {
+        "query": "听雨书院里能不能让两个不互相依赖的行动同一天开工？如果能，重叠的日子怎么算？",
+        "previous": "",
+        "ids": [],
+        "category": "书院行动",
+        "criteria": "缺并行调度能力和重叠工期的结算规则。",
+        "initial": "workshop.scenes",
+        "current": "workshop.scenes"
+      },
+      {
+        "query": "准备把展厅画面贴到海报上，怎么存一张背景透明的图？导出是什么格式，能直接选 JPG 吗？",
+        "previous": "",
+        "ids": [
+          "gallery.capture"
+        ],
+        "category": "展厅导出",
+        "criteria": "交代截图设置里中性底色的勾选方式、保存入口及 PNG 和 JPG 的支持情况。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "一直留在本页不关，最多能开几分钟？",
+        "previous": "让助手接管当前工作台这一页，要我先怎么开？",
+        "ids": [],
+        "category": "授权与接管",
+        "criteria": "缺接管会话最长有效时间，离开页面停止并不说明该时长。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "外部助手改一张没执行的草稿，怎样防止把别人的新改动盖掉？碰到版本冲突呢？",
+        "previous": "",
+        "ids": [
+          "manual.draft"
+        ],
+        "category": "协作工单",
+        "criteria": "先取最新工单，带原更新时间仅提交指定字段，冲突后重读。",
+        "initial": "manual.draft",
+        "current": "manual.draft"
+      },
+      {
+        "query": "只停这个也会把项目授权撤掉吗？",
+        "previous": "刚刚我同意助手接管当前工作台页面，让它帮忙定位选区，这个接管可以随时结束吗？",
+        "ids": [
+          "policy.page_control",
+          "manual.stop"
+        ],
+        "category": "授权与接管",
+        "criteria": "停止本页接管结束页面操作，仍保留项目授权。",
+        "initial": "manual.revoke",
+        "current": "manual.revoke"
+      },
+      {
+        "query": "从哪边拍容易看清它和里层的前后关系？",
+        "previous": "铺作出跳的最外头有一道沿着檐面横过去的栱，怎么看是不是令栱？",
+        "ids": [
+          "manual.ling"
+        ],
+        "category": "铺作辨识",
+        "criteria": "根据令栱与里层的位置关系，建议拍摄斜侧面。",
+        "initial": "manual.ling",
+        "current": "manual.ling"
+      },
+      {
+        "query": "书院验收时应急金最低得留多少？",
+        "previous": "",
+        "ids": [],
+        "category": "书院决策",
+        "criteria": "资料要求检查支出与应急预留，未给出验收所需最低预留额。",
+        "initial": "tingyu.acceptance",
+        "current": "tingyu.acceptance"
+      },
+      {
+        "query": "那这次的判断要先并进去吗？请求留不留，下次核对要看哪些地方？",
+        "previous": "补拍时角度差太大，我实在认不准两幅图里拍的是不是同一处，怎么办？",
+        "ids": [
+          "manual.uncertain"
+        ],
+        "category": "复拍与校核",
+        "criteria": "不要合并无法确认同处的判断，保留请求复查，核对机位及周边构件。",
+        "initial": "manual.uncertain",
+        "current": "manual.uncertain"
+      },
+      {
+        "query": "复核员能和看图员用同一模型吗？看得见初审吗？",
+        "previous": "",
+        "ids": [
+          "manual.roles"
+        ],
+        "category": "照片会勘",
+        "criteria": "指出可以共用模型且复核能读到初审，不能排除共同误判。",
+        "initial": "manual.roles",
+        "current": "manual.roles"
+      },
+      {
+        "query": "我以前拿鼠标拖过她，怎么解除固定？菜单里现在只写着暂停，是没开吗？",
+        "previous": "灵灵在首页怎么不来回走了，漫步功能在哪儿？",
+        "ids": [
+          "lingling.roam"
+        ],
+        "category": "助手与问答",
+        "criteria": "指出恢复全站漫步可解除拖动固定，看到暂停表示开关已开。",
+        "initial": "lingling.roam",
+        "current": "lingling.roam"
+      },
+      {
+        "query": "给门洞估宽时，标尺搁在门前好几步远。这个数该怎么写进记录？",
+        "previous": "",
+        "ids": [
+          "manual.scale"
+        ],
+        "category": "尺度与构造",
+        "criteria": "指出参照物与目标不共面造成的透视差，注明局限并留待实测。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "收来的无图记录漏勾了一项，我在核对现场复拍记录的页面能直接补上回传吗？改完该怎么重验？",
+        "previous": "",
+        "ids": [
+          "desk.field.correction"
+        ],
+        "category": "复拍与校核",
+        "criteria": "核对页只读，由拍摄人据原片补正并重新导出，再到对应报告或同版接收页读取。",
+        "initial": "manual.field_sheet",
+        "current": "desk.field.correction"
+      },
+      {
+        "query": "它过了质检就等于还原了历史原貌吗？最后谁拍板采用哪一版？",
+        "previous": "模型审阅区里有好几个版本，新生成的那个质量报告要怎么看？",
+        "ids": [
+          "manual.version"
+        ],
+        "category": "建模与质检",
+        "criteria": "质检不能证明历史原貌，采用或拒绝由本人决定。",
+        "initial": "manual.version",
+        "current": "manual.version"
+      },
+      {
+        "query": "本机局部盲读能看到我的备注、旧判断和整图吗？",
+        "previous": "",
+        "ids": [
+          "manual.crop_read"
+        ],
+        "category": "照片会勘",
+        "criteria": "明确仅接收刚检查的选区预览，三类额外信息均不提供。",
+        "initial": "manual.crop_read",
+        "current": "manual.crop_read"
+      },
+      {
+        "query": "灰瓦屋的旧版跟细化版，具体改过哪几扇门窗，版本记录是怎么写的？",
+        "previous": "",
+        "ids": [],
+        "category": "教学案例",
+        "criteria": "缺两个版本逐处门窗差异及变更记录。",
+        "initial": "hall.tour",
+        "current": null
+      },
+      {
+        "query": "这些点能用键盘切吗？按哪组键？",
+        "previous": "听雨轩在模型上显示的那一批热点要从哪里打开？",
+        "ids": [],
+        "category": "展厅导览",
+        "criteria": "缺听雨轩观察热点的键盘导航及快捷键定义。",
+        "initial": "hall.tour",
+        "current": "hall.tour"
+      },
+      {
+        "query": "分高了就表示病害变轻、修得更好吗？",
+        "previous": "我检查了选区的拍摄质量，补图也确认过位置了，在哪儿对照两次拍摄？",
+        "ids": [
+          "manual.capture_quality"
+        ],
+        "category": "照片会勘",
+        "criteria": "拍摄评分只检查曝光、细节等成像质量，不能说明病害或修缮效果。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "原来那个端口还能照填吗？重启以后从哪儿核对，两个实例能共用令牌吗？",
+        "previous": "我原先用的是独立预览，现在改连桌面版工作台，客户端配置要动吗？",
+        "ids": [
+          "manual.port"
+        ],
+        "category": "本机运行",
+        "criteria": "桌面端口在启动时分配，重启需查连接与授权，不应混用不同实例令牌。",
+        "initial": "manual.port",
+        "current": "manual.port"
+      },
+      {
+        "query": "小屏上那个切换入口藏在哪？总共有几版，能保持同一个角度比较吗？",
+        "previous": "想在手机展厅里看灰瓦屋从早期到现在的几个示例版本，怎么找？",
+        "ids": [
+          "gallery.house.versions"
+        ],
+        "category": "展厅导览",
+        "criteria": "说明窄屏展开版本与精度后选择示例版本，给出六版及同机位对照能力。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "复拍后文件摘要又变了，能拿它当构件编号吗？",
+        "previous": "",
+        "ids": [
+          "manual.identify"
+        ],
+        "category": "调查与编目",
+        "criteria": "区分文件比对与对象标识，应给建筑、构件稳定编号并附识别信息。",
+        "initial": "manual.identify",
+        "current": "manual.identify"
+      },
+      {
+        "query": "第一次打开还没申请模型密钥，想练看照片、排预算、揭开屋顶看看，各去哪儿试？",
+        "previous": "",
+        "ids": [
+          "workshop.quickstart"
+        ],
+        "category": "教学案例",
+        "criteria": "给出三个免密钥的内置体验，分别对应双图、预算工期和听雨轩揭顶。",
+        "initial": "workshop.quickstart",
+        "current": "workshop.quickstart"
+      },
+      {
+        "query": "瓦当和滴水各在什么瓦的哪一端？",
+        "previous": "",
+        "ids": [
+          "hall.eaves",
+          "manual.tileend"
+        ],
+        "category": "屋面与瓦作",
+        "criteria": "瓦当对应筒瓦末端，滴水对应板瓦前端。",
+        "initial": "manual.tileend",
+        "current": "manual.tileend"
+      },
+      {
+        "query": "手机照片的 EXIF 里存了经纬度，点开始观察发送给视觉服务之前，工作台会怎么处理这两个字段？",
+        "previous": "",
+        "ids": [],
+        "category": "照片会勘",
+        "criteria": "只说明何时发送图片，缺地理位置元数据的保留或清除规则。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "天气动画只剩静帧该查什么？选 144 帧就能跑满吗？",
+        "previous": "",
+        "ids": [
+          "settings.weather"
+        ],
+        "category": "界面设置",
+        "criteria": "排查动态背景、低性能模式及系统减少动态，说明帧率上限并非实际保证。",
+        "initial": "settings.weather",
+        "current": "settings.weather"
+      },
+      {
+        "query": "那最右一列和最下一行也算进去吗？",
+        "previous": "裁剪框的四个数字哪两个是起点，哪两个是终点？",
+        "ids": [],
+        "category": "照片会勘",
+        "criteria": "缺右、下边界是包含还是排除的坐标约定。",
+        "initial": "manual.pixel",
+        "current": "manual.pixel"
+      },
+      {
+        "query": "Windows 电脑第一次从源码跑完整工作台，要装哪些开发工具，先后运行哪两个脚本？",
+        "previous": "",
+        "ids": [
+          "workshop.stack"
+        ],
+        "category": "本机运行",
+        "criteria": "列明 Python 和 Node.js 的版本要求、npm，以及先准备环境再启动的脚本顺序。",
+        "initial": "workshop.stack",
+        "current": "workshop.stack"
+      },
+      {
+        "query": "电脑没装 Blender，内置三维展厅还能逛吗？能不能在这台机子上新建模型、做独立质检？",
+        "previous": "",
+        "ids": [
+          "manual.blender"
+        ],
+        "category": "建模与质检",
+        "criteria": "区分可直接浏览的展厅与依赖 Blender 的本机建模、独立质检。",
+        "initial": "manual.blender",
+        "current": "manual.blender"
+      },
+      {
+        "query": "碾玉装是真用玉吗？看绿色能断代吗？",
+        "previous": "",
+        "ids": [
+          "manual.jade"
+        ],
+        "category": "彩画记录",
+        "criteria": "解释这是与青绿设色有关的彩画做法，名称和颜色分别不能证明材质与年代。",
+        "initial": "manual.jade",
+        "current": "manual.jade"
+      },
+      {
+        "query": "能把她藏起来又留个入口吗？在哪改？",
+        "previous": "灵灵一直挡着我想点的按钮，位置能调整吗？",
+        "ids": [
+          "lingling.options"
+        ],
+        "category": "助手与问答",
+        "criteria": "说明从完整对话进入助手选项隐藏角色并保留入口，再从入口恢复。",
+        "initial": "lingling.options",
+        "current": "lingling.options"
+      },
+      {
+        "query": "手里有个 GLB，贴图是网上的链接，想拿进来优化。对打包方式和文件体积有什么要求？",
+        "previous": "",
+        "ids": [
+          "manual.import"
+        ],
+        "category": "建模与质检",
+        "criteria": "要求自包含 GLB、至多 24 MiB，不能自动加载外链。",
+        "initial": "manual.import",
+        "current": "manual.import"
+      },
+      {
+        "query": "留给同事复拍用的机位草图要标啥，照片里还要带上什么参照？",
+        "previous": "",
+        "ids": [
+          "manual.orientation"
+        ],
+        "category": "调查与编目",
+        "criteria": "草图标明机位、朝向和对象编号，画面保留可辨的固定参照物。",
+        "initial": "manual.orientation",
+        "current": "manual.orientation"
+      },
+      {
+        "query": "听雨书院的局部调查会出哪些结果？每局是随机抽的，还是固定的？",
+        "previous": "",
+        "ids": [],
+        "category": "书院行动",
+        "criteria": "缺调查结果清单和不同局生成结果的规则。",
+        "initial": "tingyu.action.survey",
+        "current": "tingyu.action.survey"
+      },
+      {
+        "query": "正式做记录前该清点哪些旧资料？两次照片里对不上的部位怎么记？",
+        "previous": "",
+        "ids": [
+          "manual.prior"
+        ],
+        "category": "调查与编目",
+        "criteria": "涉及旧图、维修与测绘记录，交代日期和机位差异，无法对应处保留不确定。",
+        "initial": "manual.prior",
+        "current": "manual.prior"
+      },
+      {
+        "query": "会勘报告能直接定损坏成因、判结构安全吗？",
+        "previous": "",
+        "ids": [
+          "desk.scope"
+        ],
+        "category": "档案与报告",
+        "criteria": "区分报告可追溯的照片观察与未核实的病因、内部及安全问题，需现场复核。",
+        "initial": "desk.scope",
+        "current": "desk.scope"
+      },
+      {
+        "query": "那只存参数呢？点哪儿，文件叫什么，里面有曝光吗？",
+        "previous": "我刚把展厅里调好的角度存成截图了，怎么只得到一张图片？",
+        "ids": [
+          "gallery.camera"
+        ],
+        "category": "展厅导出",
+        "criteria": "给出保存视角参数入口、JSON 文件名并核实曝光字段。",
+        "initial": "hall.export",
+        "current": "hall.export"
+      },
+      {
+        "query": "旧测绘图和早年的维修图说的尺寸对不上，档案里规定哪类图纸证据优先吗？",
+        "previous": "",
+        "ids": [],
+        "category": "调查与编目",
+        "criteria": "缺旧图互相矛盾时的分类优先级或裁决规则。",
+        "initial": "manual.prior",
+        "current": "manual.prior"
+      },
+      {
+        "query": "现场填完以后，能把这份记录套到另一张照片的报告上吗？原片还需另查吗？",
+        "previous": "出发前怎样从会勘报告导出现场复拍单，离线记照片编号？",
+        "ids": [
+          "manual.field_sheet"
+        ],
+        "category": "复拍与校核",
+        "criteria": "说明复拍记录只适配同一报告和版本，原片需另查。",
+        "initial": "manual.field_sheet",
+        "current": "manual.field_sheet"
+      },
+      {
+        "query": "听雨轩的高清版和 Blender 精修版各有多少三角面？",
+        "previous": "",
+        "ids": [],
+        "category": "展厅导览",
+        "criteria": "只列精度选项，未提供两个版本的三角面数。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "如果文字会商服务半天不回，客户端多久判超时，后台还会自动再试几次？",
+        "previous": "",
+        "ids": [],
+        "category": "助手与问答",
+        "criteria": "缺文字请求的超时设置与重试策略。",
+        "initial": null,
+        "current": null
+      },
+      {
+        "query": "哪个能独看斗拱？两个都能下 GLB 吗？",
+        "previous": "三维展厅的听雨轩和灰瓦屋分别有什么来头？",
+        "ids": [
+          "gallery.exhibits"
+        ],
+        "category": "展厅导览",
+        "criteria": "分别对照听雨轩和灰瓦屋的独看斗拱支持情况，并说明均能下载 GLB。",
+        "initial": null,
+        "current": "gallery.exhibits"
+      },
+      {
+        "query": "刚保存的选区名字打错一个字，位置是对的，想在原编号上改名该点哪个菜单？",
+        "previous": "",
+        "ids": [],
+        "category": "照片会勘",
+        "criteria": "缺保存后仅修改名称并保留原编号的操作说明。",
+        "initial": null,
+        "current": null
+      }
+    ]
+  },
+  "regression_v13": {
+    "size": 120,
+    "questions_sha256": "7d3c62cc095d3f17163572fba93c78fdf8c8a96fe45d3954ec7c063c974507cb",
+    "scores": {
+      "initial": {
+        "positive": 80,
+        "top1": 65,
+        "missing": 6,
+        "wrong_card": 9,
+        "negative": 40,
+        "refused": 30,
+        "false_answer": 10,
+        "verified_citations": 84
+      },
+      "current": {
+        "positive": 80,
+        "top1": 65,
+        "missing": 6,
+        "wrong_card": 9,
+        "negative": 40,
+        "refused": 31,
+        "false_answer": 9,
+        "verified_citations": 83
+      }
+    },
+    "with_history": {
+      "initial": {
+        "positive": 26,
+        "top1": 19,
+        "missing": 2,
+        "wrong_card": 5,
+        "negative": 14,
+        "refused": 11,
+        "false_answer": 3,
+        "verified_citations": 27
+      },
+      "current": {
+        "positive": 26,
+        "top1": 19,
+        "missing": 2,
+        "wrong_card": 5,
+        "negative": 14,
+        "refused": 11,
+        "false_answer": 3,
+        "verified_citations": 27
+      }
+    },
+    "original_coverage": {
+      "initial": {
+        "positive": 80,
+        "top1": 65,
+        "missing": 6,
+        "wrong_card": 9,
+        "negative": 40,
+        "refused": 30,
+        "false_answer": 10,
+        "verified_citations": 84
+      },
+      "current": {
+        "positive": 80,
+        "top1": 65,
+        "missing": 6,
+        "wrong_card": 9,
+        "negative": 40,
+        "refused": 31,
+        "false_answer": 9,
+        "verified_citations": 83
+      }
+    },
+    "new_cards_only": {
+      "initial": {
+        "positive": 0,
+        "top1": 0,
+        "missing": 0,
+        "wrong_card": 0,
+        "negative": 0,
+        "refused": 0,
+        "false_answer": 0,
+        "verified_citations": 0
+      },
+      "current": {
+        "positive": 0,
+        "top1": 0,
+        "missing": 0,
+        "wrong_card": 0,
+        "negative": 0,
+        "refused": 0,
+        "false_answer": 0,
+        "verified_citations": 0
+      }
+    },
+    "gains": [
+      46
+    ],
+    "regressions": [],
+    "failures": {
+      "initial": [
+        11,
+        22,
+        32,
+        35,
+        40,
+        46,
+        49,
+        53,
+        54,
+        59,
+        64,
+        68,
+        69,
+        70,
+        74,
+        77,
+        80,
+        88,
+        89,
+        93,
+        94,
+        96,
+        108,
+        116,
+        118
+      ],
+      "current": [
+        11,
+        22,
+        32,
+        35,
+        40,
+        49,
+        53,
+        54,
+        59,
+        64,
+        68,
+        69,
+        70,
+        74,
+        77,
+        80,
+        88,
+        89,
+        93,
+        94,
+        96,
+        108,
+        116,
+        118
+      ]
+    },
+    "predictions_sha256": "425397d4164c4238d008712c11b28c3c2d0dcd58a9630120b47090c3e2bee5f6"
+  },
+  "citations": {
+    "workshop.client": {
+      "id": "workshop.client",
+      "title": "下载客户端与本地档案位置",
+      "source": "客户端说明 · 安装与档案",
+      "evidence": "在网页版打开「更多 → 下载客户端」，查看 Windows 电脑或安卓手机的可用版本。Windows 独立版内置工作台，通过菜单「工作台 → 打开本地档案目录」查看本机数据。它和网页各自保留档案，不会自动同步。安卓客户端仍需连接后端。",
+      "answer_sha256": "4adbd76ce6ed879769a9eb3243b9a804a1b2c2db23d9e74b5c9f0417f77c0b48"
+    },
+    "tingyu.action.timber_repair": {
+      "id": "tingyu.action.timber_repair",
+      "title": "木构件保留修补",
+      "source": "听雨书院 · 行动条件",
+      "evidence": "听雨书院里，「木构件保留修补」的基础费用为 65000 元，耗时 10 天。需先完成局部调查。需先完成临时防护或屋面处理。以上是教学参数，请在执行前核对本局的确认窗口。",
+      "answer_sha256": "bb9b1ca762793742bede02ebc4698c4580ad05351fc2da66b9fb1eac5bac5eed"
+    },
+    "settings.opening": {
+      "id": "settings.opening",
+      "title": "跳过或重播初明",
+      "source": "界面意境 · 序章与动画",
+      "evidence": "首次进入首页默认播放 19.6 秒的《初明》，以后自动切换为快速版。可在「序章与动画」里选择每次使用的版本或关闭。播放时可点击画面或按 Esc、Enter 跳过。想重新观看，打开「设置 → 界面意境 → 高级设置 → 序章与动画 → 重新播放开场动画」。直达案例或展厅会跳过序章，系统减少动态时不自动播放。",
+      "answer_sha256": "848a6bdfabc304da664a74b912a015150fb37894fd8db7d92be310cd5f81b3d4"
+    },
+    "manual.assign": {
+      "id": "manual.assign",
+      "title": "外部建模接单",
+      "source": "docs/agent-mcp.md · 工作台连接与工具权限",
+      "evidence": "接单方只处理分派给该授权的工单，按木、瓦、石的顺序提交配色与依据。提交一次即进入本机构建，不重复创建任务。",
+      "answer_sha256": "be96ed0eeeeedf5d2697d85a222a18c1f7f096a9412910b0bc7cce93c47902d8"
+    },
+    "manual.pause": {
+      "id": "manual.pause",
+      "title": "暂停、恢复与取消",
+      "source": "docs/agent-center.md · 本机使用指南",
+      "evidence": "暂停后恢复会从当前工单重新执行，先核对执行记录、费用和输入。取消为终止操作，不能把重建任务当作自动重试。",
+      "answer_sha256": "d73e9a2c1bd8a41d5b5abc7d998282fe0eb82edff0105e7c90130f01d162ed4f"
+    },
+    "tingyu.acceptance": {
+      "id": "tingyu.acceptance",
+      "title": "验收与重新决策",
+      "source": "书院规则 · 验收与复盘",
+      "evidence": "验收要逐项核对屋面、调查记录、木构件和墙体，还要检查工期、支出加应急预留、替换范围。通过后可在「决策档案」选择一个节点，点「从此处重新决策」创建独立分支，对比支出和天数。",
+      "answer_sha256": "c5908d157c59240022c5eb506200e54bc5e91c33171d4c6e796b6c9b1b1c78db"
+    },
+    "manual.carry": {
+      "id": "manual.carry",
+      "title": "沿用意见的照片",
+      "source": "工作台源码 · backend/followup.py，desk/SurveyReport.tsx",
+      "evidence": "定向补拍只更新指定意见。其余意见沿用上次实际复核的版本和裁剪，不能把本轮新图当成它们的证据。",
+      "answer_sha256": "5ebcf3f87964d12ae32bf26dea55f98e56b25f554acf1194b51d87d3d563669e"
+    },
+    "manual.rail": {
+      "id": "manual.rail",
+      "title": "钩阑和望柱",
+      "source": "李诫《营造法式》卷三 · 石作制度",
+      "evidence": "沿平台或踏道边缘可见栏杆。分段处的竖向望柱和柱间栏板应分别编号，便于补图定位。",
+      "answer_sha256": "1df6580360978668eaef7cdfa68e56ccbf03b01a5c62aaff61adce58ff8c958f"
+    },
+    "manual.step": {
+      "id": "manual.step",
+      "title": "踏道与台阶",
+      "source": "李诫《营造法式》卷三 · 石作制度",
+      "evidence": "踏道连接不同标高的地面。可按级编号，分别记录踏面、前缘和接缝，区分缺损与铺砌接缝。",
+      "answer_sha256": "4fcde37dc4f9a28fed8cedbc5e812848e1d769343b931ba93f4e32b3f67fa71e"
+    },
+    "manual.ridge": {
+      "id": "manual.ridge",
+      "title": "栋与檩",
+      "source": "李诫《营造法式》卷五 · 大木作制度二",
+      "evidence": "檩类构件沿屋面横向承接椽子，最高处可见脊部的承托构件。照片里屋顶外露的脊饰与内部脊檩要分开记录。",
+      "answer_sha256": "8e86c0592920d2ae99bf415b21032b0ce10dd73fad0562192190ecedb139f82a"
+    },
+    "manual.fold": {
+      "id": "manual.fold",
+      "title": "举折与屋面曲线",
+      "source": "李诫《营造法式》卷五 · 大木作制度二",
+      "evidence": "举折用各段屋架高差组织屋面坡度。正面照片受透视影响，仅凭弯曲的檐线不能反推完整的举折尺寸。",
+      "answer_sha256": "a41ffa967ff3afa86c765c45ee1ad3c40abaea25ebefb55ca71cd1ba706174c1"
+    },
+    "manual.red": {
+      "id": "manual.red",
+      "title": "丹粉刷饰",
+      "source": "李诫《营造法式》卷十四及卷三十三、三十四 · 彩画作",
+      "evidence": "丹粉刷饰在《营造法式》中单列。拍摄时宜保留大片铺色和构件交界细节，分开记录现存颜色与推测的旧色。",
+      "answer_sha256": "08dfb3b3fc7fb1f7aa1d8dee8a8b8745693d333703e42cb2eca6be63abf28a35"
+    },
+    "hall.layers": {
+      "id": "hall.layers",
+      "title": "揭顶看梁架与结构分解",
+      "source": "三维展厅 · 分层研习",
+      "evidence": "在「3D 展厅」选择听雨轩。点「揭顶」移开屋盖，切到俯视能看清梁架和联系柱头的额枋。点「结构分解」可对照柱网、铺作和屋盖的层次。看完选「完整建筑」或「恢复默认视角」。",
+      "answer_sha256": "97ba7d5a2115cb864b53c53c01a58c0ea55df485214929844f7fcea94c86c2b7"
+    },
+    "manual.water": {
+      "id": "manual.water",
+      "title": "螭首位置",
+      "source": "李诫《营造法式》卷三 · 石作制度",
+      "evidence": "台基边缘常见外挑的雕刻石构件。记录是否有孔口和水迹，排水通路是否贯通还要现场核实。",
+      "answer_sha256": "6e9743c363e1c03e020cfa189c67f86e1e8f8842b35a36b9ca35bd5f9f9f374d"
+    },
+    "hall.dougong": {
+      "id": "hall.dougong",
+      "title": "斗拱的作用与定位",
+      "source": "三维展厅 · 构件讲解",
+      "evidence": "斗拱位于柱头或额枋上。斗像小木座，栱像横托臂，一起承托出檐，把上部荷载传给柱子。在听雨轩点「独看斗拱」，或在「定位构件」里选「斗拱」，可近看层层交搭的位置。",
+      "answer_sha256": "b7a892a693eb51681dd4f00b464cd79651755a33014633375a6916f77c2024d6"
+    },
+    "manual.ni": {
+      "id": "manual.ni",
+      "title": "泥道栱",
+      "source": "李诫《营造法式》卷四 · 大木作制度一",
+      "evidence": "泥道栱位于栌斗口内，沿立面方向展开。观察时把它与向外挑出的华栱对照，记录相交位置。",
+      "answer_sha256": "8e673976173fe7a701bd9db9ebc72834f5da9e1efc82b4357f12dd708497c582"
+    },
+    "tingyu.action.protect": {
+      "id": "tingyu.action.protect",
+      "title": "临时防护",
+      "source": "听雨书院 · 行动条件",
+      "evidence": "听雨书院里，「临时防护」的基础费用为 10000 元，耗时 1 天。以上是教学参数，请在执行前核对本局的确认窗口。",
+      "answer_sha256": "c4b0a69e2c7c60522e1f8725a0830af6aa6f14a9fc33c4b2038856df4d419114"
+    },
+    "manual.color": {
+      "id": "manual.color",
+      "title": "五彩遍装",
+      "source": "李诫《营造法式》卷十四及卷三十三、三十四 · 彩画作",
+      "evidence": "五彩遍装是宋代彩画作中的一类做法。辨识时应连同构件、分区、纹样与设色关系一起记录，照片色偏不能用于复原原色。",
+      "answer_sha256": "04c59fc92acbd4d0c447606a049a237a5477532d11de21cabf27e05b58e107d5"
+    },
+    "manual.export": {
+      "id": "manual.export",
+      "title": "导出图文记录",
+      "source": "工作台源码 · backend/followup.py，desk/SurveyReport.tsx",
+      "evidence": "打开会勘报告，选择「打印 / 另存为 PDF」可查看原图、选区、版本与复核栏。用「导出 Markdown」保留文字记录，机器处理可选「导出报告 JSON」。",
+      "answer_sha256": "594329c0fb828d346af9a845da2604d7e61edadd2652845334ea86ef0475d3a6"
+    },
+    "hall.export": {
+      "id": "hall.export",
+      "title": "保存视角截图与 GLB",
+      "source": "三维展厅 · 截图与导出设置",
+      "evidence": "展厅模型载入后，点「下载 GLB」保存三维文件。需要当前视角的图片时，展开「截图与导出设置」，选择是否使用中性底色，再点「保存当前视角截图」。材质高亮只用于讲解，不会改写 GLB。",
+      "answer_sha256": "d50707609b2d4fcbc61e15aee67c27d22b6e7ab2e66e192172525cc111741e0d"
+    },
+    "manual.reuse": {
+      "id": "manual.reuse",
+      "title": "适应性使用",
+      "source": "ICOMOS《威尼斯宪章》1964 年，第 1、4–8、11、13 条",
+      "evidence": "第 5 条关注有社会用途的使用与保护的协调。记录拟用功能会影响的空间和装饰，具体方案需经专业评估。",
+      "answer_sha256": "f76dbe5eabeab2067e1d2ed4ab14b68cff1667d6151eee31e950ce83d846981c"
+    },
+    "desk.timeline": {
+      "id": "desk.timeline",
+      "title": "为什么补拍后还能看见旧结论",
+      "source": "工作台手册 · 从初次观察到补图更新",
+      "evidence": "先点卡片里的「查看观察版本」，对照原判断、新证据、更新后的判断与变化理由。框错位置可以用「纠正原图选区」另存新版本，旧框仍能回看。补拍时若无法确认两张照片是同一处，应保留未合并的记录。",
+      "answer_sha256": "ae88de12dfcf237f55ae043f43c5a0a793b04035d630c6ee155391049ade41e3"
+    },
+    "manual.ang": {
+      "id": "manual.ang",
+      "title": "昂的方向",
+      "source": "李诫《营造法式》卷四 · 大木作制度一",
+      "evidence": "昂可在铺作中斜向伸出。照片常只拍到外露的昂嘴，里端与梁架如何连接要另找剖面或现场记录。",
+      "answer_sha256": "12ec247941969daf334c2231e8c75f76624fbb0c63c6d735df235a82712cb547"
+    },
+    "manual.juan": {
+      "id": "manual.juan",
+      "title": "卷杀轮廓",
+      "source": "李诫《营造法式》卷四 · 大木作制度一",
+      "evidence": "卷杀是对构件端部等处作分段削收的处理。端部收窄可能是原设计，记录时宜和相邻同类构件对照。",
+      "answer_sha256": "33898d31642853fdecfdfc26aa1e00cc5b8f2c9e6a46d770ccf9e706e7d148ee"
+    },
+    "lingling.options": {
+      "id": "lingling.options",
+      "title": "清空对话和调整角色位置",
+      "source": "灵灵助手 · 助手选项",
+      "evidence": "点击灵灵打开完整对话，再点右上角「助手选项」。要清除本次聊天，依次点「清空对话」「确认清空本次对话」。要调整角色，选「恢复默认位置」或「隐藏角色，保留入口」。从保留的入口打开选项即可重新显示角色。",
+      "answer_sha256": "0a39b790299f5d5166cb43a7e2d495f172895daa2c4397c1d47af4df79286a56"
+    },
+    "manual.halo": {
+      "id": "manual.halo",
+      "title": "叠晕",
+      "source": "李诫《营造法式》卷十四及卷三十三、三十四 · 彩画作",
+      "evidence": "叠晕可从相邻的深浅色带观察。应记录色带顺序、宽度和轮廓，并排除反光或压缩造成的假边缘。",
+      "answer_sha256": "41ce8430c0867f27af8787628094c9b90cdc8c6a47bc9d57ff431ecd1fd9f4be"
+    },
+    "manual.hua": {
+      "id": "manual.hua",
+      "title": "华栱出跳",
+      "source": "李诫《营造法式》卷四 · 大木作制度一",
+      "evidence": "从正面往外伸出的栱可看出铺作向檐外的层次。宋式资料中常见「华栱」，宜配合侧视图判断出跳。",
+      "answer_sha256": "15e28a40ac1c1422c2e12d8fca05658488fbe1f06e94899a146f74dc955798b2"
+    },
+    "manual.tiles": {
+      "id": "manual.tiles",
+      "title": "板瓦与筒瓦",
+      "source": "李诫《营造法式》卷十三 · 瓦作制度",
+      "evidence": "板瓦形成排水的凹面，筒瓦常覆盖相邻瓦列的接缝。顺坡拍摄有助于区分瓦垄和阴影。",
+      "answer_sha256": "0c6834cf3a2e7145aaa6fbddadfc98cbed5465830e24fce4682ec54586af214c"
+    },
+    "archive.report": {
+      "id": "archive.report",
+      "title": "找回会勘并导出报告",
+      "source": "数字档案 · 检索与导出",
+      "evidence": "在「数字档案」按选区名称或照片编号检索。点「继续会勘」恢复记录，点「卷内记录」看编号和证据。导出时，打开案名旁的「更多操作」并点「导出报告 JSON」。打开会勘报告还可导出 Markdown 或打印为 PDF。只做全图预览或观察还不会立卷，需先确认局部框选。",
+      "answer_sha256": "bdaea7f3773ee0db2db11bf0df527c435de5037cdbe696943e0c7e1ed2d80ed6"
+    },
+    "hall.courtyard": {
+      "id": "hall.courtyard",
+      "title": "从庭院到门窗和匾额",
+      "source": "听雨轩 · 庭院与立面",
+      "evidence": "在听雨轩的「定位构件」分别选「庭院」「门窗」「听雨轩匾额」。庭院可看竹石和台基的间距，门窗可沿门缝、横档核对格心，横匾则可近看字面、边框与挂接位置。",
+      "answer_sha256": "fc35b91b892b9703f35304aad2a6e999d9402175776d4d38984683e97a2c6599"
+    },
+    "tingyu.rain": {
+      "id": "tingyu.rain",
+      "title": "第 8 天降雨如何结算",
+      "source": "书院规则 · 降雨与时序",
+      "evidence": "听雨书院在第 8 天先结算降雨，再结算当天行动。此时若临时防护和屋面处理都还没完成，后续墙体处理会增加 15000 元和 2 天。在第 8 天当天才完工也来不及。该规则只用于教学推演。",
+      "answer_sha256": "ff8aad54b37189e6eb9a6d389c50f9ea1f184b54068df66dab0eb72700598dae"
+    },
+    "desk.effect": {
+      "id": "desk.effect",
+      "title": "切换相机取景和线描对照",
+      "source": "照片会勘 · 显示效果",
+      "evidence": "首次进入照片会勘首页默认显示「相机取景」。点「画面」可切换到「线描对照」，下次会记住手动选择。相机取景用光圈和上下往返的金线，点击取景框可选择文件，不开启摄像头。线描可拖动对照。首页演示只在本机播放。选图后可在「观察动效」切换，只有在等待观察回复时才显示扫线。低功耗或关闭动效时不自动扫描。",
+      "answer_sha256": "08bdf3a5495fc37bb20d911bb7fe81db2fcab3c6afdbc98f4fd1144a1b4f833b"
+    },
+    "desk.crop": {
+      "id": "desk.crop",
+      "title": "框选细节与双角色复核",
+      "source": "工作台手册 · 手动框选",
+      "evidence": "选好照片后点「框选细节」，拖出矩形并命名，点「观察这里」。确认后会保存原图、真实裁剪和区域编号。看图员先观察，复核员再用同一对图逐条核对。点选区卡片可回到原图检查位置。没有视觉密钥时也可以保存和核对裁剪。",
+      "answer_sha256": "6608cc0a7c1f501768755e733f90f631a94acdbaebc1a019e8e2a9186507a297"
+    },
+    "manual.pu": {
+      "id": "manual.pu",
+      "title": "铺作的位置分类",
+      "source": "李诫《营造法式》卷四 · 大木作制度一",
+      "evidence": "宋式铺作可按所在位置区分。先沿柱网找柱头，再辨认两柱之间的补间铺作和角部的转角铺作。",
+      "answer_sha256": "6abdc76d041e61051389840c948a978d9172cbafab9097a73306f6dc5b982f44"
+    },
+    "hall.columns": {
+      "id": "hall.columns",
+      "title": "立柱、柱础和台基",
+      "source": "听雨轩 · 柱脚与基础",
+      "evidence": "在听雨轩依次定位「朱漆立柱」「柱础」「台基」。圆柱上细下粗，石础承托柱脚，台明抬高室内地坪。核对实景时先看木石交界有无潮痕和缝隙，再看踏步高差、石缝积水。",
+      "answer_sha256": "da9e953ef0e01740788936a2aafc4c1f07344c0a3c5e5c77f7abaae5dde613d3"
+    },
+    "manual.ack": {
+      "id": "manual.ack",
+      "title": "如何确认页面操作成功",
+      "source": "docs/agent-mcp.md · 工作台连接与工具权限",
+      "evidence": "先核对目标页。已排队或已下发不代表执行成功，须等页面回执 succeeded 且 ok 为真。超时应报告未确认，先查状态，避免重复派发。",
+      "answer_sha256": "4270d9ff62e6f8915f70f812f83146c28e886db00d8f834df62fb0de147cb93e"
+    },
+    "hall.tour": {
+      "id": "hall.tour",
+      "title": "听雨轩展厅与构件热点",
+      "source": "三维展厅 · 听雨轩",
+      "evidence": "在「3D 展厅」选择听雨轩，可用「沉浸式导览」浏览宋式书斋，或点「显示热点」查看 12 个观察点。模型精度可选轻量、标准、高清或 Blender 精修。窄屏先展开「版本与精度」。灰瓦屋是另一个教学示例，能用的操作有所不同。",
+      "answer_sha256": "fd1fb4e2d448e112f660e71eef10e18ac247cf2c03620178612990de4076057d"
+    },
+    "manual.scope": {
+      "id": "manual.scope",
+      "title": "读取选区照片的权限",
+      "source": "docs/agent-mcp.md · 工作台连接与工具权限",
+      "evidence": "查项目需要 read，读取照片预览另需 photos。先核对照片编号、区域名和坐标，R-02 对应整数 2。没有选区时不要擅自退回整图。",
+      "answer_sha256": "808dc87be0c243a9cc0d5fa08b1b208eb2577b303cc7b273bea9fa6f9633c9a1"
+    },
+    "tingyu.start": {
+      "id": "tingyu.start",
+      "title": "听雨书院的预算和工期",
+      "source": "书院规则 · 初始状态",
+      "evidence": "听雨书院的初始教学预算为 200000 元，工期 30 天。先看屋面、木构架和墙体的证据，再预留应急预算并比较行动顺序。查看方案不会扣费，确认执行才结算。进入书院问「当前进度」可核对这一局的实际余额和天数。",
+      "answer_sha256": "aaa918885265f454b266546a2b90adfe3234c3a3d27f99a24de6ed3c0641a19f"
+    },
+    "manual.approve": {
+      "id": "manual.approve",
+      "title": "需要本人审批的任务",
+      "source": "backend/collab/dispatch.py · approval，docs/agent-mcp.md · 外部接单",
+      "evidence": "协作中心的视觉会勘和本机 Codex 建模规划工单需本人逐单审批。先核对接收方、发送内容和费用，项目令牌不能代替审批。已授权的外部 MCP 客户端可能自行把获准读取的资料转交服务商，这一步不经过工作台逐单审批。接入前请核对客户端隐私与费用设置。",
+      "answer_sha256": "9c4d46101c4aff071cd3ddfb6f4005ef2736d161880be620a9f43f952c1b85c5"
+    },
+    "manual.revoke": {
+      "id": "manual.revoke",
+      "title": "撤销授权",
+      "source": "docs/agent-center.md · 开始使用，backend/collab/ledger.py · stop",
+      "evidence": "尚未授权时，不要向对方签发令牌。已有授权时，在协作中心核对照片项目，进入「连接与授权」，按接入方名称和编号找到对应的一项，点「撤销授权」后核对状态。该授权下未完成的活动任务会停止，草稿保留。为保留其他授权，请勿点「全部停止」。撤销无法收回已发出的资料，已提交的请求仍可能计费。",
+      "answer_sha256": "4b90ac05522c547c9f7748f30ae5a90290c3cd42198ad3cbcd7014e3fa4f701f"
+    },
+    "manual.pixel": {
+      "id": "manual.pixel",
+      "title": "如何理解像素框",
+      "source": "工作台源码 · backend/followup.py，desk/SurveyReport.tsx",
+      "evidence": "SHA-256 用来比对原文件，像素框依次记录左、上、右、下边界。按照片显示方向核对裁剪，同一构件在补图里仍需独立框选。",
+      "answer_sha256": "b2b0ed356fbf4a46dc9ce283bc55a366a5e4f482134c870265aac35f90baade6"
+    },
+    "case.qinian": {
+      "id": "case.qinian",
+      "title": "祈年殿五章调查",
+      "source": "工作台手册 · 免密钥档案",
+      "evidence": "在「祈年殿案例」先独立观察 R-01，把能看清和不能确认的地方分开记录，再对照另一张照片与模型原话。两张公开照片拍于不同年份，远景做过受控遮挡。案例没有已确认的修复图或同源三维模型。",
+      "answer_sha256": "49ab9bb138e3d8ea717ce5b33990d36a618ea17233a59312b631b18553780b75"
+    },
+    "desk.upload": {
+      "id": "desk.upload",
+      "title": "上传照片并开始观察",
+      "source": "工作台手册 · 上传现场照片",
+      "evidence": "在「照片会勘」选择或拖入 JPG、PNG 或静态 WebP，单张不超过 10 MiB 和 2400 万像素。先看原图，点「开始观察」后才把照片发给已配置的视觉服务。观察时请区分可见细节、值得放大的位置和看不清的部分。",
+      "answer_sha256": "8792c8918c97bf70c2d7f881eefb962b14e7a0d7ad2f81a3f23c935f29f3b013"
+    },
+    "manual.uncertain": {
+      "id": "manual.uncertain",
+      "title": "什么情况下不合并补图",
+      "source": "工作台源码 · backend/followup.py，desk/SurveyReport.tsx",
+      "evidence": "若不是同一处或无法确认，不合并新判断。保留请求供复查，重新核对机位与周边构件后再决定是否补拍。",
+      "answer_sha256": "94fd6f47bab7c883220f068d350d6f09f0e7c1bd52401808d18591caa94d617c"
+    },
+    "manual.board": {
+      "id": "manual.board",
+      "title": "搏风板",
+      "source": "李诫《营造法式》卷五 · 大木作制度二",
+      "evidence": "山面沿坡设置的板状构件可与搏风板图样对照。记录板端和屋面交接，不把边缘暗线直接判作裂缝。",
+      "answer_sha256": "d3a467241b1895627bc3d7c5015330db1690e0f9b57390308fec2df97ab76d9b"
+    },
+    "manual.crop_read": {
+      "id": "manual.crop_read",
+      "title": "局部盲读与正式会勘",
+      "source": "工作台源码 · backend/crop_reader.py",
+      "evidence": "框选后点「检查拍摄质量」。只有明确启用并校验通过的本机服务才提供「本机局部盲读」。它只看刚检查的选区预览，收不到整图、旧判断或备注。描述与推测仍需另证，切换选区即清除，不会写入正式报告或自动转到云端。",
+      "answer_sha256": "9674c36e624def8fa8cadc4044301808c91c281fb64ed6cd97df88b418813c1b"
+    },
+    "tingyu.compare": {
+      "id": "tingyu.compare",
+      "title": "保留优先和节用优先",
+      "source": "工作台手册 · 书院教学决策",
+      "evidence": "保留优先先做防护和调查，争取保留修补。节用优先把屋面处理提前，调查后再考虑局部替换。两种木构件行动互斥。调查前后续方案显示「待确认」，实际调查后再核对范围、费用及工期。",
+      "answer_sha256": "e4af9befd9ed1c9e226c7bd3914d2411d05ade1c5a8d0c2eb5428214b264af93"
+    },
+    "manual.advice": {
+      "id": "manual.advice",
+      "title": "分派修缮建议",
+      "source": "docs/agent-center.md · 本机使用指南",
+      "evidence": "在协作工作台点「新建任务」，选照片或已保存的选区，任务类型选「修缮建议」，核对分派给「档案复核」，指定斗拱、柱身等对应构件。写明范围及起草要求，先保存草稿，核对后运行。打开任务查看建议，结果仍须人工复核，不能直接用于工程。",
+      "answer_sha256": "1609867264af5f77d27819b5891adbd9202f55d99348a8f0abba5a18234485a2"
+    },
+    "workshop.scenes": {
+      "id": "workshop.scenes",
+      "title": "区分听雨轩、听雨书院和祈年殿",
+      "source": "项目说明 · 三个入口",
+      "evidence": "听雨轩在「3D 展厅」里，用原创宋式书斋模型认识构件。听雨书院是虚构的保护决策推演，练习安排行动、预算和工期。祈年殿案例则用公开照片复核 AI 判断。三者的照片、预算和模型不能互相充当证据。",
+      "answer_sha256": "f10e5c4acbe87eae36c3ac4f20df141c2a2a162bc31ef033fe6bb370cc3a4e90"
+    },
+    "manual.draft": {
+      "id": "manual.draft",
+      "title": "工单草稿能否修改",
+      "source": "docs/agent-center.md · 本机使用指南",
+      "evidence": "只编辑尚未执行的草稿。外部助手应先取最新工单，带回原更新时间并只提交指定字段。版本冲突时先重读。本人编辑会收回原授权对草稿的修改权。",
+      "answer_sha256": "72f1fc6afee999e8d1aac7649df03ac3b27f1e3c2aefc26f314fdaad14fec4c2"
+    },
+    "manual.ling": {
+      "id": "manual.ling",
+      "title": "令栱和出跳端部",
+      "source": "李诫《营造法式》卷四 · 大木作制度一",
+      "evidence": "观察出跳最外端沿檐面横向设置的栱，可与令栱图样对照。拍摄斜侧面有助于确认它与里层的前后关系。",
+      "answer_sha256": "27f6ef9ad7e119c7ded60725f84fa06baa4b16c668c7c10b4d0339d8f8e226ea"
+    },
+    "manual.roles": {
+      "id": "manual.roles",
+      "title": "看图员和复核员",
+      "source": "工作台源码 · backend/followup.py，desk/SurveyReport.tsx",
+      "evidence": "看图员先写事实、推测与局限，复核员结合原图、局部和初审逐条核对。两个角色可以使用同一模型，复核员会读到初审意见，仍可能一起看错。",
+      "answer_sha256": "ebd369c36f91e9688134feca12fd186b995dae788bad67fb4188c14520248a57"
+    },
+    "lingling.roam": {
+      "id": "lingling.roam",
+      "title": "恢复全站漫步",
+      "source": "灵灵助手 · 漫步与固定",
+      "evidence": "灵灵默认在首页漫步，在工具页停靠。点「更多 → 灵灵漫步」切换，也可在「助手选项」选择「恢复全站漫步」解除拖动固定。若只看到「暂停全站漫步」，说明开关已开。再检查安静模式、低性能模式、动态背景及系统减少动态。最小化聊天窗，移开鼠标并离开输入框，空闲几秒后观察。",
+      "answer_sha256": "2b7fab7f0ffd022e704875b890e8d3ac9987669777ab2804080af9cf837b7b17"
+    },
+    "manual.field_sheet": {
+      "id": "manual.field_sheet",
+      "title": "复拍单的离线交接",
+      "source": "工作台源码 · desk/FieldReturn.tsx",
+      "evidence": "在报告里点「导出现场复拍单」。现场勾选并填照片编号，另存交接副本或导出无图 JSON。回到同一报告展开「核对现场复拍记录」，选择 JSON，逐项核对。其他照片或已变化的版本不能套用。记录只在本页显示，原片需另行核查。",
+      "answer_sha256": "b389e7fe918694effe4bcf1c54c59dec813bc391fee712f4ccec19082baf6ad0"
+    },
+    "manual.version": {
+      "id": "manual.version",
+      "title": "模型版本与采用",
+      "source": "docs/agent-center.md · 本机使用指南",
+      "evidence": "在模型审阅区对照各版的输入、尺寸、质量报告和警告。采用或拒绝由本人决定，质检通过不表示符合历史原貌。",
+      "answer_sha256": "26eab573b93637f06aa9e7e775ab2cfa7f4d93aa0ad50be5c18d049ede1cf428"
+    },
+    "manual.port": {
+      "id": "manual.port",
+      "title": "工作台连接端口",
+      "source": "docs/agent-mcp.md · 工作台连接与工具权限",
+      "evidence": "本机网页主站用 8000，独立预览用 8256。桌面版使用启动时分配的端口，按「连接与授权」显示配置；重启后重新核对，不能混用令牌。",
+      "answer_sha256": "5d90476b605dfaf66fb718381e2e9af16a5ce8f1366c9d274b1639a3404d26b6"
+    },
+    "manual.identify": {
+      "id": "manual.identify",
+      "title": "记录对象的唯一标识",
+      "source": "ICOMOS《古迹、建筑群和遗址记录原则》1996 年 · 方法、内容与管理",
+      "evidence": "给建筑与构件分配稳定编号，记录位置、名称、日期和记录者。文件摘要用于比对文件，不能代替建筑或构件编号。",
+      "answer_sha256": "a1adf745f6582b264e683633e6976ec04b818185008a19ddd10eee2e5198e4b3"
+    },
+    "workshop.quickstart": {
+      "id": "workshop.quickstart",
+      "title": "免密钥体验",
+      "source": "项目说明 · 第一次体验",
+      "evidence": "先打开「祈年殿案例」比对照片，再到「听雨书院」试排预算和工期，最后进「3D 展厅」揭开听雨轩屋顶。这三个内置体验都不需要模型密钥。用自己的照片做 AI 观察时才需要可用的视觉服务。",
+      "answer_sha256": "e85c28bce8fda06137fc20f73f5d36d28806846c5e00e01eb3a70dfa534c7b36"
+    },
+    "manual.tileend": {
+      "id": "manual.tileend",
+      "title": "瓦当与滴水",
+      "source": "李诫《营造法式》卷十三 · 瓦作制度",
+      "evidence": "檐端可对照筒瓦端头与板瓦前端。前者常见圆形瓦当，后者常有下垂的滴水边，宜正面和斜侧面各存一图。",
+      "answer_sha256": "38bbf06efa5ceadfad32a449de0dea59ce108449e580ac67699338f971cfe4b7"
+    },
+    "settings.weather": {
+      "id": "settings.weather",
+      "title": "天气动画与帧率",
+      "source": "界面意境 · 天气与帧率",
+      "evidence": "在「设置 → 界面意境」选天气，展开「高级设置」调帧率。天气默认每秒 60 帧，可选 30、60、90、120、144 帧或跟随屏幕。上限不代表设备一定能达到。若只能看见静帧，检查动态背景、低性能模式和系统减少动态设置。",
+      "answer_sha256": "2a49390c4b8757014f5f017ff99f6971e8a3fa0775efc1df9f3da2b364e74116"
+    },
+    "workshop.stack": {
+      "id": "workshop.stack",
+      "title": "前后端与本机运行",
+      "source": "项目说明 · 开发与验证",
+      "evidence": "前端使用 React、TypeScript 和 Vite，后端使用 FastAPI 与 SQLite，完整工作台可在项目虚拟环境运行 python -m backend.local_server。只启动基础服务会缺少协作中心。Windows 源码版准备 Python 3.11 以上版本、Node.js 22 和 npm，首次先运行 scripts/setup.ps1，再运行 scripts/start.ps1。独立版客户端已内置本地工作",
+      "answer_sha256": "a76ad27f9b6fc7cf71ce2878681a31256c9abf1c3d381998e2003786ace769df"
+    },
+    "manual.blender": {
+      "id": "manual.blender",
+      "title": "未安装 Blender 时可用的功能",
+      "source": "docs/agent-center.md · 本机使用指南",
+      "evidence": "没装 Blender 仍可查看照片、标注选区、整理档案、起草修缮建议、读会勘报告、练习祈年殿双图辨错和浏览内置三维展厅。新建本机模型和独立质检需要可用的 Blender。真实视觉会勘另需视觉模型。",
+      "answer_sha256": "e8f00c6294b2b978d2e0aa8978232de7cc4442601a8ddc5193d59a075f92f740"
+    },
+    "manual.jade": {
+      "id": "manual.jade",
+      "title": "碾玉装",
+      "source": "李诫《营造法式》卷十四及卷三十三、三十四 · 彩画作",
+      "evidence": "碾玉装是彩画做法的名称，与青绿设色有关。不能由「玉」字推断构件材质，更不能仅凭绿色认定年代。",
+      "answer_sha256": "155b0852ace67242acac212360e6210be3ceaf7a945c720c529a6fe8b2fbd163"
+    },
+    "manual.import": {
+      "id": "manual.import",
+      "title": "导入已有模型",
+      "source": "docs/agent-geometry.md · 模型质量边界",
+      "evidence": "导入文件须为自包含 GLB，大小不超过 24 MiB。优化时引用源版本建新任务，并保留原件。外链资源不能随模型自动加载。",
+      "answer_sha256": "ea8ccc6c29a4a7423e1b40f16e5518934e68ea707964ed47ec27aadf11b89edc"
+    },
+    "manual.orientation": {
+      "id": "manual.orientation",
+      "title": "拍摄方位",
+      "source": "ICOMOS《古迹、建筑群和遗址记录原则》1996 年 · 方法、内容与管理",
+      "evidence": "在平面草图上注明机位、朝向与对象编号。为补拍保留可辨的固定参照物，照片裁剪另记原图位置。",
+      "answer_sha256": "fc4d84efa604fbe3efc3c47c1cc68d70980a258338308d8b39a62addab09406c"
+    },
+    "tingyu.action.survey": {
+      "id": "tingyu.action.survey",
+      "title": "局部调查",
+      "source": "听雨书院 · 行动条件",
+      "evidence": "听雨书院里，「局部调查」的基础费用为 15000 元，耗时 3 天。以上是教学参数，请在执行前核对本局的确认窗口。",
+      "answer_sha256": "e6d92808ee18220025d64f2c314f4b16883c08d312535f0f726dfedb7e50adf4"
+    },
+    "manual.prior": {
+      "id": "manual.prior",
+      "title": "既有记录的核对",
+      "source": "ICOMOS《古迹、建筑群和遗址记录原则》1996 年 · 方法、内容与管理",
+      "evidence": "开始记录前先清点旧图、历次维修记录和既有测绘。比较照片时交代日期和机位差异，无法对应的部位注明不确定。",
+      "answer_sha256": "883b1dab59263237b408af803c631a3b88e7dcaa37e320b02e6a413904d6a80f"
+    },
+    "desk.scope": {
+      "id": "desk.scope",
+      "title": "报告能证明什么",
+      "source": "工作台手册 · 会勘报告与证据",
+      "evidence": "会勘报告能说明照片中观察到什么、证据对应哪个选区、哪些判断还有疑问。仅凭照片无法确定隐蔽部位、结构安全和损坏成因。请保留原图和待核实项，交由专业人员现场复核。报告、修复效果图和推测的模型都不能直接作为施工依据。",
+      "answer_sha256": "7a233d65dc2c8b053aa5f0f9bbdfb063cbbcac4dfc0cc7e5ff6a9bba74e246f8"
+    },
+    "desk.observation.visibility": {
+      "id": "desk.observation.visibility",
+      "title": "恢复已清除的观察卡",
+      "source": "frontend/src/features/desk/DetailRegions.tsx · 局部观察卡",
+      "evidence": "要撤回清除操作，在「照片会勘」打开原来那张照片，到「局部观察卡」点「查看已清除」，找到对应卡片后点「恢复观察卡」。「清除此卡」和「清除全部」只会收起观察卡，原图和档案仍保留。",
+      "answer_sha256": "c14e465ffb220ed9a44e707dffebc7a0dd6e6f1eae83d35c5110dc9a0732d860"
+    },
+    "desk.retake.position": {
+      "id": "desk.retake.position",
+      "title": "补拍后核对同一部位",
+      "source": "README.md · 核对位置 · frontend/src/features/desk/RetakeWorkspace.tsx · FollowupPanel.tsx",
+      "evidence": "我看不到照片，换角度后需要人工确认位置。在「照片会勘」为原选区「请求补图」，保存请求后「选择补充照片」，点「展开比对」。可用「按前图找位」试填候选，或点「用两张原片校准」后「试填参考位」。试填只移动补图框，可重画，不会提交。放大两处裁剪，核对相邻构件和边缘，再选「同一处」「不同处」或「无法确认」。",
+      "answer_sha256": "4c8d02afa07acfbdeba18180a7a858e9d2d9a2b1980172328addc4b85a8718dd"
+    },
+    "desk.field.correction": {
+      "id": "desk.field.correction",
+      "title": "补正现场复拍记录",
+      "source": "frontend/src/features/desk/FieldReturn.tsx · FieldSheet.tsx · fieldRuntime.ts",
+      "evidence": "「核对现场复拍记录」只在本页读取无图 JSON，不能在核对页修改或回传记录。请拍摄人回到「现场复拍单」或保存的交接副本，对照原片补勾已拍项目、核对照片编号，重新点「导出无图 JSON」。收到新文件后，在对应报告或同版接收页点「读取复拍记录」重新核对。",
+      "answer_sha256": "f13e4762771f6be2684ede81cc086b278b68b008c649bec63aa62597a3dc1085"
+    },
+    "gallery.exhibits": {
+      "id": "gallery.exhibits",
+      "title": "两个展厅示例的区别",
+      "source": "frontend/src/features/viewer/SampleViewer.tsx · ViewerPanel.tsx · viewerState.ts",
+      "evidence": "听雨轩是宋式书斋教学模型，可选模型精度、显示热点、定位构件，还能用「揭顶」「结构分解」或「独看斗拱」观察结构。灰瓦屋是原创庭院示例，可切换历史版本，在同一机位对照细节，没有上述分层和热点操作。两个示例都能保存视角截图、下载 GLB。",
+      "answer_sha256": "a46da7b5404c380fa853cf8dee1a00c5dc5ca4b9e870b89b6fc9571f15b7cd1f"
+    },
+    "manual.beast": {
+      "id": "manual.beast",
+      "title": "脊兽辨认",
+      "source": "李诫《营造法式》卷十三 · 瓦作制度",
+      "evidence": "屋脊上可见多种兽形装饰。先标明所在屋脊、朝向及可见数量，遮挡部分留空，不能凭单张照片推定建筑等级。",
+      "answer_sha256": "4613fc19e2e08ba56f35dc46373e97c3c0cfbf36e46f66c84bb22f2e3d2ea989"
+    },
+    "manual.bays": {
+      "id": "manual.bays",
+      "title": "开间和总宽",
+      "source": "docs/agent-geometry.md · 模型质量边界",
+      "evidence": "开间按面阔方向的柱间划分。建模参数中的宽度指总宽，单位米。若没有实测值，须取得同意并把假设写入备注。",
+      "answer_sha256": "ecbc589f87a6ec89a22c8eb8321c164261d07ba02bf6653f2024ee178d5feca1"
+    },
+    "principle.k-12": {
+      "id": "principle.k-12",
+      "title": "补配应尊重整体并可辨识",
+      "source": "ICOMOS，《威尼斯宪章》（1964），第 12 条",
+      "evidence": "《威尼斯宪章》第 12 条要求补配与整体协调，同时可与原作区别，避免混淆历史证据。教学释义。",
+      "answer_sha256": "774c5065e1d44f6b4b0b8c1851cee8bf62b2b23d235b29c79c71d2ac8316d447"
+    },
+    "desk.retake": {
+      "id": "desk.retake",
+      "title": "补拍同一部位",
+      "source": "工作台手册 · 补拍复核",
+      "evidence": "在需要核实的意见上发起补拍，在新图上重新框选同一部位。先对照相邻构件确认位置，再比较两次裁剪。新版本会保留旧判断和证据，遮挡或模糊仍在时应保留不确定结论。",
+      "answer_sha256": "c5515f8973a77ec4113f6fee1e8b630db05dcb850b903895114f51d7607dcfde"
+    },
+    "manual.capture_quality": {
+      "id": "manual.capture_quality",
+      "title": "检查选区对焦与曝光",
+      "source": "工作台源码 · backend/capture_quality.py",
+      "evidence": "框选后点「检查拍摄质量」。工作台用选区预览检查曝光与细节，给出补拍提示。补图确认同一部位后可以「对照两次拍摄」。原样参考也可能不清楚，分值不能说明病害或修缮效果。",
+      "answer_sha256": "21833ae37295ca1e374377b3ccbcfdfb54a20506e95b407d96b86627ea5f427a"
+    },
+    "manual.layers": {
+      "id": "manual.layers",
+      "title": "不同年代的遗存",
+      "source": "ICOMOS《威尼斯宪章》1964 年，第 1、4–8、11、13 条",
+      "evidence": "第 11 条要求重视不同时期留下的贡献。新旧痕迹并存时，分别标出位置和依据，不能直接判为应去掉的后加部分。",
+      "answer_sha256": "aafebd4b8b539f662a5effda653c81e5827d1fe4c1117cf3e0fc64d8c7d2af20"
+    },
+    "manual.cai": {
+      "id": "manual.cai",
+      "title": "材与分",
+      "source": "李诫《营造法式》卷四 · 大木作制度一",
+      "evidence": "宋式大木用「材」协调不同构件的尺寸，「分」用于细分比例。看到斗拱轮廓不能直接换算出实物的米数。",
+      "answer_sha256": "fe4a03c16e5dabf35f32b06e1592f7ec3cd6937ea0f98f2598d58dd165e57a5c"
+    },
+    "manual.takeover": {
+      "id": "manual.takeover",
+      "title": "开启本页接管",
+      "source": "docs/agent-mcp.md · 工作台连接与工具权限",
+      "evidence": "先为当前照片授予读取和工作台操作权限，再由本人在目标页点「调用 Agent」→「本页接管」→「允许本页接管」。助手可定位已保存的选区，不能代替本人审批，也不能任意操作电脑。离开或停止后重新确认。",
+      "answer_sha256": "b28e638328e203a8c8bf272ecf10edf4694184e3195a047e85934d204eea4c73"
+    },
+    "tingyu.action.wall": {
+      "id": "tingyu.action.wall",
+      "title": "墙体处理",
+      "source": "听雨书院 · 行动条件",
+      "evidence": "听雨书院里，「墙体处理」的基础费用为 25000 元，耗时 4 天。需先完成屋面处理，控制渗漏。需先完成木构件处理，避免返工。若已发生无遮护降雨，还要加 15000 元和 2 天。以上是教学参数，请在执行前核对本局的确认窗口。",
+      "answer_sha256": "59bfba1964d0e68797dbd7661f3437cff417ed9228492fd1978342854b7762b0"
+    },
+    "desk.model": {
+      "id": "desk.model",
+      "title": "三维生成与修缮工作台",
+      "source": "工作台手册 · 三维任务",
+      "evidence": "在「设置」配置三维服务后，先核对会勘证据和已确认的预览版本，再提交三维任务。可从「数字档案」的「3D 修缮工作台」回看对应输入。背面和遮挡处可能是推测，不能用作测绘或施工依据。外部任务可能消耗额度。",
+      "answer_sha256": "fc15e5cbbcf8db04cb742fe94eff491d2c53c3a57b0820e27199410b6484cb5b"
+    },
+    "manual.dispatch": {
+      "id": "manual.dispatch",
+      "title": "通过灵灵提出委托",
+      "source": "docs/agent-center.md · 本机使用指南",
+      "evidence": "点顶栏「调用 Agent」（手机先点「更多」），或明确说出想办的任务。灵灵会打开核对窗口，先检查照片、选区、执行方和参数，再决定是否保存。单纯询问步骤不会创建任务。",
+      "answer_sha256": "4a0581e1b7ce0e42254f76e5e332452ea37df81ff869f6846d6f7cca5eee3ab4"
+    },
+    "lingling.hover": {
+      "id": "lingling.hover",
+      "title": "悬停随问与完整对话",
+      "source": "灵灵助手 · 随问",
+      "evidence": "把鼠标移到灵灵身上，稍停片刻，移入弹出的随问框就能直接打字提问。想查看完整对话时点击灵灵。使用触屏时可直接点灵灵打开对话。",
+      "answer_sha256": "121a89d421688a35f95308d08509f15f5792bd00b6f1383803bb39ea62da4076"
+    },
+    "workshop.intro": {
+      "id": "workshop.intro",
+      "title": "古建修缮局能做什么",
+      "source": "项目说明 · 工作流程",
+      "evidence": "古建修缮局把 AI 的观察、原图选区、补拍证据和人工校注放进同一份档案。你可以回到照片核实每条意见，再比较保护方案。第一次体验可以从「祈年殿案例」入手，对照两张照片复核一次 AI 判断。",
+      "answer_sha256": "b0937aac52ef70b81fdde6eeb06ed4907ef99cd45b9e897b29fcf46e32e8aadf"
+    },
+    "desk.preview": {
+      "id": "desk.preview",
+      "title": "从复核到修复预览",
+      "source": "工作台手册 · 效果预览",
+      "evidence": "先复核选区的证据，再推演修缮并比较保护行动。配置图片编辑服务后可以生成效果预览，确认版本后再考虑三维任务。生成图表达的是一种设想，不能据此认定原貌或直接指导施工。",
+      "answer_sha256": "92d7b8f3401e341cd8664982cdd2c925e8e4fb9a8ac6e88fcd816c8947b838b9"
+    },
+    "manual.dou": {
+      "id": "manual.dou",
+      "title": "栌斗的位置",
+      "source": "李诫《营造法式》卷四 · 大木作制度一",
+      "evidence": "栌斗是铺作底部的大斗。先沿柱头向上看支承点，再分辨承在斗上的栱，注意同一部位在不同年代的叫法。",
+      "answer_sha256": "ad7a660b0d3741f616c690a25406f68f10b47ad089207423c92a2606dee1502a"
+    },
+    "hall.eaves": {
+      "id": "hall.eaves",
+      "title": "瓦当、滴水与飞檐",
+      "source": "听雨轩 · 檐口构件",
+      "evidence": "在听雨轩选「瓦当与滴水」，筒瓦末端的圆形瓦当封住瓦头，板瓦前端的滴水引导雨水落下。切到「飞檐」看角梁怎样托起翼角。实景核对时，可以比较相邻椽头的高低、颜色以及瓦端缺角和下方水迹。",
+      "answer_sha256": "8eb6e8576e8e0b17a9d4ab47de63b77d37d0dbc479d001c774ff31730ce22ae5"
+    },
+    "hall.joinery": {
+      "id": "hall.joinery",
+      "title": "榫卯怎样连接木件",
+      "source": "本地手册 · 木构术语",
+      "evidence": "榫是木件凸出的部分，卯是与它配合的孔槽。两者咬合后能限制木件相对移动。核对照片时先观察接缝有没有张开，隐藏在木件里的细节还需要进一步查证。",
+      "answer_sha256": "6f8ea147b9fdf74b0208b20bae7120103f5da5eaed131fa760ba2feffe5c0924"
+    },
+    "lingling.privacy": {
+      "id": "lingling.privacy",
+      "title": "问答与照片的边界",
+      "source": "灵灵助手 · 能力边界",
+      "evidence": "智能问答会向文字服务发送问题、最近至多十条会话消息、当前场景摘要及相关项目资料。它不会自动附上原图和裁剪。请勿在会话中输入密钥或私人信息。仅使用本地手册时不调用外部文字模型。",
+      "answer_sha256": "c2a0055667c345f2e2ebf122b8d8f28f67400efbcd504fff08dfb7daf659ddd8"
+    },
+    "policy.project_scope": {
+      "id": "policy.project_scope",
+      "title": "区分限定访问范围和撤销已有授权",
+      "source": "docs/agent-mcp.md · 工具与权限",
+      "evidence": "一份授权只覆盖选定的照片项目和它的选区。先在「连接与授权」核对照片、接入方及已有权限。只查档案用 read，查看照片还需 photos。无需写入就不要勾选工单、建议或工作台操作权限。令牌只填入可信客户端的安全设置。给新授权限定范围不会收窄旧授权。若担心已有授权过宽，请先核对它关联的活动任务，撤权可能中断任务。这里仅说明权限，本次没有改动任何授权。",
+      "answer_sha256": "2e4ada28c2db0d8da50da952682e750723b149f9e46e893d5ab2ff38a2face1e"
+    },
+    "settings.models": {
+      "id": "settings.models",
+      "title": "分别配置模型服务",
+      "source": "工作台设置 · 模型服务",
+      "evidence": "在「设置」按用途配置文字会商、视觉复核、图片编辑和三维服务。灵灵的智能问答使用文字会商，照片读图需要支持图片的模型。密钥请只填在相应设置里，不要发到聊天框。真实模型请求可能产生费用。",
+      "answer_sha256": "5625344a985c523d2b203b6bc1ec3a0fe9a683824cce4a0c84626331ed232e7d"
+    },
+    "manual.stop": {
+      "id": "manual.stop",
+      "title": "停止本页接管与全部停止",
+      "source": "frontend/src/features/agents/WorkbenchPanel.tsx，docs/agent-center.md · 开始使用",
+      "evidence": "只想结束当前页面的操作，请点「停止接管」。切到后台或离开本页也会停止接管，项目授权仍然有效。尚未接管时不必放行。「全部停止」会中止当前项目的活动任务并撤销该项目所有授权，已发出的请求仍可能计费。",
+      "answer_sha256": "aacd3d79e4a3e1894c44d13167b31dba11afb7540e4ae42bac89973f01281ae5"
+    },
+    "manual.rafter": {
+      "id": "manual.rafter",
+      "title": "椽与飞椽",
+      "source": "李诫《营造法式》卷五 · 大木作制度二",
+      "evidence": "椽沿屋面坡向密排，檐口能看到椽头。飞椽在檐端继续挑出，观察时应区分上下两层。",
+      "answer_sha256": "2bcd9b906a2a2b31b6c3c39001626504dfeb2a6a45bfca7be03b847bc32aec21"
+    },
+    "hall.roof": {
+      "id": "hall.roof",
+      "title": "辨认正脊与歇山屋顶",
+      "source": "听雨轩 · 屋顶构件",
+      "evidence": "在听雨轩的「定位构件」里选「正脊」，可看到两坡在最高处相接。换到「歇山屋顶」，观察上部两坡转到下部四坡的位置。看实景照片时，可以沿着屋脊找错动或缺损，转折处看瓦垄是否连续。",
+      "answer_sha256": "046c0d21f429d32eb7f8c5151dfe6346310e3fb3993b850cafd442b0cb4ea746"
+    },
+    "manual.copy": {
+      "id": "manual.copy",
+      "title": "记录副本的保存",
+      "source": "ICOMOS《古迹、建筑群和遗址记录原则》1996 年 · 方法、内容与管理",
+      "evidence": "记录应有保存位置和索引，另留安全副本。照片原件与处理后的图分开，附上裁剪或模糊处理说明。",
+      "answer_sha256": "33658cd47856f00fd4bc29389c03a7b7d5cbe3a835c1b03f4f35ab0b56e1854c"
+    },
+    "principle.k-9": {
+      "id": "principle.k-9",
+      "title": "修复以原材料与可靠资料为依据",
+      "source": "ICOMOS，《威尼斯宪章》（1964），第 9 条",
+      "evidence": "《威尼斯宪章》第 9 条强调尊重原有材料和可靠文献，推测开始的地方应停止修复。本卡为教学释义，不是施工规范。",
+      "answer_sha256": "42b4393005a0c491f15dfdaadd07236f1f368c228cc19cb1432980fcfb4e5f70"
+    },
+    "lingling.rag": {
+      "id": "lingling.rag",
+      "title": "项目资料从哪里来",
+      "source": "灵灵助手 · 项目知识库",
+      "evidence": "我会先查本机的工作台手册、书院公开行动条件和保护原则等项目资料。使用智能问答时，会把相关段落提供给文字模型。选择「仅使用本地手册」时，可直接查阅匹配的段落。知识库不收录你的照片、个人会话或密钥。",
+      "answer_sha256": "fce12358a5e85f2f12f87523f378657cc8b0aae273cbd63b6ff3b25a33791f4f"
+    },
+    "gallery.capture": {
+      "id": "gallery.capture",
+      "title": "展厅视角截图的格式与底色",
+      "source": "frontend/src/features/viewer/useCameraControls.ts · capture() · ViewerPanel.tsx",
+      "evidence": "展厅的视角截图格式为 PNG，保存文件名为「建筑视角.png」。展开「截图与导出设置」，点「保存当前视角截图」。勾选「截图使用中性底色」会加上底色，取消勾选可保留透明背景。两种截图都导出为 PNG，界面没有 JPG 选项。",
+      "answer_sha256": "9a8a2a61969ec244a2a014ef88062bf27c5869d8e11b70251660afce2f371f37"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+/* Keep the original evidence, toolbar and cards. On desktop use the existing
+   seven steps to select what shares the viewport with the photograph. */
+@media (min-width:961px) {
+  .app-main .page.survey-desk {
+    display:flex;flex-direction:column;
+    height:calc(100dvh - var(--mast-height));min-height:520px;
+    padding-block:clamp(10px,1.8dvh,20px);
+  }
+  .survey-desk .survey-rail {flex:none;margin-bottom:clamp(10px,1.8dvh,18px)}
+  .survey-desk .desk-grid.has-photo {
+    flex:1;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr);
+    gap:clamp(14px,1.5vw,28px);
+  }
+  .survey-desk .photo-sheet {position:static;min-height:0}
+  .survey-desk .desk-grid.has-photo .photo-stage {container-type:size;min-height:210px}
+  .survey-desk .region-studio {--photo-height:100cqh}
+  .survey-desk .photo-meta {flex-wrap:nowrap}
+  .survey-desk .photo-meta strong {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .survey-desk .photo-meta span {flex:none}
+  .survey-desk .survey-inspector {min-height:0;max-height:none;gap:10px;overscroll-behavior:contain}
+  .survey-desk .survey-inspector .findings-list article {padding-block:clamp(10px,2.1dvh,30px)}
+  .survey-desk .survey-inspector .findings .sheet-head {padding-block:14px}
+  .survey-desk .desk-records-inner {gap:10px}
+  .survey-desk .survey-inspector .report-intro {padding:10px 14px;gap:8px}
+  .survey-desk .report-panel:not(:has(.report-body)) .report-intro small {display:none}
+  .survey-desk .survey-inspector .region-cards {gap:10px}
+  .survey-desk .region-cards-head {gap:7px 12px}
+  .survey-desk .region-card-body {padding:10px 14px;gap:10px}
+  .survey-desk .survey-inspector .region-card-actions {padding-bottom:4px}
+
+}
+
+/* Keep drafts, requests and report state mounted when changing steps. */
+.survey-desk:is([data-phase="0"],[data-phase="1"]) .survey-inspector:has(.record-jump) .desk-records,
+.survey-desk:not([data-phase="0"],[data-phase="1"]) .record-jump,
+.survey-desk:not([data-phase="0"],[data-phase="1"]) .survey-inspector:has(.region-cards,.region-editor) .findings:not(:has(.filled,[role=alert])),
+.survey-desk[data-phase="2"] .survey-inspector:has(.region-editor) .desk-records,
+.survey-desk:not([data-phase="2"]) #selection-tools:has(.region-editor),
+.survey-desk[data-phase="3"] .desk-records-inner:has(.report-body) .region-cards {display:none}
+
+/* Open decisions on their own page of the same workflow. */
+.survey-desk .decision-sheet {display:contents}
+.survey-desk[data-reviewed="false"] .photo-project:not(:has(.project-body)),
+.survey-desk:not([data-phase="4"]) .photo-project:has(.project-body),
+.survey-desk[data-phase="4"]:has(.project-body) .desk-grid {display:none}
+@media (min-width:961px) {
+  .survey-desk .photo-project:has(.project-body) {flex:1;min-height:0;overflow:auto;margin-top:0}
+  .survey-desk .photo-project:not(:has(.project-body)) {margin-top:10px;padding:6px 16px}
+  .survey-desk .photo-project:not(:has(.project-body)) .project-entry {padding:0;border:0}
+  .survey-desk .photo-project:not(:has(.project-body)) .project-entry-copy {align-items:center}
+  .survey-desk .photo-project:not(:has(.project-body)) .project-entry-copy p {display:none}
+  .survey-desk .photo-project:not(:has(.project-body)) h2 {font-size:17px}
+}
+@media (min-width:961px) and (max-height:800px) {
+  .survey-desk .survey-rail {margin-bottom:10px}
+  .survey-desk .survey-inspector .findings-list article {padding-block:9px}
+  .survey-desk .survey-inspector .region-cards {gap:7px;padding:10px 12px}
+  .survey-desk .region-card-body {gap:7px;padding-block:7px}
+  .survey-desk .survey-inspector .region-card-actions button {min-height:30px}
+  .survey-desk .survey-inspector .region-card-top {gap:0}
+  .survey-desk .region-card-body>.fold>summary {padding-block:7px}
+  .survey-desk .region-card-body>.fold>.fold-body {padding-block:7px}
+  .survey-desk .region-card-body>.repair-panel {padding-top:7px}
+  .survey-desk .survey-inspector .report-intro {padding-block:8px}
+  .survey-desk .survey-inspector .analysis-actions {gap:7px;padding-top:10px}
+}
+/* On short laptops preserve the painting, typography and all three exhibits. */
+@media (min-width:961px) and (max-height:890px) {
+  :root {--hero-h:clamp(280px,48dvh,440px)}
+  .welcome .welcome-scene {padding-block:14px}
+  .welcome .collection {padding-top:16px}
+  .welcome .collection-head {margin-bottom:12px}
+  .welcome .collection footer {padding-block:12px}
+  .welcome .exhibit-title {padding-block:12px}
+}
+
+@media (min-width:961px) and (max-height:700px) {
+  .welcome .welcome-scene {padding-block:10px}
+  .welcome .welcome-intro p {margin-block:12px 16px;line-height:1.7;font-size:clamp(15px,1.1vw,17px)}
+  .welcome .collection {padding-top:10px}
+  .welcome .collection-head {margin-bottom:8px}
+  .welcome .collection-head h2 {font-size:clamp(24px,1.7vw,27px)}
+  .welcome .exhibit h3 {font-size:clamp(22px,1.6vw,25px);margin-block:5px}
+  .welcome .collection footer,.welcome .exhibit-title {padding-block:8px}
+}

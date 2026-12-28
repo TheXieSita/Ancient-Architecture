@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-@@js-hash@@'; style-src 'sha256-@@css-hash@@'; base-uri 'none'; form-action 'none'">
+<title>灵灵引文核对 · 古建修缮局</title>
+<style>@@css@@</style>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3"/></symbol>
+  <symbol id="graph" viewBox="0 0 24 24"><path d="M3 20h18M5 16V9m7 7V4m7 12v-5"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="yes" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="no" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="maybe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2q-2 1.3-2 2.3M12 16.8v.2"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.8 5v6Q4 18 12 22q8-4 8.2-11V5L12 2Z M8 11.3l3 3 5-5"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M5 4v7q0 3 3 3h11m-5-5 5 5-5 5"/></symbol>
+</svg>
+<header class="mast">
+  <div class="brand">
+    <svg class="hall" viewBox="0 0 58 45" aria-hidden="true">
+      <path d="M12 7q17 3 34 0m-29 1Q11 16 2 14l7 6h40l7-6Q47 16 41 8M8 17q21 2 42 0M11 20v17m36-17v17M21 20v17m16-17v17M8 37h42M5 41h48M13 25h6m20 0h6M25 37V26h8v11M14 4v4m30-4v4"/>
+    </svg>
+    <strong>古建修缮局</strong>
+    <h1>灵灵引文核对</h1>
+  </div>
+  <div class="actions">
+    <button id="open-index" aria-haspopup="dialog"><svg><use href="#list"/></svg>目录</button>
+    <button id="open-report" aria-haspopup="dialog"><svg><use href="#graph"/></svg>结果纵览</button>
+  </div>
+</header>
+<noscript>请在支持 JavaScript 的浏览器中打开此文件。核对过程完全离线。</noscript>
+<main>
+  <article class="paper" aria-labelledby="query">
+    <div class="toolbar">
+      <div class="topic"><strong id="number"></strong><span id="category"></span></div>
+      <nav aria-label="切换题目">
+        <button id="previous" aria-label="上一题" title="上一题（左方向键）"><svg><use href="#prev"/></svg><span>上一题</span></button>
+        <button id="forward" aria-label="下一题" title="下一题（右方向键）"><span>下一题</span><svg><use href="#next"/></svg></button>
+      </nav>
+    </div>
+    <div id="active-filter" hidden><span></span><button class="quiet" id="clear-filter">看全部</button></div>
+    <div id="reading">
+      <div id="prior"><svg aria-hidden="true"><use href="#back"/></svg><b>上一问</b><span id="context"></span></div>
+      <h2 id="query" tabindex="-1"></h2>
+      <section class="source" aria-labelledby="response">
+        <div class="line">
+          <h3 id="response"><svg aria-hidden="true"><use href="#book"/></svg>灵灵引用的原文</h3>
+          <span id="verified"><svg aria-hidden="true"><use href="#yes"/></svg>与手册逐字相符</span>
+        </div>
+        <div id="passage"></div>
+      </section>
+      <section class="vote" aria-labelledby="prompt">
+        <h3 id="prompt"></h3>
+        <div class="decide">
+          <div id="choices" role="group" aria-labelledby="prompt">
+            <button data-vote="yes" aria-pressed="false"><svg><use href="#yes"/></svg><span></span></button>
+            <button data-vote="no" aria-pressed="false"><svg><use href="#no"/></svg><span></span></button>
+            <button data-vote="maybe" aria-pressed="false"><svg><use href="#maybe"/></svg><span>拿不准</span></button>
+          </div>
+          <button id="reveal" class="primary" aria-controls="standard" aria-expanded="false">核对标准与原文<svg><use href="#next"/></svg></button>
+        </div>
+      </section>
+    </div>
+    <section id="standard" hidden aria-labelledby="verdict">
+      <div class="line">
+        <h3 id="verdict" tabindex="-1"></h3>
+        <button id="hide-standard" class="quiet">收起标准<svg class="up"><use href="#prev"/></svg></button>
+      </div>
+      <p id="feedback"></p>
+      <h4 id="target"></h4>
+      <p id="criteria"></p>
+      <div id="references"></div>
+      <div class="line comparison">
+        <h3>同一题，三种答法</h3><span id="change"></span>
+      </div>
+      <p id="difference"></p>
+      <div id="methods"></div>
+      <div id="compare-source"></div>
+      <div class="finish">
+        <button id="return">回看问题</button>
+        <button id="continue" class="primary"><span>下一题</span><svg><use href="#next"/></svg></button>
+      </div>
+    </section>
+    <div class="foot"><svg aria-hidden="true"><use href="#shield"/></svg><span>V10 首测回放。仅用公开合成题，不调用模型。判断只保留到刷新前。</span></div>
+  </article>
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <div class="line">
+      <h2 id="catalog-title"><svg><use href="#list"/></svg>题目目录</h2>
+      <span id="progress"></span>
+      <button class="close" aria-label="关闭目录"><svg><use href="#no"/></svg></button>
+    </div>
+    <div class="search">
+      <svg aria-hidden="true"><use href="#find"/></svg>
+      <input id="find-question" type="search" aria-label="搜索题号或问题" placeholder="搜索题号或关键词" autocomplete="off" maxlength="120">
+    </div>
+    <div id="scope" role="group" aria-label="按问题轮数筛选"></div>
+    <select id="filter" aria-label="按首测结果筛选"></select>
+    <div id="list-heading">
+      <span id="count" role="status"></span><span id="shortcuts">可用 ← → 切题</span><button id="reset" class="quiet" hidden>清除筛选</button>
+    </div>
+    <div id="questions" aria-label="符合条件的题目" role="group"></div>
+    <div id="no-matches" hidden>没有匹配的题目。换个词，或清除筛选后再试。</div>
+  </dialog>
+</main>
+<dialog id="report" aria-labelledby="report-title">
+  <div class="line top">
+    <h2 id="report-title"><svg><use href="#graph"/></svg>结果纵览</h2>
+    <button aria-label="关闭纵览" class="close" autofocus><svg><use href="#no"/></svg></button>
+  </div>
+  <div class="report-body">
+    <div id="report-scope" role="group" aria-label="查看不同轮数的成绩"></div>
+    <p id="lead"></p>
+    <button id="inspect-errors" class="primary"><span></span><svg><use href="#next"/></svg></button>
+    <table>
+      <caption>按出题标准逐题统计</caption>
+      <thead><tr><th scope="col">题目结果</th><th scope="col">原来</th><th scope="col">仅核查</th><th scope="col">现行</th></tr></thead>
+      <tbody id="totals"></tbody>
+    </table>
+    <p class="note">原来沿用初版的第一张卡。仅核查时，若原卡缺少依据就不答。现行做法先重选卡片，再核查正文。</p>
+    <div id="quick-filters"></div>
+    <p class="note">可答题按是否选中预设卡片计分。手册资料不足时，应当弃答。改进和回退均与初版逐题比较。</p>
+    <details>
+      <summary>题目与原文从哪里来？</summary>
+      <p>本页回放灵灵本地手册 V10 的首次独立评测。120 道公开合成题中有 33 道追问，不能据此推断真实使用时的正确率。</p>
+      <p>原题来自 scripts/lingling_blind_v10.json。三种答法和引文来自 docs/handbook-supported.json。生成时核对题序、判据及每张卡的完整正文。长引文由随包公开手册补全。</p>
+      <p>逐字相符表示引文确实出自手册，仍需检查它能否回答这一问。现场判断还要另行复核。</p>
+      <p>原题文件摘要（SHA-256）<code id="sample-hash"></code></p>
+      <p>首测归档摘要（SHA-256，换行按 LF 计）<code id="report-hash"></code></p>
+    </details>
+  </div>
+</dialog>
+<p class="sr" id="announcement" role="status"></p>
+<script type="application/json" id="material">@@data@@</script>
+<script>@@js@@</script>
+</body>
+</html>

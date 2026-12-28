@@ -1,0 +1,167 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="728" Height="512" Background="#FAF9F5" TextOptions.TextFormattingMode="Display"
+      TextOptions.TextRenderingMode="ClearType" SnapsToDevicePixels="True">
+  <Grid.Resources>
+    <Style TargetType="Button">
+      <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+      <Setter Property="Foreground" Value="#284841"/>
+      <Setter Property="Background" Value="#F0F1EB"/>
+      <Setter Property="BorderBrush" Value="#CFD6CC"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="18,0"/>
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="MinWidth" Value="80"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="surface" Background="{TemplateBinding Background}" CornerRadius="6"
+                    Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="Opacity" Value=".84"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="surface" Property="Opacity" Value=".68"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="surface" Property="Opacity" Value=".48"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="surface" Property="BorderBrush" Value="#C6862F"/>
+                <Setter TargetName="surface" Property="BorderThickness" Value="2"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Padding" Value="7,0,0,0"/>
+      <Setter Property="Foreground" Value="#203E39"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <StackPanel Orientation="Horizontal" Background="Transparent">
+              <Grid Width="16" Height="16">
+                <Ellipse x:Name="outer" Stroke="#94A79E" StrokeThickness="1" Fill="White"/>
+                <Ellipse x:Name="dot" Width="8" Height="8" Fill="#19655A" Opacity="0"/>
+              </Grid>
+              <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="outer" Property="Stroke" Value="#19655A"/>
+                <Setter TargetName="outer" Property="StrokeThickness" Value="1.6"/>
+                <Setter TargetName="dot" Property="Opacity" Value="1"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="outer" Property="Stroke" Value="#C6862F"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="top" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Width" Value="33"/><Setter Property="Height" Value="29"/>
+      <Setter Property="MinWidth" Value="33"/><Setter Property="Padding" Value="0"/>
+      <Setter Property="Background" Value="#550E2829"/><Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Foreground" Value="White"/><Setter Property="FontSize" Value="15"/>
+    </Style>
+  </Grid.Resources>
+  <Grid.RowDefinitions>
+    <RowDefinition Height="183"/>
+    <RowDefinition Height="*"/>
+    <RowDefinition Height="75"/>
+  </Grid.RowDefinitions>
+  <Grid Name="Hero" ClipToBounds="True" Background="#12312F">
+    <Image Name="Landscape" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+    <Rectangle>
+      <Rectangle.Fill>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,.12">
+          <GradientStop Color="#F2123031" Offset="0"/><GradientStop Color="#C6143636" Offset=".33"/>
+          <GradientStop Color="#37143030" Offset=".70"/><GradientStop Color="#14213835" Offset="1"/>
+        </LinearGradientBrush>
+      </Rectangle.Fill>
+    </Rectangle>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Margin="32,24,0,0">
+      <Image Name="Badge" Width="33" Height="33" RenderOptions.BitmapScalingMode="HighQuality"/>
+      <TextBlock Name="Eyebrow" Margin="10,0,0,0" Foreground="#F0EBD8" FontSize="13" VerticalAlignment="Center" Text="Windows 协作版"/>
+      <TextBlock Margin="10,0,0,0" Foreground="#FFDB9B" FontSize="13" VerticalAlignment="Center" Text="V1.0"/>
+    </StackPanel>
+    <TextBlock VerticalAlignment="Top" Margin="31,70,0,0" FontFamily="STZhongsong,SimSun"
+               FontSize="42" FontWeight="SemiBold" Foreground="#FFFCF0" Text="古建修缮局"/>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="35,0,0,24">
+      <Rectangle Width="21" Height="1" Fill="#F1BB79" Margin="0,0,11,0"/>
+      <TextBlock Foreground="#FFFAEA" FontSize="13" Text="照片会勘　·　数字档案　·　三维研习"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,13,0">
+      <Button Name="Minimize" Style="{StaticResource top}" Content="─" ToolTip="最小化" AutomationProperties.Name="最小化"/>
+      <Button Name="Dismiss" Style="{StaticResource top}" Content="×" Margin="5,0,0,0" ToolTip="关闭" AutomationProperties.Name="关闭"/>
+    </StackPanel>
+  </Grid>
+  <Grid Name="Choice" Grid.Row="1" Margin="34,22,34,14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="37"/><RowDefinition Height="35"/><RowDefinition Height="35"/>
+      <RowDefinition Height="34"/><RowDefinition Height="40"/><RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <TextBlock Foreground="#163F39" FontSize="20" FontWeight="SemiBold" Text="安装工作台"/>
+    <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
+      <RadioButton Name="Mine" IsChecked="True" Content="仅为我安装" GroupName="InstallScope"/>
+      <RadioButton Name="Shared" Margin="35,0,0,0" Content="为所有用户安装" GroupName="InstallScope"/>
+    </StackPanel>
+    <TextBlock Grid.Row="2" Name="ScopeInfo" VerticalAlignment="Top" Margin="0,4,0,0" Foreground="#66756E" FontSize="13"/>
+    <TextBlock Grid.Row="3" FontWeight="SemiBold" Text="安装位置" VerticalAlignment="Center"/>
+    <Grid Grid.Row="4">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="101"/></Grid.ColumnDefinitions>
+      <Border BorderThickness="1" Background="White" BorderBrush="#CDD5CC" CornerRadius="6">
+        <TextBox Name="Folder" AutomationProperties.Name="安装位置" VerticalContentAlignment="Center" Padding="11,0"
+                 FontSize="13" Foreground="#233B37" BorderThickness="0" Background="Transparent"/>
+      </Border>
+      <Button Name="Browse" Grid.Column="1" Margin="10,0,0,0" Height="40" Content="浏览…"/>
+    </Grid>
+    <TextBlock Grid.Row="5" Name="Hint" Margin="0,9,0,0" Foreground="#697A71" FontSize="12.5" TextWrapping="Wrap"/>
+  </Grid>
+  <Grid Name="Running" Visibility="Collapsed" Grid.Row="1" Margin="34,19,34,14">
+    <TextBlock Name="ActionTitle" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Top" Foreground="#153F39"/>
+    <TextBlock Name="Detail" FontSize="13" Foreground="#60726B" VerticalAlignment="Top"
+               Margin="0,33,83,0" TextWrapping="Wrap"/>
+    <TextBlock Name="Percent" Foreground="#176557" VerticalAlignment="Top" HorizontalAlignment="Right"
+               FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="30" Margin="0,0,0,0"/>
+    <Canvas Name="Runway" Width="656" Height="156" VerticalAlignment="Bottom" Margin="0,0,0,4">
+      <Rectangle Canvas.Left="74" Canvas.Top="145" Height="8" Width="575" RadiusX="4" RadiusY="4" Fill="#DFE6DF"/>
+      <Rectangle Name="Track" Canvas.Left="74" Canvas.Top="145" Height="8" Width="1" RadiusX="4" RadiusY="4">
+        <Rectangle.Fill>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#215248" Offset="0"/><GradientStop Color="#318471" Offset="1"/>
+          </LinearGradientBrush>
+        </Rectangle.Fill>
+      </Rectangle>
+      <Canvas Name="Traveler" Width="84" Height="153">
+        <Ellipse Canvas.Left="3" Canvas.Top="140" Width="68" Height="7" Fill="#26334A41"/>
+        <Image Name="Runner" Width="77" Height="147" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <Rectangle Width="8" Height="112" RadiusX="2" RadiusY="2" Canvas.Left="70" Canvas.Top="38">
+          <Rectangle.Fill>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+              <GradientStop Color="#74442B" Offset="0"/><GradientStop Color="#C99652" Offset=".42"/>
+              <GradientStop Color="#825332" Offset="1"/>
+            </LinearGradientBrush>
+          </Rectangle.Fill>
+        </Rectangle>
+        <Path Canvas.Left="65" Canvas.Top="26" Fill="#B44932" Data="M0,8 Q5,9 9,1 Q14,9 18,8 L17,11 L1,11 Z"/>
+        <Rectangle Canvas.Left="68" Canvas.Top="38" Width="12" Height="5" RadiusX="1" RadiusY="1" Fill="#A83928"/>
+        <Rectangle Canvas.Left="68" Canvas.Top="44" Width="12" Height="2" Fill="#DAAB61"/>
+        <Rectangle Canvas.Left="66" Canvas.Top="141" Width="16" Height="12" RadiusX="3" RadiusY="3" Fill="#A8432C"/>
+        <Rectangle Canvas.Left="70" Canvas.Top="144" Width="8" Height="6" RadiusX="2" RadiusY="2" Fill="#F2CD82"/>
+      </Canvas>
+    </Canvas>
+  </Grid>
+  <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="#E3E3DA" Background="#F4F4EE">
+    <Grid Margin="34,0">
+      <TextBlock Name="Footer" MaxWidth="380" Foreground="#62726A" FontSize="12.5" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+      <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+        <Button Name="Cancel" Content="取消" IsCancel="False"/>
+        <Button Name="Next" Margin="12,0,0,0" MinWidth="110" Background="#195E53" Foreground="White" BorderBrush="#195E53" Content="开始安装"/>
+      </StackPanel>
+    </Grid>
+  </Border>
+  <Border Name="Outline" Grid.RowSpan="3" BorderBrush="#39404A44" BorderThickness="1" IsHitTestVisible="False"/>
+</Grid>

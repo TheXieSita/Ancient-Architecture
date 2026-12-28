@@ -1,0 +1,903 @@
+/* ============================================================
+   听雨书院 · 营造四柱清册 × 宋代测绘立面沙盘 × 四司会商签押笺
+   ============================================================ */
+.tingyu-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+.tingyu-page .page-head { margin-bottom: 0; }
+.school-operations { position: relative; z-index: 5; }
+.school-operations summary { list-style: none; }
+.school-operations summary::-webkit-details-marker { display: none; }
+.school-operations > div {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 5px);
+  display: grid;
+  width: max-content;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--r-md);
+  background: var(--paper-solid);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 30px #131a1926;
+}
+.school-operations > div button { min-height: 44px; }
+
+/* 四栏共用一张浅纸，保留山水，保证账目在荷叶、檐口上也清楚。 */
+.tingyu-metrics {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 0;
+  background: color-mix(in srgb, var(--paper-elevated) 86%, transparent);
+  border: 1px solid #a788534f;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.tingyu-metrics > div {
+  position: relative;
+  background: transparent;
+  padding: 14px 18px;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.tingyu-metrics > div + div { border-left: 1px solid var(--line); }
+.tingyu-metrics .m-label svg { color: var(--malachite-ink); }
+.tingyu-metrics > div:nth-child(3) .m-label svg { color: var(--cinnabar-ink); }
+.tingyu-metrics .m-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.tingyu-metrics strong {
+  font-family: var(--sans);
+  font-size: 28px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tingyu-metrics strong small {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 400;
+  margin-left: 6px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.school-budget-line span {display:inline-block}
+.school-budget-line span[aria-hidden] {white-space:pre}
+@media(max-width:960px) {
+  .school-budget-line span {display:block}
+  .school-budget-line span[aria-hidden] {display:none}
+}
+.tingyu-metrics strong.phase {
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  padding-top: 2px;
+  color: var(--ink);
+}
+.tingyu-metrics p { font-size: var(--text-xs); color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .tingyu-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tingyu-metrics > div { padding: 12px 14px; }
+  .tingyu-metrics > div:nth-child(odd) { border-left: 0; }
+  .tingyu-metrics > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* 等宽按钮共享一块选中底板，切页和窗口缩放都无需测量 DOM。 */
+.tingyu-tabs {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
+}
+.tingyu-switch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 432px);
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid #a7885359;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--paper-elevated) 92%, transparent);
+}
+.tingyu-slider {
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: 7px;
+  background: #164c46;
+  box-shadow: inset 0 0 0 1px #bd99584d, 0 2px 5px #102c261f;
+  transition: transform 245ms cubic-bezier(.2,.8,.24,1);
+  pointer-events: none;
+}
+.tingyu-switch button,
+.tingyu-switch button:hover:not(:disabled) {
+  position: relative;
+  min-width: 0;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 4px;
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-weight: 580;
+  gap: 6px;
+  box-shadow: none;
+  transition: color 140ms ease;
+}
+.tingyu-switch button:not(.active):hover:not(:disabled) { color: var(--action); }
+.tingyu-switch button.active,
+.tingyu-switch button.active:hover:not(:disabled) { color: var(--on-action); }
+.tingyu-switch button.active svg { color: inherit; }
+.tingyu-switch button:focus-visible {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 1px;
+}
+.tingyu-switch .tab-count {
+  min-width: 18px;
+  background: var(--line);
+  border-radius: 5px;
+  padding: 0 3px;
+  color: inherit;
+  font: 500 11px/18px var(--mono);
+}
+.tingyu-switch .active .tab-count { background: #fff3d524; }
+.tingyu-tabs .tab-flow {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex: 1;
+  gap: 14px;
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+.tingyu-tabs .tab-flow::before {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #a788531e, #a7885396);
+}
+@media (max-width: 980px) { .tingyu-tabs .tab-flow { display: none; } }
+
+.last-decision {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  background: var(--paper-2);
+  color: var(--ink);
+  padding: 10px 16px;
+  border-radius: 0;
+  border-left: 2px solid var(--ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.last-decision button { margin-left: auto; }
+
+.tingyu-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.78fr);
+  gap: clamp(16px, 1.6vw, 26px);
+  align-items: start;
+}
+.tingyu-grid > aside.sheet {
+  min-width: 0;
+  background: var(--sheet-colour);
+  border: 1px solid var(--sheet-line);
+  padding-inline: clamp(12px, 1.3vw, 20px);
+  border-radius: 12px;
+  box-shadow: var(--sheet-depth);
+}
+@media (max-width: 980px) { .tingyu-grid { grid-template-columns: 1fr; } }
+
+/* 宋式建筑测绘图纸台（纯净浅宣底，零风景照杂乱叠层，暗场亦自然协调） */
+.building-scene {
+  --bp-frame: #7a7870;
+  --bp-guide: #585a56;
+  --bp-axis-red: #9e2b22;
+  --bp-circle-bg: #f6f5f1;
+  --bp-circle-fg: #181918;
+  --bp-rain: #7c8b8b;
+  --bp-wall: #f6f5f1;
+  --bp-stamp-bg: #f6f5f1;
+  --bp-stamp-accent: #84221a;
+  --bp-stamp-meta: #4a4c49;
+  position: relative;
+  background: var(--drafting-paper);
+  border: 1px solid var(--line);
+  margin-top: 12px;
+  padding: 14px 16px 12px;
+}
+html[data-time="night"] .building-scene {
+  --bp-frame: #8a887e;
+  --bp-guide: #9a9c96;
+  --bp-axis-red: #d65143;
+  --bp-circle-bg: #171817;
+  --bp-circle-fg: #ece9e1;
+  --bp-rain: #7e8b8a;
+  --bp-wall: #d6d3ca;
+  --bp-stamp-bg: #171817;
+  --bp-stamp-accent: #f2a298;
+  --bp-stamp-meta: #b4b2aa;
+  background: #151716;
+}
+.drawing-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px var(--space-3);
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+}
+.drawing-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink);
+}
+.drawing-disclaimer {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.building-svg-wrap { position: relative; max-width: 800px; margin: 0 auto; }
+.building-scene svg { width: 100%; height: auto; display: block; }
+html[data-time="night"] .tingyu-blueprint #ty-draft-grid path { stroke: rgba(235, 232, 224, 0.05); }
+html[data-time="night"] .tingyu-blueprint #ty-draft-major path { stroke: rgba(235, 232, 224, 0.11); }
+
+.elevation-parts path {
+  cursor: pointer;
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+  transition: fill 0.16s ease, stroke 0.16s ease;
+}
+.elevation-parts path:hover {
+  stroke: var(--ink);
+  stroke-dasharray: 4 3;
+  fill: rgba(24, 25, 24, 0.07);
+}
+.elevation-parts path[data-selected=true] {
+  stroke: var(--cinnabar);
+  fill: rgba(158, 43, 34, 0.10);
+}
+
+/* 立面勘验标牌（克制纸感细墨框，去掉晃眼闪烁呼吸圈） */
+.region-pins { display: contents; }
+.region-pin {
+  --pin-tone: var(--danger);
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  min-height: 34px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--pin-tone) 9%, var(--paper-solid));
+  border: 1px solid color-mix(in srgb, var(--pin-tone) 65%, var(--paper-solid));
+  box-shadow: none;
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.region-pin.ask { --pin-tone: var(--warning); }
+.region-pin.done { --pin-tone: var(--success); }
+.region-pin small { color: var(--ink-2); font-family: var(--sans); font-weight: 450; }
+.region-pin:hover:not(:disabled) {
+  border-color: var(--pin-tone);
+  background: color-mix(in srgb, var(--pin-tone) 15%, var(--paper-solid));
+  color: var(--ink);
+}
+.region-pin[aria-pressed="true"] {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+  transform: translateY(-2px);
+}
+.region-pin[aria-pressed="true"]:focus-visible { outline-offset: 4px; }
+.region-pin .pin-dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--pin-tone);
+  color: var(--on-action);
+  flex-shrink: 0;
+}
+
+.pin-roof { top: 8%; right: 2.5%; }
+.pin-timber { top: 43%; left: 2%; }
+.pin-wall { top: 69%; right: 2.5%; }
+@media (max-width: 640px) {
+  .tingyu-blueprint .blueprint-guides text { display: none; }
+  .region-pins {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .region-pin {
+    position: static;
+    width: 100%;
+    justify-content: center;
+    padding: 6px 6px;
+    font-size: 12px;
+    min-height: 40px;
+    gap: 5px;
+  }
+  .region-pin small { display: none; }
+}
+
+.scene-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 8px;
+}
+.scene-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.legend-dot.dot-pending { background: var(--danger); }
+.legend-dot.dot-ask { background: var(--warning); }
+.legend-dot.dot-done { background: var(--success); }
+.legend-shield {
+  color: var(--azurite-ink);
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 2px;
+  background: var(--azurite-soft);
+  border: 1px solid var(--azurite-border);
+}
+
+/* 第 8 天降雨事件账册联动条 */
+.weather-bar {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--azurite) 8%, var(--paper-solid));
+  color: var(--azurite-ink);
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--azurite);
+  font-size: var(--text-sm);
+}
+.weather-bar.shielded {
+  background: color-mix(in srgb, var(--success) 8%, var(--paper-solid));
+  color: var(--malachite-ink);
+  border-left-color: var(--malachite);
+}
+.weather-bar.damaged {
+  background: color-mix(in srgb, var(--danger) 8%, var(--paper-solid));
+  color: var(--cinnabar-ink);
+  border-left-color: var(--cinnabar);
+}
+.weather-bar > svg { flex-shrink: 0; }
+.weather-copy { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.weather-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.weather-pill {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 2px;
+  border: 1px solid currentColor;
+  opacity: 0.88;
+}
+
+/* 区域现场证据与可选修缮行动（去多层套框，回归建筑勘察记录） */
+.region-detail { padding: 18px 0; display: grid; gap: var(--space-4); }
+.region-detail > p { max-inline-size: var(--measure); }
+.evidence-list { display: grid; gap: 6px; }
+.evidence-list button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--paper-2);
+  border-color: var(--line);
+}
+.evidence-list button:hover:not(:disabled) {
+  background: var(--paper-elevated);
+  border-color: var(--ink);
+}
+.actions-list { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.action-row-copy { flex: 1; min-width: 200px; display: grid; gap: 3px; }
+.action-row-copy p { font-size: 13.5px; color: var(--ink-2); }
+
+/* 右栏四位角色「专家会商」（极细横线列表，彻底拆掉套娃卡片） */
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+}
+.mode-switch button {
+  border: 0;
+  background: transparent;
+  min-height: 36px;
+  border-radius: 0;
+  color: var(--ink-2);
+  box-shadow: none;
+}
+.mode-switch button.on {
+  background: var(--action);
+  color: var(--action-fg);
+}
+.expert-list { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.expert-card {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 12px 0;
+  display: grid;
+  gap: 8px;
+}
+.expert-card:has(.opinion) {
+  background: transparent;
+}
+.expert-top { display: flex; align-items: center; gap: 9px; }
+.expert-avatar {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+.expert-top b { font-family: var(--serif); font-size: 15px; }
+.expert-top small {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.opinion { display: grid; gap: 7px; font-size: 13.5px; line-height: 1.62; }
+.reply-note {
+  background: var(--azurite-sheet);
+  border: 1px solid var(--azurite-border);
+  border-left: 2.5px solid var(--azurite);
+  padding: 6px 10px;
+  font-size: var(--text-xs);
+  display: grid;
+  gap: 2px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.objection {
+  color: var(--gamboge-ink);
+  background: var(--gamboge-soft);
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  font-size: var(--text-xs);
+}
+.citations { display: flex; flex-wrap: wrap; gap: 6px; }
+.citations button {
+  min-height: 34px;
+  padding: 3px 9px;
+  font: 600 12.5px var(--mono);
+  border-radius: var(--r-sm);
+}
+@media (pointer: coarse) { .citations button { min-height: 44px; } }
+
+/* 方案比较与预算约束（建筑报告书式双栏细线对比表） */
+.constraint-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-end;
+  padding: 16px 0;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+}
+.constraint-copy { flex: 1 1 220px; }
+.constraint-copy p { font-size: var(--text-xs); color: var(--ink-3); }
+.constraint-note { flex: 2 1 240px; }
+.constraint-num { flex: 0 1 180px; }
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  padding: 20px 0;
+  align-items: stretch;
+}
+.plan {
+  background: var(--paper-solid);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--ink);
+  border-radius: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.plan-title { display: flex; gap: 10px; align-items: center; }
+.plan-letter {
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper-solid);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.plan-status {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 550;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--malachite-ink);
+  border: 1px solid var(--malachite-border);
+}
+.plan-status.invalid {
+  background: var(--cinnabar-soft);
+  color: var(--cinnabar-ink);
+  border-color: var(--cinnabar-border);
+}
+.plan-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.plan-numbers b { display: block; font-family: var(--serif); font-size: 19px; font-variant-numeric: tabular-nums; }
+.plan-numbers em { font-style: normal; font-family: var(--sans); font-size: var(--text-xs); color: var(--ink-3); margin-left: 2px; }
+.sequence { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.sequence > span { padding: 2px 7px; border-radius: 2px; background: var(--paper-2); border: 0; }
+.plan-foot { margin-top: auto; padding-top: var(--space-2); }
+
+.acceptance-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-7);
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+.acceptance-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  font-size: 13px;
+  background: transparent;
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+}
+.check-pill.checked {
+  background: var(--malachite-soft);
+  border-color: var(--malachite-border);
+  color: var(--malachite-ink);
+  font-weight: 560;
+}
+
+/* 决策档案与分支推演 */
+.archive-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-5); }
+@media (max-width: 780px) { .archive-grid { grid-template-columns: 1fr; } }
+.timeline-list { display: grid; gap: var(--space-2); align-content: start; }
+.timeline-list button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--paper-2);
+  border-color: var(--line-2);
+}
+.timeline-list button.selected {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--action-fg);
+}
+.timeline-list button.selected small { color: inherit; opacity: 0.85; }
+.replay-detail {
+  background: var(--paper-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+.replay-detail > p { max-inline-size: var(--measure); }
+.saved-council { display: grid; gap: var(--space-3); }
+.saved-council article {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: var(--space-3) var(--space-4);
+  display: grid;
+  gap: 6px;
+  font-size: var(--text-sm);
+}
+.saved-tool {
+  background: var(--azurite-soft);
+  color: var(--azurite-ink);
+  border: 1px solid var(--azurite-border);
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  font-size: var(--text-sm);
+}
+.session-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: var(--space-3); }
+.session-list button { justify-content: flex-start; text-align: left; padding: var(--space-3) var(--space-4); }
+
+/* 保护知识库卡片 */
+.knowledge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-4); align-items: stretch; }
+.knowledge-card {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.knowledge-card p { font-size: var(--text-sm); color: var(--ink-2); line-height: 1.66; }
+.knowledge-card > small { margin-top: auto; padding-top: var(--space-1); }
+.knowledge-card > div:last-child { padding-top: 2px; }
+
+.tingyu-finish-title { font-size: var(--text-lg); }
+.tingyu-centered-note { text-align: center; }
+.tingyu-plan-impact { font-size: var(--text-sm); color: var(--ink-2); }
+.tingyu-step-line { font-size: var(--text-xs); }
+.tingyu-change-list { padding-left: 18px; display: grid; gap: 4px; font-size: var(--text-sm); }
+.timeline-copy { flex: 1; min-width: 0; }
+.check-dot { width: 11px; height: 11px; border-radius: 2px; border: 1.5px solid var(--line-2); display: inline-block; }
+
+@media (max-width: 560px) {
+  .tingyu-metrics > div { padding: 11px 12px; }
+  .tingyu-switch { width: 100%; }
+  .tingyu-tabs button, .tingyu-tabs button:hover:not(:disabled) { padding: 6px 2px; font-size: 12.5px; gap: 4px; }
+  .tingyu-tabs svg { display: none; }
+  .tingyu-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 400px) {
+  .plan-grid, .plan { padding: 12px; }
+  .plan-numbers { padding: 8px; gap: 6px; }
+  .plan-numbers b { font-size: 15.5px; }
+}
+
+/* 营造推演：时间账本、立面、证据和行动始终相邻。 */
+.app-main .tingyu-page{--work-h:max(415px,calc(100dvh - var(--mast-height) - 205px));gap:16px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.tingyu-page>*{grid-column:1/-1}
+.app-main .tingyu-page>.page-head{grid-column:1/2;margin:0;align-items:center;gap:12px}
+.app-main .tingyu-page>.page-head>div:first-child{flex-basis:auto}
+.tingyu-page>.tingyu-tabs{grid-column:2/-1;grid-row:1}
+.tingyu-page .tingyu-switch{width:404px;border-color:var(--sheet-line);background:var(--sheet-colour)}
+.tingyu-page .tingyu-switch button{isolation:isolate;min-height:39px;font:550 var(--text-sm) var(--sans)}
+.school-choice{position:absolute;inset:0;border-radius:7px;background:var(--action);z-index:-1}
+.tingyu-page .tingyu-metrics{border-color:var(--sheet-line)}
+.tingyu-page .tingyu-metrics>div{padding:13px 20px;grid-template-columns:auto 1fr;align-items:center;gap:5px 14px}
+.tingyu-page .tingyu-metrics strong{justify-self:end}
+.tingyu-page .tingyu-metrics p{margin:0;grid-column:1/-1}
+.school-work{grid-template-columns:minmax(0,1.73fr) minmax(400px,1fr);gap:clamp(16px,1.5vw,34px)}
+.school-work>section.sheet,.school-panel,.school-plans{background:var(--sheet-colour);border:1px solid var(--sheet-line);border-radius:13px;overflow:hidden;box-shadow:var(--sheet-depth)}
+.school-work>section.sheet{min-height:var(--work-h);display:flex;flex-direction:column}
+.school-work>section>.sheet-head,.school-plans>.sheet-head {padding:13px 19px;border:0}
+.school-work .building-scene{display:grid;grid-template-rows:auto 1fr auto;flex:1;margin:0;padding:10px 16px;background:color-mix(in srgb,var(--drafting-paper) 81%,transparent);border:0}
+.school-work .building-svg-wrap{width:min(100%,calc((var(--work-h) - 204px) * 2.094));max-width:none;align-self:center}
+.school-work .scene-legend{padding:5px 0 0}
+.school-panel{height:var(--work-h);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.school-tools{display:flex;gap:5px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.school-tools button{min-height:36px;padding:6px 12px;background:none;border:0;font-size:var(--text-sm)}
+.school-tools button[aria-pressed=true]{color:var(--lacquer);background:var(--tint);font-weight:700}
+.school-tools button:last-child{margin-left:auto;color:var(--lacquer)}
+.school-tray{overflow:auto;scrollbar-width:thin}
+.school-tray .region-detail,.school-tray aside.sheet{padding:18px 20px}
+.school-tray .region-detail{display:flex;flex-direction:column;min-height:100%;gap:10px}
+.school-tray .action-row [aria-pressed="true"] { background: var(--action-soft); color: var(--action); border-color: currentColor; }
+.school-selected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  background: var(--paper-solid);
+}
+.school-selected > div { display: grid; gap: 3px; }
+.school-selected > button { flex: none; min-height: 44px; }
+.school-selected small { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.school-tray .sheet-head{padding:0 0 10px}
+.school-tray aside.sheet{border-top:1px solid var(--line);box-shadow:none;background:none;min-height:100%}
+.school-tray .sheet-body{padding:12px 0 0}
+.school-tray .action-row{padding:10px 0}
+.school-tray .evidence-list button{padding:12px 8px}
+.school-plans .constraint-bar,.school-plans .plan-grid{padding:16px 20px}
+.school-plans .constraint-bar{background:var(--tint);border:0}
+.school-plans .plan-grid{gap:20px}
+.school-plans .plan{border-radius:10px;border-top-color:var(--lacquer)}
+.tingyu-page .knowledge-card,.tingyu-page .archive-grid>.sheet{padding:20px;background:var(--sheet-colour);border-radius:12px}
+.tingyu-page .acceptance-bar{padding:16px 20px;background:var(--sheet-colour)}
+@media(max-width:1399px){.tingyu-page .tingyu-metrics>div{padding:12px;column-gap:6px}.tingyu-page .tingyu-switch{width:min(100%,368px)}.tingyu-page .page-head .row{gap:7px}}
+@media(max-height:790px) and (min-width:981px){
+  .app-main .tingyu-page{padding-block:14px;gap:12px;--work-h:max(430px,calc(100dvh - var(--mast-height) - 180px))}
+  .school-work .building-svg-wrap{width:min(100%,calc((var(--work-h) - 166px) * 2.094))}
+  .school-work>section>.sheet-head{padding:7px 14px}
+  .school-work .building-scene{padding:6px 10px}
+  .school-work .drawing-caption{margin-bottom:2px}
+  .school-work .region-pin{font-size:12px}
+}
+@media(max-width:1150px){
+ .app-main .tingyu-page{grid-template-columns:minmax(0,1fr)}
+ .tingyu-page>.tingyu-tabs{grid-column:1/-1;grid-row:auto}
+ .school-work{grid-template-columns: minmax(0,1fr) 365px}
+ .tingyu-page .tingyu-metrics>div{display:flex;flex-direction:column;align-items:start}
+}
+@media(max-width:980px){
+ .school-work{grid-template-columns:1fr}.school-panel{height:auto}.school-tray{overflow:visible}
+ .school-work>section.sheet{min-height:0}.school-work .building-svg-wrap{width:100%}.school-tools button{font-size:13px;padding:6px}
+}
+
+/* Each working surface keeps its inputs mounted. The checklist is a dialog. */
+.school-work[hidden],.school-plans[hidden],
+.school-tray[data-focus=actions]>aside,.school-tray[data-focus=council]>.region-detail {display:none}
+.school-work,.school-plans,.school-panel {scroll-margin-top:calc(var(--mast-height) + 8px)}
+.school-work>section .school-checks {margin-inline-start:auto}
+.school-checks span {font-variant-numeric:tabular-nums;color:var(--lacquer)}
+.school-tray[data-focus=council] aside.sheet {border-top:0}
+.school-check-dialog .acceptance-checks {display:grid;grid-template-columns:1fr 1fr;margin-top:16px}
+.school-check-dialog .check-pill {padding:11px;border-radius:7px;white-space:normal}
+.school-plans:focus {outline-offset:-2px}
+@media (min-width:981px) {
+  .app-main .tingyu-page {--work-h:max(425px,calc(100dvh - var(--mast-height) - 300px))}
+  .school-work .building-svg-wrap {width:min(100%,calc((var(--work-h) - 157px) * 2.094))}
+  .school-tray[data-focus=actions] .action-row {padding-block:15px}
+  .school-tray[data-focus=actions] .region-detail {gap:14px}
+  .school-plans .plan {gap:10px;padding:16px}
+}
+@media (min-width:981px) and (max-height:850px) {
+  .app-main .tingyu-page {padding-block:12px;gap:10px;--work-h:max(410px,calc(100dvh - var(--mast-height) - 250px))}
+  .school-work>section>.sheet-head {padding:6px 14px}
+  .school-work .building-scene {padding:6px 10px}
+  .school-work .building-svg-wrap {width:min(100%,calc((var(--work-h) - 125px) * 2.094))}
+  .school-plans>.sheet-head {padding:7px 16px}
+  .school-plans .plan-foot {padding:0}
+  .school-plans .plan-foot button {min-height:36px;padding:6px 10px}
+  .school-tray[data-focus=actions] .action-row {padding-block:9px}
+  .school-tray[data-focus=actions] .region-detail {gap:10px}
+}
+@media (min-width:981px) and (max-width:1150px) {
+  .app-main .tingyu-page {--work-h:max(400px,calc(100dvh - var(--mast-height) - 330px))}
+  .school-work .building-svg-wrap {width:min(100%,calc((var(--work-h) - 145px) * 2.094))}
+  .school-tools button {padding-inline:7px}
+  .school-tray .region-detail {padding:12px}
+}
+@media(max-width:640px) {
+  .app-main .tingyu-page { gap: 10px; }
+  .app-main .tingyu-page > .page-head { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 8px; }
+  .school-operations summary { min-width: 44px; min-height: 44px; }
+  .school-operations summary > span { display: none; }
+  .school-head-actions { flex-direction: column-reverse; align-items: end; }
+  .tingyu-page .school-title { font-size: 22px; }
+  .tingyu-page .tingyu-metrics > div { padding: 10px; gap: 3px; }
+  .tingyu-page .tingyu-metrics strong { font-size: 22px; }
+  .tingyu-page .tingyu-metrics strong small { font-size: 12px; margin-inline-start: 4px; }
+  .tingyu-page .tingyu-switch { width: 100%; }
+  .tingyu-page .tingyu-switch button { padding: 4px; min-height: 44px; }
+  .tingyu-page .weather-bar { align-items: start; padding: 9px 12px; gap: 8px; }
+  .tingyu-page .weather-bar > svg { margin-top: 3px; }
+  .school-tray .region-detail { padding: 14px 12px; }
+  .school-tray .action-row { gap: 8px; }
+  .school-tray .action-row-copy { min-width: 145px; }
+  .school-tools button, .school-tray .action-row button, .school-work .region-pin { min-height: 44px; }
+  .school-work>section>.sheet-head>small,.school-plans>.sheet-head small {display:none}
+  .school-plans>.sheet-head,.school-work>section>.sheet-head {padding:8px 12px}
+  .school-check-dialog .acceptance-checks {grid-template-columns:1fr}
+  .school-plans .constraint-bar,.school-plans .plan-grid {padding:12px}
+  .school-plans>.sheet-head {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-block:14px 10px}
+  .school-plans>.sheet-head .row {width:100%;justify-content:space-between;gap:6px}
+  .school-plans>.sheet-head button {white-space:nowrap;min-height:44px}
+  .school-plans>.sheet-head .school-checks span {font-variant-numeric:tabular-nums}
+  .school-plans .plan-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:390px) {
+  .tingyu-page .tingyu-metrics { grid-template-columns: 1.08fr .92fr; }
+  .tingyu-page .tingyu-metrics > div { padding-inline: 8px; }
+  .tingyu-page .tingyu-metrics strong { font-size: clamp(18px, 5.65vw, 22px); }
+}
+@media(prefers-reduced-motion:no-preference){
+  .school-work,.school-plans,.school-tray>aside,.school-tray>.region-detail {animation:school-pane-in .25s cubic-bezier(.2,.7,.25,1)}
+  @keyframes school-pane-in {from{opacity:.25;translate:0 6px}}
+}
+
+/* Keep the two decisions and the conditions visible together at laptop height. */
+.school-work[hidden]+.school-plans{margin-top:0}
+.school-tray .expert-list:not(:has(.opinion)) {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.school-tray .expert-card:not(:has(.opinion)) {padding-block:9px;gap:4px}
+.school-tray .expert-list:not(:has(.opinion)) .expert-top {gap:4px}
+.school-tray .expert-list:not(:has(.opinion)) small {font-size:12px}
+.school-tray .expert-list:not(:has(.opinion)) .expert-top b {font-size:14px}
+@media(min-width:981px) and (max-height:970px) {
+  .school-plans .constraint-bar {align-items:center;gap:14px;padding:6px 16px}
+  .school-plans .constraint-bar>label {display:flex;flex-flow:row nowrap;align-items:center;gap:10px;white-space:nowrap;margin:0}
+  .school-plans .constraint-bar .constraint-num {flex:0 0 246px}
+  .school-plans .constraint-bar input {min-width:0;flex:1;height:36px;min-height:36px}
+  .school-plans .constraint-bar button {align-self:center;height:36px;min-height:36px;padding-block:6px}
+  .school-plans .constraint-copy {font-size:14px;line-height:1.4}
+  .school-plans .constraint-copy p {margin:0}
+  .school-plans .plan {padding:11px 14px;gap:clamp(5px,calc(1dvh - 1px),9px);font-size:14px;line-height:1.45}
+  .school-plans .plan-grid {padding:9px 14px;gap:14px}
+  .school-plans .plan .retake {padding:5px 10px;line-height:1.5;font-size:13px}
+  .school-plans .plan .sequence {gap:4px}
+  .school-plans .plan .sequence>span {padding:2px 4px}
+  .school-plans .plan .fold>summary {min-height:30px;padding-block:3px}
+  .school-plans .plan .plan-numbers {padding-block:5px}
+  .school-plans .plan .plan-foot {padding-top:0}
+}
+@media(min-width:981px) and (max-height:740px) {
+  .school-tray .sheet-body {padding-top:8px}
+  .school-tray aside.sheet {padding:12px 16px}
+  .school-tray .sheet-body.stack>.stack {margin-top:7px}
+  .school-tray .sheet-body.stack>.expert-list {margin-top:6px}
+}
+@media(min-width:981px) and (max-width:1150px) {
+  .app-main .tingyu-page:has(.school-plans:not([hidden])) .tingyu-metrics>div {display:grid;grid-template-columns:auto minmax(0,1fr);padding:8px;gap:5px}
+  .tingyu-page:has(.school-plans:not([hidden])) .tingyu-metrics strong {font-size:16px}
+  .school-plans .constraint-bar .constraint-copy {flex:0 1 202px}
+  .school-plans .plan .sequence {font-size:12px}
+  .school-plans .plan .sequence>span {padding-inline:2px}
+}
+@media(min-width:1600px) and (min-height:971px) {
+  .app-main .tingyu-page {--work-h:max(455px,calc(100dvh - var(--mast-height) - 275px))}
+}
+@media(min-width:981px) and (max-height:970px) {
+  .app-main .tingyu-page:has(.school-plans:not([hidden])) {padding-block:10px;gap:8px}
+  .tingyu-page:has(.school-plans:not([hidden])) .tingyu-metrics>div {padding-block:7px}
+}
+@media(min-width:981px) and (max-width:1150px){
+  .app-main .tingyu-page:has(.school-plans:not([hidden])) .page-head p{display:none}
+  .app-main .tingyu-page:has(.school-plans:not([hidden])) .page-head h1{font-size:24px}
+}

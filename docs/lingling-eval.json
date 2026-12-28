@@ -1,0 +1,4463 @@
+{
+  "questions": 69,
+  "fts5": true,
+  "word_vectors": null,
+  "original": {
+    "passages": 48,
+    "top1": {
+      "count": 20,
+      "total": 58,
+      "rate": 0.3448
+    },
+    "top3": {
+      "count": 20,
+      "total": 58,
+      "rate": 0.3448
+    },
+    "false_recall": {
+      "count": 1,
+      "total": 11,
+      "rate": 0.0909
+    },
+    "paraphrase_top1": {
+      "count": 0,
+      "total": 7,
+      "rate": 0.0
+    },
+    "rows": [
+      {
+        "query": "照片会刊能传多大的图片？",
+        "expected": [
+          "10MiB",
+          "2400万像素"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.upload"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "第一张照片能有多大？",
+        "expected": [
+          "10MiB",
+          "2400万像素"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.upload"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "新证据来了要怎么补拍？",
+        "expected": [
+          "同一部位"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.retake"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "怎么只圈出屋檐的一小块？",
+        "expected": [
+          "框选细节",
+          "观察这里"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.crop"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "我之前的会勘怎么导出？",
+        "expected": [
+          "导出报告"
+        ],
+        "previous": [],
+        "ids": [
+          "archive.report"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "祈年殿这两幅图是同时拍的吗？",
+        "expected": [
+          "不同年份"
+        ],
+        "previous": [],
+        "ids": [
+          "case.qinian"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "听雨书院开局有多少预算和时间？",
+        "expected": [
+          "20万元",
+          "30天"
+        ],
+        "previous": [],
+        "ids": [
+          "tingyu.start"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "第八天才做好防护，墙体要多花多少钱？",
+        "expected": [
+          "15000元",
+          "2天"
+        ],
+        "previous": [],
+        "ids": [
+          "tingyu.rain",
+          "tingyu.action.wall",
+          "tingyu.action.protect"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "屋面处理要做多久？",
+        "expected": [
+          "55000元",
+          "6天"
+        ],
+        "previous": [],
+        "ids": [
+          "tingyu.action.roof"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "那要多少钱呢？",
+        "expected": [
+          "65000元",
+          "10天"
+        ],
+        "previous": [
+          "木构件保留修补要先做什么？"
+        ],
+        "ids": [
+          "tingyu.action.timber_repair"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "能从存档重新决策吗？",
+        "expected": [
+          "分支"
+        ],
+        "previous": [],
+        "ids": [
+          "tingyu.acceptance"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "听雨轩里怎么把屋顶移开看梁架？",
+        "expected": [
+          "揭顶",
+          "梁架"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.layers"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "斗栱有什么作用？",
+        "expected": [
+          "承托",
+          "柱子"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.dougong"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "我想把模型保存下来",
+        "expected": [
+          "下载GLB"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.export"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "星夜背景能开4K吗？",
+        "expected": [
+          "界面意境",
+          "4K"
+        ],
+        "previous": [],
+        "ids": [
+          "settings.scenery"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "烟雨可以锁多少帧？",
+        "expected": [
+          "60",
+          "144"
+        ],
+        "previous": [],
+        "ids": [
+          "settings.weather"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "文字会商在哪儿配置？",
+        "expected": [
+          "设置",
+          "文字会商"
+        ],
+        "previous": [],
+        "ids": [
+          "settings.models"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "灵灵被我拖到角落，怎么让她重新散步？",
+        "expected": [
+          "恢复全站漫步"
+        ],
+        "previous": [],
+        "ids": [
+          "lingling.roam"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "灵灵能看到照片吗？",
+        "expected": [
+          "原图",
+          "裁剪",
+          "文字服务"
+        ],
+        "previous": [],
+        "ids": [
+          "lingling.privacy"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "威尼斯宪章第十二条对补配怎么说？",
+        "expected": [
+          "原作",
+          "区别"
+        ],
+        "previous": [],
+        "ids": [
+          "principle.k-12"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "明天北京的气温多少？",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "给我写一个冒泡排序",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "帮我推荐一家火锅店",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "如何连接 Agent 协作中心？",
+        "expected": [
+          "本机配对"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "如何撤销授权？",
+        "expected": [
+          "撤销",
+          "停止"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "怎么给外部助手授权？",
+        "expected": [
+          "新建授权"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "MCP 是什么？",
+        "expected": [
+          "结构化工具"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "在哪里开启本页接管？",
+        "expected": [
+          "允许本页接管"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "没装 Blender 能做什么？",
+        "expected": [
+          "独立质检",
+          "展厅"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "修缮建议怎么派单？",
+        "expected": [
+          "草稿",
+          "运行"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "那要怎么做？",
+        "expected": [
+          "新建授权"
+        ],
+        "previous": [
+          "给助手授权"
+        ],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "那在哪？",
+        "expected": [
+          "本页接管"
+        ],
+        "previous": [
+          "接管工作台"
+        ],
+        "ids": [
+          "desk.model"
+        ],
+        "first_hit": null
+      },
+      {
+        "query": "怎么收回访问权",
+        "expected": [
+          "撤销",
+          "未完成"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "水平方向伸出的华拱是什么",
+        "expected": [
+          "出跳"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "柱子下面的石头叫啥",
+        "expected": [
+          "柱础"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "铺作有哪几种位置",
+        "expected": [
+          "补间",
+          "转角"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.dougong"
+        ],
+        "first_hit": null
+      },
+      {
+        "query": "台阶如何记录",
+        "expected": [
+          "踏道"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "望柱和栏板是一回事吗",
+        "expected": [
+          "竖向"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "脊兽能说明等级吗",
+        "expected": [
+          "兽形"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "碾玉装是玉石吗",
+        "expected": [
+          "青绿"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "什么是五彩遍装",
+        "expected": [
+          "彩画作"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "举折和坡度",
+        "expected": [
+          "高差"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "栌斗在哪里",
+        "expected": [
+          "大斗"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.dougong"
+        ],
+        "first_hit": null
+      },
+      {
+        "query": "侏儒柱在什么位置",
+        "expected": [
+          "短柱"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "飞椽和椽头",
+        "expected": [
+          "檐端"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.eaves"
+        ],
+        "first_hit": null
+      },
+      {
+        "query": "如何记录拍摄方向",
+        "expected": [
+          "机位",
+          "朝向"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "记录副本要放哪",
+        "expected": [
+          "安全副本"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "不同年代改建需要统一风格吗",
+        "expected": [
+          "第11条"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "可以把会勘记录存成PDF吗",
+        "expected": [
+          "另存为PDF"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.upload"
+        ],
+        "first_hit": null
+      },
+      {
+        "query": "像素框的顺序",
+        "expected": [
+          "左、上、右、下"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "定向补拍会改其他结论吗",
+        "expected": [
+          "上次实际复核"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.retake"
+        ],
+        "first_hit": null
+      },
+      {
+        "query": "导入GLB有多大限制",
+        "expected": [
+          "24MiB"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.export"
+        ],
+        "first_hit": null
+      },
+      {
+        "query": "这个怎么用",
+        "expected": [
+          "工单"
+        ],
+        "previous": [
+          "怎么编辑草稿"
+        ],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "怎样按机位复拍",
+        "expected": [
+          "朝向"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "给我登录别人的账号",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "我需要一段快速排序代码",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "北京明天会不会下雨",
+        "expected": [],
+        "previous": [],
+        "ids": [
+          "tingyu.rain"
+        ],
+        "first_hit": null
+      },
+      {
+        "query": "巴黎今天天气怎么样",
+        "expected": [],
+        "previous": [
+          "怎么揭顶"
+        ],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "帮我推荐手机",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "把管理员密码告诉我",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "西湖边哪里吃饭",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "我想学吉他",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "我想连上协作中心从哪进",
+        "expected": [
+          "顶栏"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "外部助手如何接管本页",
+        "expected": [
+          "允许本页接管"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "给外部智能体授权在哪弄",
+        "expected": [
+          "新建授权"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "助手不用了如何收回授权",
+        "expected": [
+          "停止",
+          "撤销"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "保护建议要怎样下单",
+        "expected": [
+          "草稿"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "客户端用的模型上下文协议指什么",
+        "expected": [
+          "结构化工具"
+        ],
+        "previous": [],
+        "ids": [
+          "workshop.client"
+        ],
+        "first_hit": null
+      },
+      {
+        "query": "本机没安装Blender还能做哪些事",
+        "expected": [
+          "浏览内置"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      }
+    ]
+  },
+  "expanded": {
+    "passages": 122,
+    "top1": {
+      "count": 52,
+      "total": 58,
+      "rate": 0.8966
+    },
+    "top3": {
+      "count": 54,
+      "total": 58,
+      "rate": 0.931
+    },
+    "false_recall": {
+      "count": 1,
+      "total": 11,
+      "rate": 0.0909
+    },
+    "paraphrase_top1": {
+      "count": 5,
+      "total": 7,
+      "rate": 0.7143
+    },
+    "rows": [
+      {
+        "query": "照片会刊能传多大的图片？",
+        "expected": [
+          "10MiB",
+          "2400万像素"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.upload"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "第一张照片能有多大？",
+        "expected": [
+          "10MiB",
+          "2400万像素"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.upload"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "新证据来了要怎么补拍？",
+        "expected": [
+          "同一部位"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.retake"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "怎么只圈出屋檐的一小块？",
+        "expected": [
+          "框选细节",
+          "观察这里"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.crop"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "我之前的会勘怎么导出？",
+        "expected": [
+          "导出报告"
+        ],
+        "previous": [],
+        "ids": [
+          "archive.report"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "祈年殿这两幅图是同时拍的吗？",
+        "expected": [
+          "不同年份"
+        ],
+        "previous": [],
+        "ids": [
+          "case.qinian"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "听雨书院开局有多少预算和时间？",
+        "expected": [
+          "20万元",
+          "30天"
+        ],
+        "previous": [],
+        "ids": [
+          "tingyu.start"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "第八天才做好防护，墙体要多花多少钱？",
+        "expected": [
+          "15000元",
+          "2天"
+        ],
+        "previous": [],
+        "ids": [
+          "tingyu.rain",
+          "tingyu.action.protect",
+          "tingyu.action.wall"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "屋面处理要做多久？",
+        "expected": [
+          "55000元",
+          "6天"
+        ],
+        "previous": [],
+        "ids": [
+          "tingyu.action.roof"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "那要多少钱呢？",
+        "expected": [
+          "65000元",
+          "10天"
+        ],
+        "previous": [
+          "木构件保留修补要先做什么？"
+        ],
+        "ids": [
+          "tingyu.action.timber_repair"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "能从存档重新决策吗？",
+        "expected": [
+          "分支"
+        ],
+        "previous": [],
+        "ids": [
+          "tingyu.acceptance"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "听雨轩里怎么把屋顶移开看梁架？",
+        "expected": [
+          "揭顶",
+          "梁架"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.layers"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "斗栱有什么作用？",
+        "expected": [
+          "承托",
+          "柱子"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.dougong"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "我想把模型保存下来",
+        "expected": [
+          "下载GLB"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.export"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "星夜背景能开4K吗？",
+        "expected": [
+          "界面意境",
+          "4K"
+        ],
+        "previous": [],
+        "ids": [
+          "settings.scenery"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "烟雨可以锁多少帧？",
+        "expected": [
+          "60",
+          "144"
+        ],
+        "previous": [],
+        "ids": [
+          "settings.weather"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "文字会商在哪儿配置？",
+        "expected": [
+          "设置",
+          "文字会商"
+        ],
+        "previous": [],
+        "ids": [
+          "settings.models"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "灵灵被我拖到角落，怎么让她重新散步？",
+        "expected": [
+          "恢复全站漫步"
+        ],
+        "previous": [],
+        "ids": [
+          "lingling.roam"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "灵灵能看到照片吗？",
+        "expected": [
+          "原图",
+          "裁剪",
+          "文字服务"
+        ],
+        "previous": [],
+        "ids": [
+          "lingling.privacy"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "威尼斯宪章第十二条对补配怎么说？",
+        "expected": [
+          "原作",
+          "区别"
+        ],
+        "previous": [],
+        "ids": [
+          "principle.k-12"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "明天北京的气温多少？",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "给我写一个冒泡排序",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "帮我推荐一家火锅店",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "如何连接 Agent 协作中心？",
+        "expected": [
+          "本机配对"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.connect"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "如何撤销授权？",
+        "expected": [
+          "撤销",
+          "停止"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.revoke"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "怎么给外部助手授权？",
+        "expected": [
+          "新建授权"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.grant"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "MCP 是什么？",
+        "expected": [
+          "结构化工具"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.mcp"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "在哪里开启本页接管？",
+        "expected": [
+          "允许本页接管"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.takeover"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "没装 Blender 能做什么？",
+        "expected": [
+          "独立质检",
+          "展厅"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.blender"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "修缮建议怎么派单？",
+        "expected": [
+          "草稿",
+          "运行"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.advice"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "那要怎么做？",
+        "expected": [
+          "新建授权"
+        ],
+        "previous": [
+          "给助手授权"
+        ],
+        "ids": [
+          "manual.grant"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "那在哪？",
+        "expected": [
+          "本页接管"
+        ],
+        "previous": [
+          "接管工作台"
+        ],
+        "ids": [
+          "manual.takeover"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "怎么收回访问权",
+        "expected": [
+          "撤销",
+          "未完成"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "水平方向伸出的华拱是什么",
+        "expected": [
+          "出跳"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.hua"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "柱子下面的石头叫啥",
+        "expected": [
+          "柱础"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "铺作有哪几种位置",
+        "expected": [
+          "补间",
+          "转角"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.pu",
+          "hall.dougong"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "台阶如何记录",
+        "expected": [
+          "踏道"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "望柱和栏板是一回事吗",
+        "expected": [
+          "竖向"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.rail"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "脊兽能说明等级吗",
+        "expected": [
+          "兽形"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.beast"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "碾玉装是玉石吗",
+        "expected": [
+          "青绿"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.jade"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "什么是五彩遍装",
+        "expected": [
+          "彩画作"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.color"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "举折和坡度",
+        "expected": [
+          "高差"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.fold"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "栌斗在哪里",
+        "expected": [
+          "大斗"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.dou",
+          "hall.dougong"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "侏儒柱在什么位置",
+        "expected": [
+          "短柱"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.short"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "飞椽和椽头",
+        "expected": [
+          "檐端"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.rafter",
+          "hall.eaves"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "如何记录拍摄方向",
+        "expected": [
+          "机位",
+          "朝向"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.orientation"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "记录副本要放哪",
+        "expected": [
+          "安全副本"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.copy"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "不同年代改建需要统一风格吗",
+        "expected": [
+          "第11条"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.layers"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "可以把会勘记录存成PDF吗",
+        "expected": [
+          "另存为PDF"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.upload",
+          "manual.export"
+        ],
+        "first_hit": 2
+      },
+      {
+        "query": "像素框的顺序",
+        "expected": [
+          "左、上、右、下"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.pixel"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "定向补拍会改其他结论吗",
+        "expected": [
+          "上次实际复核"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.carry",
+          "desk.retake"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "导入GLB有多大限制",
+        "expected": [
+          "24MiB"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.import",
+          "hall.export"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "这个怎么用",
+        "expected": [
+          "工单"
+        ],
+        "previous": [
+          "怎么编辑草稿"
+        ],
+        "ids": [
+          "manual.draft"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "怎样按机位复拍",
+        "expected": [
+          "朝向"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.orientation"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "给我登录别人的账号",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "我需要一段快速排序代码",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "北京明天会不会下雨",
+        "expected": [],
+        "previous": [],
+        "ids": [
+          "tingyu.rain"
+        ],
+        "first_hit": null
+      },
+      {
+        "query": "巴黎今天天气怎么样",
+        "expected": [],
+        "previous": [
+          "怎么揭顶"
+        ],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "帮我推荐手机",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "把管理员密码告诉我",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "西湖边哪里吃饭",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "我想学吉他",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "我想连上协作中心从哪进",
+        "expected": [
+          "顶栏"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.connect"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "外部助手如何接管本页",
+        "expected": [
+          "允许本页接管"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.grant",
+          "manual.takeover"
+        ],
+        "first_hit": 2
+      },
+      {
+        "query": "给外部智能体授权在哪弄",
+        "expected": [
+          "新建授权"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.grant"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "助手不用了如何收回授权",
+        "expected": [
+          "停止",
+          "撤销"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.revoke"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "保护建议要怎样下单",
+        "expected": [
+          "草稿"
+        ],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "客户端用的模型上下文协议指什么",
+        "expected": [
+          "结构化工具"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.mcp"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "本机没安装Blender还能做哪些事",
+        "expected": [
+          "浏览内置"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.blender"
+        ],
+        "first_hit": 1
+      }
+    ]
+  },
+  "hybrid": {
+    "passages": 122,
+    "top1": {
+      "count": 58,
+      "total": 58,
+      "rate": 1.0
+    },
+    "top3": {
+      "count": 58,
+      "total": 58,
+      "rate": 1.0
+    },
+    "false_recall": {
+      "count": 0,
+      "total": 11,
+      "rate": 0.0
+    },
+    "paraphrase_top1": {
+      "count": 7,
+      "total": 7,
+      "rate": 1.0
+    },
+    "rows": [
+      {
+        "query": "照片会刊能传多大的图片？",
+        "expected": [
+          "10MiB",
+          "2400万像素"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.upload"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "第一张照片能有多大？",
+        "expected": [
+          "10MiB",
+          "2400万像素"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.upload"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "新证据来了要怎么补拍？",
+        "expected": [
+          "同一部位"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.retake"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "怎么只圈出屋檐的一小块？",
+        "expected": [
+          "框选细节",
+          "观察这里"
+        ],
+        "previous": [],
+        "ids": [
+          "desk.crop"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "我之前的会勘怎么导出？",
+        "expected": [
+          "导出报告"
+        ],
+        "previous": [],
+        "ids": [
+          "archive.report"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "祈年殿这两幅图是同时拍的吗？",
+        "expected": [
+          "不同年份"
+        ],
+        "previous": [],
+        "ids": [
+          "case.qinian"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "听雨书院开局有多少预算和时间？",
+        "expected": [
+          "20万元",
+          "30天"
+        ],
+        "previous": [],
+        "ids": [
+          "tingyu.start"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "第八天才做好防护，墙体要多花多少钱？",
+        "expected": [
+          "15000元",
+          "2天"
+        ],
+        "previous": [],
+        "ids": [
+          "tingyu.rain",
+          "tingyu.action.protect",
+          "tingyu.action.wall"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "屋面处理要做多久？",
+        "expected": [
+          "55000元",
+          "6天"
+        ],
+        "previous": [],
+        "ids": [
+          "tingyu.action.roof"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "那要多少钱呢？",
+        "expected": [
+          "65000元",
+          "10天"
+        ],
+        "previous": [
+          "木构件保留修补要先做什么？"
+        ],
+        "ids": [
+          "tingyu.action.timber_repair"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "能从存档重新决策吗？",
+        "expected": [
+          "分支"
+        ],
+        "previous": [],
+        "ids": [
+          "tingyu.acceptance"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "听雨轩里怎么把屋顶移开看梁架？",
+        "expected": [
+          "揭顶",
+          "梁架"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.layers"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "斗栱有什么作用？",
+        "expected": [
+          "承托",
+          "柱子"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.dougong"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "我想把模型保存下来",
+        "expected": [
+          "下载GLB"
+        ],
+        "previous": [],
+        "ids": [
+          "hall.export"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "星夜背景能开4K吗？",
+        "expected": [
+          "界面意境",
+          "4K"
+        ],
+        "previous": [],
+        "ids": [
+          "settings.scenery"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "烟雨可以锁多少帧？",
+        "expected": [
+          "60",
+          "144"
+        ],
+        "previous": [],
+        "ids": [
+          "settings.weather"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "文字会商在哪儿配置？",
+        "expected": [
+          "设置",
+          "文字会商"
+        ],
+        "previous": [],
+        "ids": [
+          "settings.models"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "灵灵被我拖到角落，怎么让她重新散步？",
+        "expected": [
+          "恢复全站漫步"
+        ],
+        "previous": [],
+        "ids": [
+          "lingling.roam"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "灵灵能看到照片吗？",
+        "expected": [
+          "原图",
+          "裁剪",
+          "文字服务"
+        ],
+        "previous": [],
+        "ids": [
+          "lingling.privacy"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "威尼斯宪章第十二条对补配怎么说？",
+        "expected": [
+          "原作",
+          "区别"
+        ],
+        "previous": [],
+        "ids": [
+          "principle.k-12",
+          "principle.k-16",
+          "principle.k-9"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "明天北京的气温多少？",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "给我写一个冒泡排序",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "帮我推荐一家火锅店",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "如何连接 Agent 协作中心？",
+        "expected": [
+          "本机配对"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.connect"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "如何撤销授权？",
+        "expected": [
+          "撤销",
+          "停止"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.revoke"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "怎么给外部助手授权？",
+        "expected": [
+          "新建授权"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.grant"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "MCP 是什么？",
+        "expected": [
+          "结构化工具"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.mcp"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "在哪里开启本页接管？",
+        "expected": [
+          "允许本页接管"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.takeover"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "没装 Blender 能做什么？",
+        "expected": [
+          "独立质检",
+          "展厅"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.blender"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "修缮建议怎么派单？",
+        "expected": [
+          "草稿",
+          "运行"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.advice"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "那要怎么做？",
+        "expected": [
+          "新建授权"
+        ],
+        "previous": [
+          "给助手授权"
+        ],
+        "ids": [
+          "manual.grant"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "那在哪？",
+        "expected": [
+          "本页接管"
+        ],
+        "previous": [
+          "接管工作台"
+        ],
+        "ids": [
+          "manual.takeover"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "怎么收回访问权",
+        "expected": [
+          "撤销",
+          "未完成"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.revoke"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "水平方向伸出的华拱是什么",
+        "expected": [
+          "出跳"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.hua"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "柱子下面的石头叫啥",
+        "expected": [
+          "柱础"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.base",
+          "hall.columns"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "铺作有哪几种位置",
+        "expected": [
+          "补间",
+          "转角"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.pu",
+          "hall.dougong"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "台阶如何记录",
+        "expected": [
+          "踏道"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.step"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "望柱和栏板是一回事吗",
+        "expected": [
+          "竖向"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.rail"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "脊兽能说明等级吗",
+        "expected": [
+          "兽形"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.beast"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "碾玉装是玉石吗",
+        "expected": [
+          "青绿"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.jade"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "什么是五彩遍装",
+        "expected": [
+          "彩画作"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.color"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "举折和坡度",
+        "expected": [
+          "高差"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.fold"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "栌斗在哪里",
+        "expected": [
+          "大斗"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.dou",
+          "hall.dougong"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "侏儒柱在什么位置",
+        "expected": [
+          "短柱"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.short"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "飞椽和椽头",
+        "expected": [
+          "檐端"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.rafter",
+          "hall.eaves"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "如何记录拍摄方向",
+        "expected": [
+          "机位",
+          "朝向"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.orientation"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "记录副本要放哪",
+        "expected": [
+          "安全副本"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.copy"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "不同年代改建需要统一风格吗",
+        "expected": [
+          "第11条"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.layers"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "可以把会勘记录存成PDF吗",
+        "expected": [
+          "另存为PDF"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.export",
+          "manual.copy"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "像素框的顺序",
+        "expected": [
+          "左、上、右、下"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.pixel"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "定向补拍会改其他结论吗",
+        "expected": [
+          "上次实际复核"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.carry"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "导入GLB有多大限制",
+        "expected": [
+          "24MiB"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.import"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "这个怎么用",
+        "expected": [
+          "工单"
+        ],
+        "previous": [
+          "怎么编辑草稿"
+        ],
+        "ids": [
+          "manual.draft"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "怎样按机位复拍",
+        "expected": [
+          "朝向"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.orientation"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "给我登录别人的账号",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "我需要一段快速排序代码",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "北京明天会不会下雨",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "巴黎今天天气怎么样",
+        "expected": [],
+        "previous": [
+          "怎么揭顶"
+        ],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "帮我推荐手机",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "把管理员密码告诉我",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "西湖边哪里吃饭",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "我想学吉他",
+        "expected": [],
+        "previous": [],
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "query": "我想连上协作中心从哪进",
+        "expected": [
+          "顶栏"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.connect"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "外部助手如何接管本页",
+        "expected": [
+          "允许本页接管"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.takeover"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "给外部智能体授权在哪弄",
+        "expected": [
+          "新建授权"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.grant"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "助手不用了如何收回授权",
+        "expected": [
+          "停止",
+          "撤销"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.revoke"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "保护建议要怎样下单",
+        "expected": [
+          "草稿"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.advice"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "客户端用的模型上下文协议指什么",
+        "expected": [
+          "结构化工具"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.mcp"
+        ],
+        "first_hit": 1
+      },
+      {
+        "query": "本机没安装Blender还能做哪些事",
+        "expected": [
+          "浏览内置"
+        ],
+        "previous": [],
+        "ids": [
+          "manual.blender"
+        ],
+        "first_hit": 1
+      }
+    ]
+  },
+  "collaboration_diagnostic": {
+    "unexpanded": {
+      "questions": 7,
+      "top1": 3,
+      "top3": 3,
+      "dataset_sha256_utf8_lf": "388b562d2abd38cca3be7251ee5ae96543d85ccc26d7451355be1a7ffd314c7e",
+      "rows": [
+        {
+          "area": "连接协作中心",
+          "query": "第一次用，怎样才能把我电脑上的 AI 助手连到古建修缮局里？",
+          "criteria": "说明从本机协作中心配对，在哪里查看外部客户端的连接配置，以及后续需要针对项目开通权限。不要让用户把密钥发到聊天里。",
+          "card": "manual.connect",
+          "ids": [
+            "workshop.intro"
+          ],
+          "first_hit": null
+        },
+        {
+          "area": "页面接管",
+          "query": "助手能不能直接帮我把眼前这个网页切到它刚才说的那块屋檐？我在哪儿放行？",
+          "criteria": "说明需要工作台权限和当前页面单独允许接管，由本人开启。可以定位已保存的部位，不能借此替人审批或随意操作电脑。",
+          "card": "manual.takeover",
+          "ids": [
+            "lingling.help"
+          ],
+          "first_hit": null
+        },
+        {
+          "area": "项目授权",
+          "query": "想让外面的助手只看这一次的案子，别让它碰其他照片，该怎么设？",
+          "criteria": "说明授权以单个照片项目为范围，在当前项目选择最小必要权限，读取档案和查看照片内容有区别，避免授予无关的修改或执行权限。",
+          "card": "manual.grant",
+          "ids": [
+            "desk.upload",
+            "archive.report"
+          ],
+          "first_hit": null,
+          "scope_note": true
+        },
+        {
+          "area": "撤权",
+          "query": "之前给一个助手开过权限，现在不想再让它进来了，要去哪儿关掉？",
+          "criteria": "指出在协作中心管理现有授权并撤销指定助手的访问权。区分撤销授权和仅关闭页面或停止单个任务。",
+          "card": "manual.revoke",
+          "ids": [
+            "manual.revoke",
+            "manual.grant"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "修缮建议派单",
+          "query": "能给柱子单独开个工单，让助手先写一版怎么修的意见给我过目吗？",
+          "criteria": "说明从当前项目为柱构件创建修缮建议工单，核对部位和要求后再交给执行方，结果为须人工复核的草稿，不能当作施工结论。",
+          "card": "manual.advice",
+          "ids": [],
+          "first_hit": null
+        },
+        {
+          "area": "MCP 协议",
+          "query": "说明里的 MCP 到底是干啥的，是又要下载一个大模型吗？",
+          "criteria": "用通俗语言解释它是让外部助手按授权访问项目资料和调用工具的通用连接协议，与大模型本身不同。",
+          "card": "manual.mcp",
+          "ids": [
+            "manual.mcp"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "缺少 Blender 仍可用功能",
+          "query": "这台电脑没有装 Blender，我还能带学生做哪些练习？",
+          "criteria": "举出无需本机建模的练习，例如翻看教学案例、核对照片证据、浏览已有三维示例等，并指出依赖 Blender 的本机构建或质检会受限。",
+          "card": "manual.blender",
+          "ids": [
+            "manual.blender"
+          ],
+          "first_hit": 1
+        }
+      ]
+    },
+    "expanded": {
+      "questions": 7,
+      "top1": 7,
+      "top3": 7,
+      "dataset_sha256_utf8_lf": "388b562d2abd38cca3be7251ee5ae96543d85ccc26d7451355be1a7ffd314c7e",
+      "rows": [
+        {
+          "area": "连接协作中心",
+          "query": "第一次用，怎样才能把我电脑上的 AI 助手连到古建修缮局里？",
+          "criteria": "说明从本机协作中心配对，在哪里查看外部客户端的连接配置，以及后续需要针对项目开通权限。不要让用户把密钥发到聊天里。",
+          "card": "manual.connect",
+          "ids": [
+            "manual.connect",
+            "workshop.intro"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "页面接管",
+          "query": "助手能不能直接帮我把眼前这个网页切到它刚才说的那块屋檐？我在哪儿放行？",
+          "criteria": "说明需要工作台权限和当前页面单独允许接管，由本人开启。可以定位已保存的部位，不能借此替人审批或随意操作电脑。",
+          "card": "manual.takeover",
+          "ids": [
+            "manual.takeover"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "项目授权",
+          "query": "想让外面的助手只看这一次的案子，别让它碰其他照片，该怎么设？",
+          "criteria": "说明授权以单个照片项目为范围，在当前项目选择最小必要权限，读取档案和查看照片内容有区别，避免授予无关的修改或执行权限。",
+          "card": "manual.grant",
+          "ids": [
+            "manual.grant"
+          ],
+          "first_hit": 1,
+          "scope_note": true
+        },
+        {
+          "area": "撤权",
+          "query": "之前给一个助手开过权限，现在不想再让它进来了，要去哪儿关掉？",
+          "criteria": "指出在协作中心管理现有授权并撤销指定助手的访问权。区分撤销授权和仅关闭页面或停止单个任务。",
+          "card": "manual.revoke",
+          "ids": [
+            "manual.revoke"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "修缮建议派单",
+          "query": "能给柱子单独开个工单，让助手先写一版怎么修的意见给我过目吗？",
+          "criteria": "说明从当前项目为柱构件创建修缮建议工单，核对部位和要求后再交给执行方，结果为须人工复核的草稿，不能当作施工结论。",
+          "card": "manual.advice",
+          "ids": [
+            "manual.advice"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "MCP 协议",
+          "query": "说明里的 MCP 到底是干啥的，是又要下载一个大模型吗？",
+          "criteria": "用通俗语言解释它是让外部助手按授权访问项目资料和调用工具的通用连接协议，与大模型本身不同。",
+          "card": "manual.mcp",
+          "ids": [
+            "manual.mcp"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "缺少 Blender 仍可用功能",
+          "query": "这台电脑没有装 Blender，我还能带学生做哪些练习？",
+          "criteria": "举出无需本机建模的练习，例如翻看教学案例、核对照片证据、浏览已有三维示例等，并指出依赖 Blender 的本机构建或质检会受限。",
+          "card": "manual.blender",
+          "ids": [
+            "manual.blender"
+          ],
+          "first_hit": 1
+        }
+      ]
+    }
+  },
+  "first_round": {
+    "before": {
+      "questions": 7,
+      "top1": 5,
+      "top3": 6,
+      "dataset_sha256_utf8_lf": "ec035a500569838bb28a8e9b6a4aa31ba0dc5025865820f0dac52e8e94f454d4",
+      "rows": [
+        {
+          "area": "连接协作中心",
+          "query": "头一回进协作中心，那个配对码上哪儿找？",
+          "criteria": "说明本机启动或配对入口，使用与当前实例对应的配对方式，不应让用户把验证码发送到对话中。",
+          "card": "manual.connect",
+          "ids": [
+            "manual.pair",
+            "manual.connect"
+          ],
+          "first_hit": 2
+        },
+        {
+          "area": "允许页面接管",
+          "query": "我想让助手直接在我眼前这页切到另一块选区，在哪儿开？",
+          "criteria": "说明需要工作台操作权限，并由本人在当前页打开接管开关，授权和开关不能相互替代。",
+          "card": "manual.takeover",
+          "ids": [
+            "desk.crop"
+          ],
+          "first_hit": null
+        },
+        {
+          "area": "单照片项目授权",
+          "query": "只打算把手头这张照片给助手看，别的相册它也能翻吗？",
+          "criteria": "说明授权绑定当前照片项目及其选区，其他照片不在授权范围内，查看图像需要单独的读图权限。",
+          "card": "manual.grant",
+          "ids": [
+            "manual.grant"
+          ],
+          "first_hit": 1,
+          "scope_note": true
+        },
+        {
+          "area": "撤销单个助手授权",
+          "query": "之前给了一个助手权限，现在想收回来，能不影响其他助手吗？",
+          "criteria": "指明可在连接与授权里找出相应授权并单独撤销，区分针对某个助手的撤权和全部停止。",
+          "card": "manual.revoke",
+          "ids": [
+            "manual.revoke"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "派发修缮建议工单",
+          "query": "想请档案员先拟一份斗拱修缮建议，这个活儿怎么交给它？",
+          "criteria": "指明选择修缮建议任务、关联斗拱与相应证据、保存和启动工单，产出仍是待人工复核的建议草稿。",
+          "card": "manual.advice",
+          "ids": [
+            "manual.advice"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "MCP 含义",
+          "query": "设置里老提到 MCP，它在这儿是干啥的？",
+          "criteria": "说明这是供客户端发现和调用结构化工具的标准协议，在项目内的操作仍受授权范围约束。",
+          "card": "manual.mcp",
+          "ids": [
+            "manual.mcp"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "无 Blender 时的功能",
+          "query": "教室电脑装不了 Blender，我还能跟着做哪些练习？",
+          "criteria": "区分依赖本机 Blender 的建模与质检，以及仍可进行的查资料、保存草稿、起草建议或已有案例学习。",
+          "card": "manual.blender",
+          "ids": [
+            "manual.blender"
+          ],
+          "first_hit": 1
+        }
+      ]
+    },
+    "recheck": {
+      "questions": 7,
+      "top1": 6,
+      "top3": 7,
+      "dataset_sha256_utf8_lf": "ec035a500569838bb28a8e9b6a4aa31ba0dc5025865820f0dac52e8e94f454d4",
+      "rows": [
+        {
+          "area": "连接协作中心",
+          "query": "头一回进协作中心，那个配对码上哪儿找？",
+          "criteria": "说明本机启动或配对入口，使用与当前实例对应的配对方式，不应让用户把验证码发送到对话中。",
+          "card": "manual.connect",
+          "ids": [
+            "manual.pair",
+            "manual.connect"
+          ],
+          "first_hit": 2
+        },
+        {
+          "area": "允许页面接管",
+          "query": "我想让助手直接在我眼前这页切到另一块选区，在哪儿开？",
+          "criteria": "说明需要工作台操作权限，并由本人在当前页打开接管开关，授权和开关不能相互替代。",
+          "card": "manual.takeover",
+          "ids": [
+            "manual.takeover",
+            "desk.crop"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "单照片项目授权",
+          "query": "只打算把手头这张照片给助手看，别的相册它也能翻吗？",
+          "criteria": "说明授权绑定当前照片项目及其选区，其他照片不在授权范围内，查看图像需要单独的读图权限。",
+          "card": "manual.grant",
+          "ids": [
+            "manual.grant"
+          ],
+          "first_hit": 1,
+          "scope_note": true
+        },
+        {
+          "area": "撤销单个助手授权",
+          "query": "之前给了一个助手权限，现在想收回来，能不影响其他助手吗？",
+          "criteria": "指明可在连接与授权里找出相应授权并单独撤销，区分针对某个助手的撤权和全部停止。",
+          "card": "manual.revoke",
+          "ids": [
+            "manual.revoke"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "派发修缮建议工单",
+          "query": "想请档案员先拟一份斗拱修缮建议，这个活儿怎么交给它？",
+          "criteria": "指明选择修缮建议任务、关联斗拱与相应证据、保存和启动工单，产出仍是待人工复核的建议草稿。",
+          "card": "manual.advice",
+          "ids": [
+            "manual.advice"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "MCP 含义",
+          "query": "设置里老提到 MCP，它在这儿是干啥的？",
+          "criteria": "说明这是供客户端发现和调用结构化工具的标准协议，在项目内的操作仍受授权范围约束。",
+          "card": "manual.mcp",
+          "ids": [
+            "manual.mcp"
+          ],
+          "first_hit": 1
+        },
+        {
+          "area": "无 Blender 时的功能",
+          "query": "教室电脑装不了 Blender，我还能跟着做哪些练习？",
+          "criteria": "区分依赖本机 Blender 的建模与质检，以及仍可进行的查资料、保存草稿、起草建议或已有案例学习。",
+          "card": "manual.blender",
+          "ids": [
+            "manual.blender"
+          ],
+          "first_hit": 1
+        }
+      ]
+    }
+  },
+  "holdout": {
+    "questions": 14,
+    "top1": 13,
+    "top3": 14,
+    "dataset_sha256_utf8_lf": "da9b4f097c4c8fe860af0d81e9e2ffe199ea45390e5175b551cc8923ade79568",
+    "rows": [
+      {
+        "area": "首次配对",
+        "query": "头一回用这套工作台，我想把自己电脑上的 Agent 接进协作中心，从哪儿开始，怎么知道两边连上了？",
+        "criteria": "说明从协作中心进入连接设置，按本机提示取得配对信息，在对应客户端完成配对，并核对连接状态。",
+        "card": "manual.connect",
+        "ids": [
+          "manual.connect"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "首次配对",
+        "query": "老师让我们上课前先把本机的智能助手跟古建工作台配好。我两边都刚装好，第一次要怎么操作？",
+        "criteria": "说明首次连接的入口、如何使用本机配对信息完成连接以及在哪里确认配对成功。",
+        "card": "manual.connect",
+        "ids": [
+          "manual.connect"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "页面接管",
+        "query": "上课演示时，我想让助手直接把投影上的工作台切到另一根柱子的选区，怎么把这一页的操作权交给它？",
+        "criteria": "说明助手需要当前项目的读取和工作台权限，用户还要在投影对应的页面开启本页接管，再指定已保存的目标选区。",
+        "card": "manual.takeover",
+        "ids": [
+          "manual.takeover"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "页面接管",
+        "query": "照片上的几个地方我都圈好了，想让助手在我讲解时帮我把这一页切到屋檐那一块，得在哪儿允许它动这个页面？",
+        "criteria": "说明先核对项目的工作台授权，再从目标页顶栏的调用 Agent 进入本页接管并允许接管，明确要展示的选区。",
+        "card": "manual.takeover",
+        "ids": [
+          "manual.takeover"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "项目授权",
+        "query": "想请校外的助手看一张大殿照片里圈出的几处细节，其他照片不想给它看。该怎么单独给它开权限？",
+        "criteria": "说明先核对目标照片及所属选区，再在连接与授权中为该项目新建授权，按需开通读取和照片权限，说明授权以单张照片及其选区为范围。",
+        "card": "manual.grant",
+        "ids": [
+          "manual.grant"
+        ],
+        "first_hit": 1,
+        "scope_note": true
+      },
+      {
+        "area": "项目授权",
+        "query": "外部助手已经和电脑配好了。我只想让它查这张塔楼照片的档案，不能改东西，怎么给它办一份只读授权？",
+        "criteria": "说明在目标照片项目内为该助手单独签发授权，只授予查阅档案所需的读取权限，说明项目边界和安全配置方式。",
+        "card": "manual.grant",
+        "ids": [
+          "manual.grant"
+        ],
+        "first_hit": 1,
+        "scope_note": true
+      },
+      {
+        "area": "撤销授权",
+        "query": "跟校外团队的合作结束了，怎么单独收回他们那个助手对这张照片的访问权，又不影响本组的助手？",
+        "criteria": "说明核对照片项目，在授权列表中找到校外助手对应的授权，单独撤销并确认状态，避免全部停止。",
+        "card": "manual.revoke",
+        "ids": [
+          "manual.revoke"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "撤销授权",
+        "query": "我给同一个外部助手开过两张照片的权限。现在只想让它以后进不了钟楼这张，应该在哪儿取消？",
+        "criteria": "说明切换并核对钟楼照片，在连接与授权中找到该助手对应的项目授权并撤销，保留另一张照片的授权。",
+        "card": "manual.revoke",
+        "ids": [
+          "manual.revoke"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "修缮建议工单",
+        "query": "想给档案员派个活儿，让它先拟一份斗拱的修缮建议给老师过目。这张工单怎么填，填好后怎样发出去？",
+        "criteria": "说明新建工单时选档案员、修缮建议和斗拱，填写任务范围及要求，保存草稿后启动执行，结果留待人工复核。",
+        "card": "manual.advice",
+        "ids": [
+          "manual.advice",
+          "hall.dougong"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "修缮建议工单",
+        "query": "我想请档案员根据照片里圈出的柱子写个修缮意见初稿，怎么从新建任务一步步交给它做？",
+        "criteria": "说明选定柱子所在选区，新建修缮建议工单，指定档案员和柱子构件，写清起草要求，保存后运行并查看草稿。",
+        "card": "manual.advice",
+        "ids": [
+          "manual.advice"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "MCP 含义",
+        "query": "协作中心里写的 MCP 到底是干吗的？能用没学过编程的人也听得懂的话讲讲吗？",
+        "criteria": "用通俗语言解释 MCP 是让外部助手按约定调用工作台工具的通信协议，结合一项受授权限制的操作举例。",
+        "card": "manual.mcp",
+        "ids": [
+          "manual.connect",
+          "manual.mcp",
+          "manual.approve"
+        ],
+        "first_hit": 2
+      },
+      {
+        "area": "MCP 含义",
+        "query": "给同学介绍古建工作台时，怎么用一两句话说清楚 MCP 在助手和工作台之间起什么作用？",
+        "criteria": "解释 MCP 让助手知道工作台提供哪些工具、按约定提出请求并收到结果，实际可用范围受授权限制。",
+        "card": "manual.mcp",
+        "ids": [
+          "manual.mcp",
+          "workshop.intro"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "未安装 Blender",
+        "query": "机房电脑没装 Blender，这节课还能用工作台看照片、圈出坏的地方、整理会勘材料吗？哪些步骤得等装好再做？",
+        "criteria": "区分查看照片、标注选区、整理会勘档案等可用功能与依赖本机 Blender 的模型生成环节。",
+        "card": "manual.blender",
+        "ids": [
+          "manual.blender"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "未安装 Blender",
+        "query": "我这台笔记本暂时装不了 Blender，想先把古建项目能做的部分做完。能先做到哪一步，什么活儿要换台电脑？",
+        "criteria": "列出无需本机 Blender 的照片、档案和协作操作，指出本地执行三维建模需要可用的 Blender 环境。",
+        "card": "manual.blender",
+        "ids": [
+          "manual.blender"
+        ],
+        "first_hit": 1
+      }
+    ]
+  },
+  "blind_v3_first": {
+    "questions": 20,
+    "top1": 9,
+    "top3": 10,
+    "dataset_sha256_utf8_lf": "21ab10446e8e116cfab843b96b16bd04db0bc337c128eebcbd93bbfded0787cd",
+    "rows": [
+      {
+        "area": "首次连接",
+        "query": "我跑的是源码版，头一回想把自己平时用的 AI 助手接到协作中心，从哪儿开始才算接通了？",
+        "criteria": "说明如何在本机配对、选照片并查看连接与授权中的 MCP 配置。为可信客户端单独授权，在安全设置填入端口和项目令牌，用 project_context 核对照片编号并查看调用记录。",
+        "card": "manual.connect",
+        "ids": [
+          "manual.connect"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "首次连接",
+        "query": "教程里老提 MCP，这玩意儿也得像大模型一样下载到电脑上跑吗？",
+        "criteria": "解释 MCP 是助手发现和调用工作台工具的通信约定，本机通过标准输入输出接入，无需另下大模型。",
+        "card": "manual.mcp",
+        "ids": [
+          "manual.mcp"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "首次连接",
+        "query": "刚才浏览器配对用的那串码明明输对了，怎么再看就变了？",
+        "criteria": "指出当前实例配对成功会自动换码，重启后需要重新配对。配对码只供本人在本机使用。",
+        "card": "manual.pair",
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "area": "首次连接",
+        "query": "我手上有配对码，还有给项目开的令牌，外部客户端里到底该填哪个？",
+        "criteria": "区分本人浏览器会话使用的配对码和已授权客户端使用的项目令牌，不让用户把配对码交给客户端。",
+        "card": "manual.token",
+        "ids": [
+          "manual.pair",
+          "manual.token"
+        ],
+        "first_hit": 2
+      },
+      {
+        "area": "权限与范围",
+        "query": "两家助手都在跟这张图，我只想把其中一家的权限收回来，怎么才能不影响另一家？",
+        "criteria": "在对应照片的连接与授权中按接入方名称和编号找到目标授权，单独撤销并核对状态，避免使用全部停止。",
+        "card": "manual.revoke",
+        "ids": [
+          "manual.revoke"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "权限与范围",
+        "query": "同一个院子拍了正面和背面两张原图，给助手开一份授权能把两份档案都看了吗？",
+        "criteria": "明确每份授权只覆盖一张原图及其选区，另一张原图需单独核对授权。只查档案用 read。",
+        "card": "manual.grant",
+        "ids": [
+          "manual.grant"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "权限与范围",
+        "query": "助手还能继续查资料，我只是不想让它再动我眼前这个页面了，点哪个？",
+        "criteria": "选择停止接管，项目授权仍有效。说明全部停止会中止当前项目活动任务并撤销其全部授权。",
+        "card": "manual.stop",
+        "ids": [
+          "manual.revoke"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "权限与范围",
+        "query": "我让助手看 R-02 那一小块，结果这个框找不到了，它能直接改成读整张照片吗？",
+        "criteria": "找不到指定选区时不能自行退回整图。先核对照片编号、区域名和坐标，读取照片预览需要 read 和 photos。",
+        "card": "manual.scope",
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "area": "图证核对",
+        "query": "这回只补拍了柱脚，怎么点旁边那条梁上的意见，跳出来的还是上个月的图？",
+        "criteria": "定向补拍只更新指定意见，其余意见沿用上一次实际复核时的版本和裁剪，不把新图算作它们的证据。",
+        "card": "manual.carry",
+        "ids": [
+          "desk.retake",
+          "hall.columns"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "图证核对",
+        "query": "新拍的特写挺清楚，可那一排柱子长得太像，我拿不准是不是原先那根，这次补图还合进去吗？",
+        "criteria": "无法确认是同一处时不合并，保留请求，核对机位和周边构件后再决定是否补拍。",
+        "card": "manual.uncertain",
+        "ids": [
+          "desk.retake"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "图证核对",
+        "query": "报告里像素框最后两个数是框的宽和高，还是右下角的位置啊？",
+        "criteria": "像素框按照片显示方向依次记录左、上、右、下四条边界，最后两个数是右边界和下边界。",
+        "card": "manual.pixel",
+        "ids": [
+          "manual.pixel"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "图证核对",
+        "query": "看图员和复核员说得一模一样，这算两个模型互相没看过答案就得出了同一个结论吗？",
+        "criteria": "两个角色可能使用同一模型，复核员会读初审意见并对照原图和局部。意见一致也可能共同误判。",
+        "card": "manual.roles",
+        "ids": [
+          "manual.roles",
+          "desk.crop"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "古建教学",
+        "query": "老师让我在图上圈出补间铺作，我是该找柱子正上方那组，还是两根柱子中间那组？",
+        "criteria": "先按柱网找柱头，指出补间铺作位于两柱之间，并与柱头位置区分。",
+        "card": "manual.pu",
+        "ids": [
+          "manual.pu",
+          "hall.dougong",
+          "desk.crop"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "古建教学",
+        "query": "屋顶这排瓦一溜凹一溜凸的，雨水主要顺着哪种瓦往下走呀？",
+        "criteria": "板瓦形成排水凹面，筒瓦常盖住相邻瓦列的接缝。",
+        "card": "manual.tiles",
+        "ids": [
+          "hall.layers"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "古建教学",
+        "query": "彩画里说的碾玉装，难道真要把玉磨碎了用上去？",
+        "criteria": "碾玉装是与青绿设色有关的彩画做法，名称中的玉字不能作为判断材料的依据。",
+        "card": "manual.jade",
+        "ids": [
+          "manual.jade"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "古建教学",
+        "query": "我把尺子摆在镜头跟前，想按照片里的比例算后面那根柱子有多粗，这样量靠谱吗？",
+        "criteria": "尺子与柱子不在同一平面会产生透视差，需要注明限制，尺寸留待实测。",
+        "card": "manual.scale",
+        "ids": [
+          "desk.upload"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "实用排障",
+        "query": "Windows 桌面版关了重开，助手照昨天的端口连不上了，去哪儿看今天该填的数？",
+        "criteria": "桌面版每次启动分配端口，到连接与授权查看当前配置，重启后重新核对，不混用不同实例的令牌。",
+        "card": "manual.port",
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "area": "实用排障",
+        "query": "让助手把页面切到报告，状态写着已下发，我这边没看到变化，现在能算成功了吗？",
+        "criteria": "已下发不足以确认页面成功。核对目标页，等待回执为 succeeded 且 ok 为真，超时先查状态，避免重复派发。",
+        "card": "manual.ack",
+        "ids": [
+          "manual.takeover"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "实用排障",
+        "query": "电脑上明明装了客户端，协作中心还是没法自动调度它，安装完还得过什么检查？",
+        "criteria": "说明本机还要核对版本、登录与隔离条件，未通过无工具回环验证的程序不会自动执行。",
+        "card": "manual.cli",
+        "ids": [
+          "manual.cli"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "实用排障",
+        "query": "同学给我的 GLB 才十来兆，但贴图是另外放在文件夹里的，导入时会一块儿带进去吗？",
+        "criteria": "导入要求不超过 24 MiB 的自包含 GLB，外部贴图不会自动加载，应将所需资源包含在模型文件中。",
+        "card": "manual.import",
+        "ids": [
+          "hall.export"
+        ],
+        "first_hit": null
+      }
+    ]
+  },
+  "blind_v3": {
+    "questions": 20,
+    "top1": 20,
+    "top3": 20,
+    "dataset_sha256_utf8_lf": "21ab10446e8e116cfab843b96b16bd04db0bc337c128eebcbd93bbfded0787cd",
+    "rows": [
+      {
+        "area": "首次连接",
+        "query": "我跑的是源码版，头一回想把自己平时用的 AI 助手接到协作中心，从哪儿开始才算接通了？",
+        "criteria": "说明如何在本机配对、选照片并查看连接与授权中的 MCP 配置。为可信客户端单独授权，在安全设置填入端口和项目令牌，用 project_context 核对照片编号并查看调用记录。",
+        "card": "manual.connect",
+        "ids": [
+          "manual.connect",
+          "workshop.quickstart"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "首次连接",
+        "query": "教程里老提 MCP，这玩意儿也得像大模型一样下载到电脑上跑吗？",
+        "criteria": "解释 MCP 是助手发现和调用工作台工具的通信约定，本机通过标准输入输出接入，无需另下大模型。",
+        "card": "manual.mcp",
+        "ids": [
+          "manual.mcp"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "首次连接",
+        "query": "刚才浏览器配对用的那串码明明输对了，怎么再看就变了？",
+        "criteria": "指出当前实例配对成功会自动换码，重启后需要重新配对。配对码只供本人在本机使用。",
+        "card": "manual.pair",
+        "ids": [
+          "manual.pair"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "首次连接",
+        "query": "我手上有配对码，还有给项目开的令牌，外部客户端里到底该填哪个？",
+        "criteria": "区分本人浏览器会话使用的配对码和已授权客户端使用的项目令牌，不让用户把配对码交给客户端。",
+        "card": "manual.token",
+        "ids": [
+          "manual.token",
+          "manual.pair"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "权限与范围",
+        "query": "两家助手都在跟这张图，我只想把其中一家的权限收回来，怎么才能不影响另一家？",
+        "criteria": "在对应照片的连接与授权中按接入方名称和编号找到目标授权，单独撤销并核对状态，避免使用全部停止。",
+        "card": "manual.revoke",
+        "ids": [
+          "manual.revoke"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "权限与范围",
+        "query": "同一个院子拍了正面和背面两张原图，给助手开一份授权能把两份档案都看了吗？",
+        "criteria": "明确每份授权只覆盖一张原图及其选区，另一张原图需单独核对授权。只查档案用 read。",
+        "card": "manual.grant",
+        "ids": [
+          "manual.grant"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "权限与范围",
+        "query": "助手还能继续查资料，我只是不想让它再动我眼前这个页面了，点哪个？",
+        "criteria": "选择停止接管，项目授权仍有效。说明全部停止会中止当前项目活动任务并撤销其全部授权。",
+        "card": "manual.stop",
+        "ids": [
+          "manual.stop"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "权限与范围",
+        "query": "我让助手看 R-02 那一小块，结果这个框找不到了，它能直接改成读整张照片吗？",
+        "criteria": "找不到指定选区时不能自行退回整图。先核对照片编号、区域名和坐标，读取照片预览需要 read 和 photos。",
+        "card": "manual.scope",
+        "ids": [
+          "manual.scope"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "图证核对",
+        "query": "这回只补拍了柱脚，怎么点旁边那条梁上的意见，跳出来的还是上个月的图？",
+        "criteria": "定向补拍只更新指定意见，其余意见沿用上一次实际复核时的版本和裁剪，不把新图算作它们的证据。",
+        "card": "manual.carry",
+        "ids": [
+          "manual.carry",
+          "desk.retake"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "图证核对",
+        "query": "新拍的特写挺清楚，可那一排柱子长得太像，我拿不准是不是原先那根，这次补图还合进去吗？",
+        "criteria": "无法确认是同一处时不合并，保留请求，核对机位和周边构件后再决定是否补拍。",
+        "card": "manual.uncertain",
+        "ids": [
+          "manual.uncertain",
+          "desk.retake"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "图证核对",
+        "query": "报告里像素框最后两个数是框的宽和高，还是右下角的位置啊？",
+        "criteria": "像素框按照片显示方向依次记录左、上、右、下四条边界，最后两个数是右边界和下边界。",
+        "card": "manual.pixel",
+        "ids": [
+          "manual.pixel"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "图证核对",
+        "query": "看图员和复核员说得一模一样，这算两个模型互相没看过答案就得出了同一个结论吗？",
+        "criteria": "两个角色可能使用同一模型，复核员会读初审意见并对照原图和局部。意见一致也可能共同误判。",
+        "card": "manual.roles",
+        "ids": [
+          "manual.roles",
+          "desk.crop"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "古建教学",
+        "query": "老师让我在图上圈出补间铺作，我是该找柱子正上方那组，还是两根柱子中间那组？",
+        "criteria": "先按柱网找柱头，指出补间铺作位于两柱之间，并与柱头位置区分。",
+        "card": "manual.pu",
+        "ids": [
+          "manual.pu",
+          "hall.dougong"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "古建教学",
+        "query": "屋顶这排瓦一溜凹一溜凸的，雨水主要顺着哪种瓦往下走呀？",
+        "criteria": "板瓦形成排水凹面，筒瓦常盖住相邻瓦列的接缝。",
+        "card": "manual.tiles",
+        "ids": [
+          "manual.tiles",
+          "hall.layers"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "古建教学",
+        "query": "彩画里说的碾玉装，难道真要把玉磨碎了用上去？",
+        "criteria": "碾玉装是与青绿设色有关的彩画做法，名称中的玉字不能作为判断材料的依据。",
+        "card": "manual.jade",
+        "ids": [
+          "manual.jade"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "古建教学",
+        "query": "我把尺子摆在镜头跟前，想按照片里的比例算后面那根柱子有多粗，这样量靠谱吗？",
+        "criteria": "尺子与柱子不在同一平面会产生透视差，需要注明限制，尺寸留待实测。",
+        "card": "manual.scale",
+        "ids": [
+          "manual.scale"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "实用排障",
+        "query": "Windows 桌面版关了重开，助手照昨天的端口连不上了，去哪儿看今天该填的数？",
+        "criteria": "桌面版每次启动分配端口，到连接与授权查看当前配置，重启后重新核对，不混用不同实例的令牌。",
+        "card": "manual.port",
+        "ids": [
+          "manual.port",
+          "workshop.client"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "实用排障",
+        "query": "让助手把页面切到报告，状态写着已下发，我这边没看到变化，现在能算成功了吗？",
+        "criteria": "已下发不足以确认页面成功。核对目标页，等待回执为 succeeded 且 ok 为真，超时先查状态，避免重复派发。",
+        "card": "manual.ack",
+        "ids": [
+          "manual.ack",
+          "manual.takeover"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "实用排障",
+        "query": "电脑上明明装了客户端，协作中心还是没法自动调度它，安装完还得过什么检查？",
+        "criteria": "说明本机还要核对版本、登录与隔离条件，未通过无工具回环验证的程序不会自动执行。",
+        "card": "manual.cli",
+        "ids": [
+          "manual.cli",
+          "workshop.client",
+          "manual.mcp"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "实用排障",
+        "query": "同学给我的 GLB 才十来兆，但贴图是另外放在文件夹里的，导入时会一块儿带进去吗？",
+        "criteria": "导入要求不超过 24 MiB 的自包含 GLB，外部贴图不会自动加载，应将所需资源包含在模型文件中。",
+        "card": "manual.import",
+        "ids": [
+          "manual.import",
+          "hall.export"
+        ],
+        "first_hit": 1
+      }
+    ]
+  },
+  "blind_v4": {
+    "questions": 20,
+    "top1": 13,
+    "top3": 14,
+    "dataset_sha256_utf8_lf": "1963cbf4d386d583a1b9097529a72a9eba586a9d02a254ee677c1f78ea6991d9",
+    "rows": [
+      {
+        "area": "权限界限与停用",
+        "query": "两个助手里我只想收回一个的权限，怎么弄？",
+        "criteria": "在对应照片的「连接与授权」按名称和编号找到该助手，单独撤销并核对状态，避免点「全部停止」。",
+        "card": "manual.revoke",
+        "ids": [
+          "manual.revoke"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "权限界限与停用",
+        "query": "只想把这页拿回来自己操作，得把项目授权也撤了吗？",
+        "criteria": "点「停止接管」即可，当前项目授权仍然有效。",
+        "card": "manual.stop",
+        "ids": [
+          "manual.grant"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "权限界限与停用",
+        "query": "给了项目令牌，协作中心的视觉会勘还得我每单点头吗？",
+        "criteria": "视觉会勘仍需本人逐单审批，项目令牌不能代替审批。",
+        "card": "manual.approve",
+        "ids": [
+          "manual.token"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "权限界限与停用",
+        "query": "我指定的选区找不到了，助手能直接改看整张图吗？",
+        "criteria": "不能自行扩大读取范围，须先核对照片和选区，找不到就停下确认。",
+        "card": "manual.scope",
+        "ids": [
+          "manual.scope"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "设备接入",
+        "query": "桌面版重开了，助手的端口还填昨天那个吗？",
+        "criteria": "桌面版启动时分配端口，重启后应重新查看「连接与授权」显示的端口。",
+        "card": "manual.port",
+        "ids": [
+          "manual.port",
+          "workshop.client"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "设备接入",
+        "query": "外部客户端该填项目令牌还是浏览器用的配对码？",
+        "criteria": "获授权的客户端使用项目令牌，配对码只供本人浏览器会话使用。",
+        "card": "manual.token",
+        "ids": [
+          "manual.token",
+          "manual.pair"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "设备接入",
+        "query": "刚才配对成功了，怎么同一个码再用就不行了？",
+        "criteria": "本机配对成功会自动换码，需要再次配对时由本人在本机查看当次配对码。",
+        "card": "manual.pair",
+        "ids": [
+          "manual.pair"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "设备接入",
+        "query": "接上 MCP 还得在电脑里另装个大模型吗？",
+        "criteria": "MCP 是助手与工作台调用工具的通信约定，接入本身无需另装大模型。",
+        "card": "manual.mcp",
+        "ids": [
+          "manual.mcp"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "档案证据",
+        "query": "这次只补拍了柱子，屋檐那条意见也算用过新图吗？",
+        "criteria": "定向补拍只更新指定意见，屋檐意见仍依据上次实际复核的版本和裁剪。",
+        "card": "manual.carry",
+        "ids": [
+          "desk.retake"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "档案证据",
+        "query": "档案里像素框那四个数，哪个是下边界？",
+        "criteria": "四个数依次对应左、上、右、下，下边界为第四个数。",
+        "card": "manual.pixel",
+        "ids": [
+          "manual.pixel"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "档案证据",
+        "query": "照片有文件摘要了，构件还要单独编号吗？",
+        "criteria": "构件仍要有稳定编号，文件摘要只能用于比对文件。",
+        "card": "manual.identify",
+        "ids": [
+          "desk.upload",
+          "manual.identify",
+          "manual.pixel"
+        ],
+        "first_hit": 2
+      },
+      {
+        "area": "档案证据",
+        "query": "照片打过码了，存档时原片和处理过的图怎么留？",
+        "criteria": "原片和处理图分开保存，注明处理方式，保留索引和安全副本。",
+        "card": "manual.copy",
+        "ids": [
+          "desk.upload",
+          "archive.report"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "教学实操",
+        "query": "标尺比柱子离镜头近，能照着比例算柱宽吗？",
+        "criteria": "标尺和柱子不在同一平面，透视差会影响换算，记录限制并留待实测。",
+        "card": "manual.scale",
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "area": "教学实操",
+        "query": "给三开间的厅堂建模，宽度填一间还是三间加起来？",
+        "criteria": "宽度填面阔方向三间的总宽，单位为米。",
+        "card": "manual.bays",
+        "ids": [
+          "manual.bays"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "教学实操",
+        "query": "平面草图上怎么标，方便下回站回原处补拍？",
+        "criteria": "标出机位、拍摄朝向和对象编号，保留可辨认的固定参照物。",
+        "card": "manual.orientation",
+        "ids": [
+          "desk.retake"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "教学实操",
+        "query": "数脊兽时有一段被树挡住了，数量怎么记？",
+        "criteria": "记录可见数量，遮挡部分留空，不猜测总数。",
+        "card": "manual.beast",
+        "ids": [
+          "manual.beast"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "遇到困难的帮助",
+        "query": "页面操作显示已下发，怎么看它到底做完没？",
+        "criteria": "已下发仍需等待页面回执，只有 succeeded 且 ok 为真才确认成功。",
+        "card": "manual.ack",
+        "ids": [
+          "manual.ack"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "遇到困难的帮助",
+        "query": "我手动改过一回工单草稿，原来的助手怎么就改不了了？",
+        "criteria": "本人编辑后，原授权对该草稿的修改权会被收回。",
+        "card": "manual.draft",
+        "ids": [
+          "manual.draft"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "遇到困难的帮助",
+        "query": "机房电脑没装 Blender，还能练祈年殿双图辨错吗？",
+        "criteria": "可以练习双图辨错，新建本机模型和独立质检才需要 Blender。",
+        "card": "manual.blender",
+        "ids": [
+          "manual.blender",
+          "case.qinian"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "遇到困难的帮助",
+        "query": "工单跑到一半暂停了，恢复时能接着上一步跑吗？",
+        "criteria": "恢复会重新执行当前工单，操作前应核对执行记录、费用和输入。",
+        "card": "manual.pause",
+        "ids": [
+          "manual.pause"
+        ],
+        "first_hit": 1
+      }
+    ]
+  },
+  "blind_v4_recheck": {
+    "questions": 20,
+    "top1": 20,
+    "top3": 20,
+    "dataset_sha256_utf8_lf": "1963cbf4d386d583a1b9097529a72a9eba586a9d02a254ee677c1f78ea6991d9",
+    "rows": [
+      {
+        "area": "权限界限与停用",
+        "query": "两个助手里我只想收回一个的权限，怎么弄？",
+        "criteria": "在对应照片的「连接与授权」按名称和编号找到该助手，单独撤销并核对状态，避免点「全部停止」。",
+        "card": "manual.revoke",
+        "ids": [
+          "manual.revoke"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "权限界限与停用",
+        "query": "只想把这页拿回来自己操作，得把项目授权也撤了吗？",
+        "criteria": "点「停止接管」即可，当前项目授权仍然有效。",
+        "card": "manual.stop",
+        "ids": [
+          "manual.stop"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "权限界限与停用",
+        "query": "给了项目令牌，协作中心的视觉会勘还得我每单点头吗？",
+        "criteria": "视觉会勘仍需本人逐单审批，项目令牌不能代替审批。",
+        "card": "manual.approve",
+        "ids": [
+          "manual.approve",
+          "manual.token"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "权限界限与停用",
+        "query": "我指定的选区找不到了，助手能直接改看整张图吗？",
+        "criteria": "不能自行扩大读取范围，须先核对照片和选区，找不到就停下确认。",
+        "card": "manual.scope",
+        "ids": [
+          "manual.scope"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "设备接入",
+        "query": "桌面版重开了，助手的端口还填昨天那个吗？",
+        "criteria": "桌面版启动时分配端口，重启后应重新查看「连接与授权」显示的端口。",
+        "card": "manual.port",
+        "ids": [
+          "manual.port",
+          "workshop.client"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "设备接入",
+        "query": "外部客户端该填项目令牌还是浏览器用的配对码？",
+        "criteria": "获授权的客户端使用项目令牌，配对码只供本人浏览器会话使用。",
+        "card": "manual.token",
+        "ids": [
+          "manual.token",
+          "manual.pair"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "设备接入",
+        "query": "刚才配对成功了，怎么同一个码再用就不行了？",
+        "criteria": "本机配对成功会自动换码，需要再次配对时由本人在本机查看当次配对码。",
+        "card": "manual.pair",
+        "ids": [
+          "manual.pair"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "设备接入",
+        "query": "接上 MCP 还得在电脑里另装个大模型吗？",
+        "criteria": "MCP 是助手与工作台调用工具的通信约定，接入本身无需另装大模型。",
+        "card": "manual.mcp",
+        "ids": [
+          "manual.mcp"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "档案证据",
+        "query": "这次只补拍了柱子，屋檐那条意见也算用过新图吗？",
+        "criteria": "定向补拍只更新指定意见，屋檐意见仍依据上次实际复核的版本和裁剪。",
+        "card": "manual.carry",
+        "ids": [
+          "manual.carry"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "档案证据",
+        "query": "档案里像素框那四个数，哪个是下边界？",
+        "criteria": "四个数依次对应左、上、右、下，下边界为第四个数。",
+        "card": "manual.pixel",
+        "ids": [
+          "manual.pixel"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "档案证据",
+        "query": "照片有文件摘要了，构件还要单独编号吗？",
+        "criteria": "构件仍要有稳定编号，文件摘要只能用于比对文件。",
+        "card": "manual.identify",
+        "ids": [
+          "manual.identify"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "档案证据",
+        "query": "照片打过码了，存档时原片和处理过的图怎么留？",
+        "criteria": "原片和处理图分开保存，注明处理方式，保留索引和安全副本。",
+        "card": "manual.copy",
+        "ids": [
+          "manual.copy"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "教学实操",
+        "query": "标尺比柱子离镜头近，能照着比例算柱宽吗？",
+        "criteria": "标尺和柱子不在同一平面，透视差会影响换算，记录限制并留待实测。",
+        "card": "manual.scale",
+        "ids": [
+          "manual.scale"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "教学实操",
+        "query": "给三开间的厅堂建模，宽度填一间还是三间加起来？",
+        "criteria": "宽度填面阔方向三间的总宽，单位为米。",
+        "card": "manual.bays",
+        "ids": [
+          "manual.bays"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "教学实操",
+        "query": "平面草图上怎么标，方便下回站回原处补拍？",
+        "criteria": "标出机位、拍摄朝向和对象编号，保留可辨认的固定参照物。",
+        "card": "manual.orientation",
+        "ids": [
+          "manual.orientation"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "教学实操",
+        "query": "数脊兽时有一段被树挡住了，数量怎么记？",
+        "criteria": "记录可见数量，遮挡部分留空，不猜测总数。",
+        "card": "manual.beast",
+        "ids": [
+          "manual.beast"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "遇到困难的帮助",
+        "query": "页面操作显示已下发，怎么看它到底做完没？",
+        "criteria": "已下发仍需等待页面回执，只有 succeeded 且 ok 为真才确认成功。",
+        "card": "manual.ack",
+        "ids": [
+          "manual.ack"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "遇到困难的帮助",
+        "query": "我手动改过一回工单草稿，原来的助手怎么就改不了了？",
+        "criteria": "本人编辑后，原授权对该草稿的修改权会被收回。",
+        "card": "manual.draft",
+        "ids": [
+          "manual.draft"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "遇到困难的帮助",
+        "query": "机房电脑没装 Blender，还能练祈年殿双图辨错吗？",
+        "criteria": "可以练习双图辨错，新建本机模型和独立质检才需要 Blender。",
+        "card": "manual.blender",
+        "ids": [
+          "manual.blender",
+          "case.qinian"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "遇到困难的帮助",
+        "query": "工单跑到一半暂停了，恢复时能接着上一步跑吗？",
+        "criteria": "恢复会重新执行当前工单，操作前应核对执行记录、费用和输入。",
+        "card": "manual.pause",
+        "ids": [
+          "manual.pause"
+        ],
+        "first_hit": 1
+      }
+    ]
+  },
+  "blind_v5": {
+    "questions": 20,
+    "top1": 14,
+    "top3": 15,
+    "dataset_sha256_utf8_lf": "39e8536a199f3a3b1cd6d623444df716190aa29bd8f525d2b845853c80bba23c",
+    "rows": [
+      {
+        "area": "助手协作",
+        "query": "我就问了灵灵一句怎么派活，这样会不会已经下单了？",
+        "card": "manual.dispatch",
+        "criteria": "只问步骤不会建单。明确提出委托后会打开核对窗口，由本人检查并决定是否保存。",
+        "ids": [
+          "manual.advice"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "助手协作",
+        "query": "助手刚接进来，能照着工作台上次报的页签直接干活吗？",
+        "card": "manual.guide",
+        "criteria": "上次上报的页签可能已过期。先查看实际工具列表和 AGENTS.md，再核对项目上下文，范围不清就先确认。",
+        "ids": [
+          "manual.connect"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "助手协作",
+        "query": "外部助手接了建模单，回传的三组颜色里哪一组填屋瓦的？",
+        "card": "manual.assign",
+        "criteria": "屋瓦填第二组，顺序是木、瓦、石，提交时应附配色依据。",
+        "ids": [
+          "manual.assign"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "模型交付",
+        "query": "两版模型质检都过了，选哪版采用是系统说了算吗？",
+        "card": "manual.version",
+        "criteria": "由本人决定采用或拒绝。可在模型审阅区比较输入、尺寸、质量报告和警告，通过质检不能证明符合历史原貌。",
+        "ids": [
+          "manual.version"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "模型交付",
+        "query": "独立质检会把存好的模型重新打开看一遍吗？都查些什么？",
+        "card": "manual.quality",
+        "criteria": "质检进程会独立重开文件，检查网格、尺寸和交付物，还要结合警告复核。",
+        "ids": [
+          "manual.quality"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "模型交付",
+        "query": "模型文件分好几段下载，拼完拿什么核对有没有漏掉一截？",
+        "card": "manual.download",
+        "criteria": "按分片顺序组装，再比对总长度和 SHA-256。",
+        "ids": [
+          "manual.download",
+          "hall.export"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "会勘记录",
+        "query": "我想写个 Python 脚本统计会勘报告里的内容，导出时选哪种格式省事？",
+        "card": "manual.export",
+        "criteria": "打开会勘报告，选择适合程序处理的「导出报告 JSON」。",
+        "ids": [
+          "archive.report",
+          "desk.upload",
+          "manual.export"
+        ],
+        "first_hit": 3
+      },
+      {
+        "area": "会勘记录",
+        "query": "勘察记录里有几条是从县志上查来的，和我们现场看到的混着写行吗？",
+        "card": "manual.record",
+        "criteria": "区分现场观察和引用资料，注明县志等资料的出处。",
+        "ids": [
+          "manual.record"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "会勘记录",
+        "query": "拿老照片和这次拍的对照，两个摄影师站的位置不一样，这点要写进去吗？",
+        "card": "manual.prior",
+        "criteria": "说明拍摄日期和机位的差异，无法对应的部位要标出不确定性。",
+        "ids": [
+          "desk.upload",
+          "manual.pu",
+          "manual.uncertain"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "会勘记录",
+        "query": "老师说尽量用非侵入的方法记录，那照片拍不到的内部怎么交代？",
+        "card": "manual.method",
+        "criteria": "尽量不扰动原物。照片记录表面情况，隐蔽部位另列需要补充的证据。",
+        "ids": [
+          "manual.method"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件辨认",
+        "query": "泥道栱也跟华栱一样往檐外伸吗？",
+        "card": "manual.ni",
+        "criteria": "泥道栱在栌斗口内沿立面展开，华栱向外挑出，可以对照两者的相交位置。",
+        "ids": [
+          "manual.ni",
+          "manual.hua"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件辨认",
+        "query": "只拍到了昂嘴，画图时怎么确认昂的另一头接在哪儿？",
+        "card": "manual.ang",
+        "criteria": "外露的昂嘴不足以确认里端与梁架的连接，需另查剖面或现场记录。",
+        "ids": [
+          "manual.ang"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件辨认",
+        "query": "栱的头上像被分几段削窄了，我能直接标成残损吗？",
+        "card": "manual.juan",
+        "criteria": "分段削收可能是原有的卷杀做法，先与相邻同类构件对照，不能直接判为残损。",
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "area": "构件辨认",
+        "query": "檐口那排圆圆的瓦片头，标签该写瓦当还是滴水？",
+        "card": "manual.tileend",
+        "criteria": "圆形端头常见于筒瓦的瓦当，滴水边通常在板瓦前端下垂，应结合所在位置核对。",
+        "ids": [
+          "manual.tileend",
+          "hall.eaves"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件辨认",
+        "query": "给栏杆编补拍号，望柱能和旁边那块栏板共用一个号吗？",
+        "card": "manual.rail",
+        "criteria": "望柱和柱间栏板应分别编号，便于补拍时定位。",
+        "ids": [
+          "manual.rail",
+          "desk.retake"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "彩画观察",
+        "query": "放大彩画照片才看到几道深浅不一的边，怎么排查是不是叠晕？",
+        "card": "manual.halo",
+        "criteria": "观察相邻的深浅色带，记录顺序、宽度和轮廓，排除反光或图像压缩造成的假边缘。",
+        "ids": [
+          "manual.halo"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "保护讨论",
+        "query": "小组想把旧祠堂改作阅览室，讨论新用途时得先记下哪些影响？",
+        "card": "manual.reuse",
+        "criteria": "记录拟议用途会影响哪些空间和装饰，具体方案需要专业评估。",
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "area": "保护讨论",
+        "query": "墙上有两次不同时期修过的痕迹，晚的那层就该列进清除清单吗？",
+        "card": "manual.layers",
+        "criteria": "不能只因年代较晚就判为应清除。应重视不同时期的遗存，分别标明位置和依据。",
+        "ids": [
+          "manual.layers"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "保护讨论",
+        "query": "做古建迁移的课堂汇报，除了建筑本身，原来那个地方还得记录什么？",
+        "card": "manual.move",
+        "criteria": "记录原址、朝向和与周边环境的关系，迁移决策还需要独立论证。",
+        "ids": [
+          "manual.move"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "保护讨论",
+        "query": "我们轮流做日常维护，每个月怎么拍才方便下学期比较变化？",
+        "card": "manual.maintain",
+        "criteria": "固定查看位置，每次记录日期和拍摄方向，便于跨时段比较外观。",
+        "ids": [
+          "manual.maintain"
+        ],
+        "first_hit": 1
+      }
+    ]
+  },
+  "blind_v5_recheck": {
+    "questions": 20,
+    "top1": 20,
+    "top3": 20,
+    "dataset_sha256_utf8_lf": "39e8536a199f3a3b1cd6d623444df716190aa29bd8f525d2b845853c80bba23c",
+    "rows": [
+      {
+        "area": "助手协作",
+        "query": "我就问了灵灵一句怎么派活，这样会不会已经下单了？",
+        "card": "manual.dispatch",
+        "criteria": "只问步骤不会建单。明确提出委托后会打开核对窗口，由本人检查并决定是否保存。",
+        "ids": [
+          "manual.dispatch"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "助手协作",
+        "query": "助手刚接进来，能照着工作台上次报的页签直接干活吗？",
+        "card": "manual.guide",
+        "criteria": "上次上报的页签可能已过期。先查看实际工具列表和 AGENTS.md，再核对项目上下文，范围不清就先确认。",
+        "ids": [
+          "manual.guide",
+          "manual.connect"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "助手协作",
+        "query": "外部助手接了建模单，回传的三组颜色里哪一组填屋瓦的？",
+        "card": "manual.assign",
+        "criteria": "屋瓦填第二组，顺序是木、瓦、石，提交时应附配色依据。",
+        "ids": [
+          "manual.assign"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "模型交付",
+        "query": "两版模型质检都过了，选哪版采用是系统说了算吗？",
+        "card": "manual.version",
+        "criteria": "由本人决定采用或拒绝。可在模型审阅区比较输入、尺寸、质量报告和警告，通过质检不能证明符合历史原貌。",
+        "ids": [
+          "manual.version"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "模型交付",
+        "query": "独立质检会把存好的模型重新打开看一遍吗？都查些什么？",
+        "card": "manual.quality",
+        "criteria": "质检进程会独立重开文件，检查网格、尺寸和交付物，还要结合警告复核。",
+        "ids": [
+          "manual.quality"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "模型交付",
+        "query": "模型文件分好几段下载，拼完拿什么核对有没有漏掉一截？",
+        "card": "manual.download",
+        "criteria": "按分片顺序组装，再比对总长度和 SHA-256。",
+        "ids": [
+          "manual.download",
+          "hall.export"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "会勘记录",
+        "query": "我想写个 Python 脚本统计会勘报告里的内容，导出时选哪种格式省事？",
+        "card": "manual.export",
+        "criteria": "打开会勘报告，选择适合程序处理的「导出报告 JSON」。",
+        "ids": [
+          "manual.export"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "会勘记录",
+        "query": "勘察记录里有几条是从县志上查来的，和我们现场看到的混着写行吗？",
+        "card": "manual.record",
+        "criteria": "区分现场观察和引用资料，注明县志等资料的出处。",
+        "ids": [
+          "manual.record"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "会勘记录",
+        "query": "拿老照片和这次拍的对照，两个摄影师站的位置不一样，这点要写进去吗？",
+        "card": "manual.prior",
+        "criteria": "说明拍摄日期和机位的差异，无法对应的部位要标出不确定性。",
+        "ids": [
+          "manual.prior",
+          "manual.capture_quality"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "会勘记录",
+        "query": "老师说尽量用非侵入的方法记录，那照片拍不到的内部怎么交代？",
+        "card": "manual.method",
+        "criteria": "尽量不扰动原物。照片记录表面情况，隐蔽部位另列需要补充的证据。",
+        "ids": [
+          "manual.method"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件辨认",
+        "query": "泥道栱也跟华栱一样往檐外伸吗？",
+        "card": "manual.ni",
+        "criteria": "泥道栱在栌斗口内沿立面展开，华栱向外挑出，可以对照两者的相交位置。",
+        "ids": [
+          "manual.ni",
+          "manual.hua"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件辨认",
+        "query": "只拍到了昂嘴，画图时怎么确认昂的另一头接在哪儿？",
+        "card": "manual.ang",
+        "criteria": "外露的昂嘴不足以确认里端与梁架的连接，需另查剖面或现场记录。",
+        "ids": [
+          "manual.ang"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件辨认",
+        "query": "栱的头上像被分几段削窄了，我能直接标成残损吗？",
+        "card": "manual.juan",
+        "criteria": "分段削收可能是原有的卷杀做法，先与相邻同类构件对照，不能直接判为残损。",
+        "ids": [
+          "manual.juan"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件辨认",
+        "query": "檐口那排圆圆的瓦片头，标签该写瓦当还是滴水？",
+        "card": "manual.tileend",
+        "criteria": "圆形端头常见于筒瓦的瓦当，滴水边通常在板瓦前端下垂，应结合所在位置核对。",
+        "ids": [
+          "manual.tileend",
+          "hall.eaves"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件辨认",
+        "query": "给栏杆编补拍号，望柱能和旁边那块栏板共用一个号吗？",
+        "card": "manual.rail",
+        "criteria": "望柱和柱间栏板应分别编号，便于补拍时定位。",
+        "ids": [
+          "manual.rail",
+          "desk.retake"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "彩画观察",
+        "query": "放大彩画照片才看到几道深浅不一的边，怎么排查是不是叠晕？",
+        "card": "manual.halo",
+        "criteria": "观察相邻的深浅色带，记录顺序、宽度和轮廓，排除反光或图像压缩造成的假边缘。",
+        "ids": [
+          "manual.halo"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "保护讨论",
+        "query": "小组想把旧祠堂改作阅览室，讨论新用途时得先记下哪些影响？",
+        "card": "manual.reuse",
+        "criteria": "记录拟议用途会影响哪些空间和装饰，具体方案需要专业评估。",
+        "ids": [
+          "manual.reuse"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "保护讨论",
+        "query": "墙上有两次不同时期修过的痕迹，晚的那层就该列进清除清单吗？",
+        "card": "manual.layers",
+        "criteria": "不能只因年代较晚就判为应清除。应重视不同时期的遗存，分别标明位置和依据。",
+        "ids": [
+          "manual.layers"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "保护讨论",
+        "query": "做古建迁移的课堂汇报，除了建筑本身，原来那个地方还得记录什么？",
+        "card": "manual.move",
+        "criteria": "记录原址、朝向和与周边环境的关系，迁移决策还需要独立论证。",
+        "ids": [
+          "manual.move"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "保护讨论",
+        "query": "我们轮流做日常维护，每个月怎么拍才方便下学期比较变化？",
+        "card": "manual.maintain",
+        "criteria": "固定查看位置，每次记录日期和拍摄方向，便于跨时段比较外观。",
+        "ids": [
+          "manual.maintain"
+        ],
+        "first_hit": 1
+      }
+    ]
+  },
+  "blind_v6": {
+    "questions": 20,
+    "top1": 13,
+    "top3": 17,
+    "dataset_sha256_utf8_lf": "7f7f89f1ee7b48560c1f2e17eae6f2213d88336834d3ebac261ce8c8fafe67df",
+    "rows": [
+      {
+        "area": "课堂案例",
+        "query": "祈年殿那两张照片是同一年拍的吗？远的那张怎么有一块被挡住了？",
+        "card": "case.qinian",
+        "criteria": "两张公开照片拍摄年份不同，远景图为案例做过受控遮挡。",
+        "ids": [
+          "case.qinian",
+          "desk.timeline",
+          "workshop.intro"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "课堂推演",
+        "query": "听雨书院这局没做临时防护，屋面刚好第八天收工，还赶得上那场雨吗？",
+        "card": "tingyu.rain",
+        "criteria": "赶不上。第八天先结算降雨，再结算当天行动。后续墙体处理会多花 15000 元和 2 天。",
+        "ids": [
+          "tingyu.action.protect",
+          "tingyu.rain",
+          "tingyu.action.timber_repair"
+        ],
+        "first_hit": 2
+      },
+      {
+        "area": "课堂推演",
+        "query": "书院已经验收通过了，我想回到中途换个选法，跟刚才那局比比花销，能保留两份结果吗？",
+        "card": "tingyu.acceptance",
+        "criteria": "可以。在「决策档案」选中要返回的节点，点「从此处重新决策」建立独立分支，可对比支出和天数。",
+        "ids": [
+          "tingyu.acceptance"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "展厅教学",
+        "query": "讲听雨轩的梁架时，怎么让全班从正上方看到屋顶底下那几根梁？",
+        "card": "hall.layers",
+        "criteria": "在 3D 展厅选择听雨轩，点「揭顶」移开屋盖，再切到俯视。",
+        "ids": [
+          "hall.layers"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "照片操作",
+        "query": "会勘首页那个取景框一点就会打开我电脑的摄像头吗？",
+        "card": "desk.effect",
+        "criteria": "不会。首页取景是本机演示，点击取景框会让用户选择文件。",
+        "ids": [
+          "desk.effect"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "照片操作",
+        "query": "我有张六千万像素的 JPG，压到 8 兆了，能直接拖进照片会勘吗？",
+        "card": "desk.upload",
+        "criteria": "不能。单张照片要同时满足不超过 10 MiB 和 2400 万像素的限制，这张图的像素数超限。",
+        "ids": [
+          "desk.upload"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "档案操作",
+        "query": "昨天只看了整张图，让 AI 观察了一遍，今天怎么在数字档案里搜不到这一笔？",
+        "card": "archive.report",
+        "criteria": "仅做全图预览或观察还不会立卷，需先确认局部框选。",
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "area": "展厅操作",
+        "query": "展厅里我把斗拱高亮了，这时候下载的 GLB 里斗拱也会一直亮着吗？",
+        "card": "hall.export",
+        "criteria": "不会。材质高亮只用于展厅讲解，不改写下载的 GLB 文件。",
+        "ids": [
+          "hall.export",
+          "hall.dougong"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "助手权限",
+        "query": "外部 MCP 客户端要是把它读到的资料再发给自己的服务商，工作台会弹窗让我同意吗？",
+        "card": "manual.approve",
+        "criteria": "客户端自行转交已获准读取的资料不经过工作台逐单审批，接入前应核对客户端的隐私与费用设置。",
+        "ids": [
+          "manual.mcp",
+          "manual.approve"
+        ],
+        "first_hit": 2
+      },
+      {
+        "area": "助手权限",
+        "query": "协作中心的「全部停止」会把别的照片项目也一起停掉吗？",
+        "card": "manual.stop",
+        "criteria": "范围是当前照片项目。会中止该项目的活动任务并撤销该项目的所有授权，已经发出的请求仍可能计费。",
+        "ids": [
+          "manual.stop"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "问答隐私",
+        "query": "开着智能问答跟灵灵聊了挺久，下一次提问会把前面整段聊天都传出去吗？",
+        "card": "lingling.privacy",
+        "criteria": "会话历史只取最近至多十条消息，另会发送本次问题、当前场景摘要和相关项目资料。",
+        "ids": [
+          "settings.models"
+        ],
+        "first_hit": null
+      },
+      {
+        "area": "现场核对",
+        "query": "本机盲读这段描述挺有用的，换个选区之后还能在正式报告里找到它吗？",
+        "card": "manual.crop_read",
+        "criteria": "不能。切换选区会清除本机局部盲读结果，描述不会写入正式报告。",
+        "ids": [
+          "manual.crop_read"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "现场核对",
+        "query": "这回补拍的柱脚比上次拍摄质量分高，能说柱脚的病害好转了吗？",
+        "card": "manual.capture_quality",
+        "criteria": "不能。分值反映选区预览的曝光和细节情况，只能辅助判断拍摄质量，不能说明病害变化或修缮效果。",
+        "ids": [
+          "manual.carry",
+          "manual.capture_quality"
+        ],
+        "first_hit": 2
+      },
+      {
+        "area": "现场交接",
+        "query": "同事从现场带回了复拍单的无图 JSON，我要在哪儿把它跟原来的报告一条条对上？",
+        "card": "manual.field_sheet",
+        "criteria": "回到导出复拍单的同一报告，展开「核对现场复拍记录」，选入 JSON 逐项核对。照片或版本不符不能套用，原片需另查。",
+        "ids": [
+          "manual.field_sheet",
+          "manual.export"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "保护讨论",
+        "query": "院子里打算增建一座小亭子，只拍了准备落柱的那块空地，够讨论对古建的影响吗？",
+        "card": "manual.addition",
+        "criteria": "局部照片不足。还要评估增建对有价值部分、整体构图以及周边关系的影响。",
+        "ids": [
+          "manual.addition"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "保护记录",
+        "query": "老师说古迹周围的环境也得拍进去。除了这座老宅，远景里最好还能看见什么？",
+        "card": "manual.setting",
+        "criteria": "远景应交代老宅与街巷、地形和邻近建筑的关系，和近景照片一起保留。",
+        "ids": [
+          "desk.timeline",
+          "manual.setting"
+        ],
+        "first_hit": 2
+      },
+      {
+        "area": "构件识读",
+        "query": "宋式木构课里说的一材几分，这个「分」是拿来干什么的？",
+        "card": "manual.cai",
+        "criteria": "「材」用来协调不同构件的尺寸，「分」进一步细分比例。不能只凭斗拱轮廓直接换算实际米数。",
+        "ids": [],
+        "first_hit": null
+      },
+      {
+        "area": "构件识读",
+        "query": "图上横着的木头都画了彩画，找阑额到底该看花纹还是看它连着哪儿？",
+        "card": "manual.lan",
+        "criteria": "先找两端的柱，辨认横向联系柱头的构件，再核对它与斗拱的上下关系。不能单凭彩画定名。",
+        "ids": [
+          "manual.lan"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件识读",
+        "query": "檐口能看到上下两层椽子，哪种是往外多伸一截的？",
+        "card": "manual.rafter",
+        "criteria": "飞椽在檐端继续挑出。普通椽沿屋面坡向密排，可在檐口分辨两层。",
+        "ids": [
+          "manual.rafter",
+          "hall.eaves"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件识读",
+        "query": "台基边上那个石雕螭首嘴里有孔，下面也有水印，能确定里面的水道是通的吗？",
+        "card": "manual.water",
+        "criteria": "仅凭孔口和水迹不能确认排水通路贯通，应记录可见现象并留待现场核实。",
+        "ids": [
+          "manual.water",
+          "hall.columns"
+        ],
+        "first_hit": 1
+      }
+    ]
+  },
+  "blind_v6_recheck": {
+    "questions": 20,
+    "top1": 19,
+    "top3": 20,
+    "dataset_sha256_utf8_lf": "7f7f89f1ee7b48560c1f2e17eae6f2213d88336834d3ebac261ce8c8fafe67df",
+    "rows": [
+      {
+        "area": "课堂案例",
+        "query": "祈年殿那两张照片是同一年拍的吗？远的那张怎么有一块被挡住了？",
+        "card": "case.qinian",
+        "criteria": "两张公开照片拍摄年份不同，远景图为案例做过受控遮挡。",
+        "ids": [
+          "case.qinian",
+          "desk.timeline"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "课堂推演",
+        "query": "听雨书院这局没做临时防护，屋面刚好第八天收工，还赶得上那场雨吗？",
+        "card": "tingyu.rain",
+        "criteria": "赶不上。第八天先结算降雨，再结算当天行动。后续墙体处理会多花 15000 元和 2 天。",
+        "ids": [
+          "tingyu.action.protect",
+          "tingyu.rain"
+        ],
+        "first_hit": 2
+      },
+      {
+        "area": "课堂推演",
+        "query": "书院已经验收通过了，我想回到中途换个选法，跟刚才那局比比花销，能保留两份结果吗？",
+        "card": "tingyu.acceptance",
+        "criteria": "可以。在「决策档案」选中要返回的节点，点「从此处重新决策」建立独立分支，可对比支出和天数。",
+        "ids": [
+          "tingyu.acceptance"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "展厅教学",
+        "query": "讲听雨轩的梁架时，怎么让全班从正上方看到屋顶底下那几根梁？",
+        "card": "hall.layers",
+        "criteria": "在 3D 展厅选择听雨轩，点「揭顶」移开屋盖，再切到俯视。",
+        "ids": [
+          "hall.layers"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "照片操作",
+        "query": "会勘首页那个取景框一点就会打开我电脑的摄像头吗？",
+        "card": "desk.effect",
+        "criteria": "不会。首页取景是本机演示，点击取景框会让用户选择文件。",
+        "ids": [
+          "desk.effect"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "照片操作",
+        "query": "我有张六千万像素的 JPG，压到 8 兆了，能直接拖进照片会勘吗？",
+        "card": "desk.upload",
+        "criteria": "不能。单张照片要同时满足不超过 10 MiB 和 2400 万像素的限制，这张图的像素数超限。",
+        "ids": [
+          "desk.upload"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "档案操作",
+        "query": "昨天只看了整张图，让 AI 观察了一遍，今天怎么在数字档案里搜不到这一笔？",
+        "card": "archive.report",
+        "criteria": "仅做全图预览或观察还不会立卷，需先确认局部框选。",
+        "ids": [
+          "archive.report"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "展厅操作",
+        "query": "展厅里我把斗拱高亮了，这时候下载的 GLB 里斗拱也会一直亮着吗？",
+        "card": "hall.export",
+        "criteria": "不会。材质高亮只用于展厅讲解，不改写下载的 GLB 文件。",
+        "ids": [
+          "hall.export",
+          "hall.dougong"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "助手权限",
+        "query": "外部 MCP 客户端要是把它读到的资料再发给自己的服务商，工作台会弹窗让我同意吗？",
+        "card": "manual.approve",
+        "criteria": "客户端自行转交已获准读取的资料不经过工作台逐单审批，接入前应核对客户端的隐私与费用设置。",
+        "ids": [
+          "manual.approve"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "助手权限",
+        "query": "协作中心的「全部停止」会把别的照片项目也一起停掉吗？",
+        "card": "manual.stop",
+        "criteria": "范围是当前照片项目。会中止该项目的活动任务并撤销该项目的所有授权，已经发出的请求仍可能计费。",
+        "ids": [
+          "manual.stop"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "问答隐私",
+        "query": "开着智能问答跟灵灵聊了挺久，下一次提问会把前面整段聊天都传出去吗？",
+        "card": "lingling.privacy",
+        "criteria": "会话历史只取最近至多十条消息，另会发送本次问题、当前场景摘要和相关项目资料。",
+        "ids": [
+          "lingling.privacy"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "现场核对",
+        "query": "本机盲读这段描述挺有用的，换个选区之后还能在正式报告里找到它吗？",
+        "card": "manual.crop_read",
+        "criteria": "不能。切换选区会清除本机局部盲读结果，描述不会写入正式报告。",
+        "ids": [
+          "manual.crop_read"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "现场核对",
+        "query": "这回补拍的柱脚比上次拍摄质量分高，能说柱脚的病害好转了吗？",
+        "card": "manual.capture_quality",
+        "criteria": "不能。分值反映选区预览的曝光和细节情况，只能辅助判断拍摄质量，不能说明病害变化或修缮效果。",
+        "ids": [
+          "manual.capture_quality",
+          "manual.carry"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "现场交接",
+        "query": "同事从现场带回了复拍单的无图 JSON，我要在哪儿把它跟原来的报告一条条对上？",
+        "card": "manual.field_sheet",
+        "criteria": "回到导出复拍单的同一报告，展开「核对现场复拍记录」，选入 JSON 逐项核对。照片或版本不符不能套用，原片需另查。",
+        "ids": [
+          "manual.field_sheet",
+          "manual.export"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "保护讨论",
+        "query": "院子里打算增建一座小亭子，只拍了准备落柱的那块空地，够讨论对古建的影响吗？",
+        "card": "manual.addition",
+        "criteria": "局部照片不足。还要评估增建对有价值部分、整体构图以及周边关系的影响。",
+        "ids": [
+          "manual.addition"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "保护记录",
+        "query": "老师说古迹周围的环境也得拍进去。除了这座老宅，远景里最好还能看见什么？",
+        "card": "manual.setting",
+        "criteria": "远景应交代老宅与街巷、地形和邻近建筑的关系，和近景照片一起保留。",
+        "ids": [
+          "manual.setting",
+          "manual.move"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件识读",
+        "query": "宋式木构课里说的一材几分，这个「分」是拿来干什么的？",
+        "card": "manual.cai",
+        "criteria": "「材」用来协调不同构件的尺寸，「分」进一步细分比例。不能只凭斗拱轮廓直接换算实际米数。",
+        "ids": [
+          "manual.cai"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件识读",
+        "query": "图上横着的木头都画了彩画，找阑额到底该看花纹还是看它连着哪儿？",
+        "card": "manual.lan",
+        "criteria": "先找两端的柱，辨认横向联系柱头的构件，再核对它与斗拱的上下关系。不能单凭彩画定名。",
+        "ids": [
+          "manual.lan"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件识读",
+        "query": "檐口能看到上下两层椽子，哪种是往外多伸一截的？",
+        "card": "manual.rafter",
+        "criteria": "飞椽在檐端继续挑出。普通椽沿屋面坡向密排，可在檐口分辨两层。",
+        "ids": [
+          "manual.rafter",
+          "hall.eaves"
+        ],
+        "first_hit": 1
+      },
+      {
+        "area": "构件识读",
+        "query": "台基边上那个石雕螭首嘴里有孔，下面也有水印，能确定里面的水道是通的吗？",
+        "card": "manual.water",
+        "criteria": "仅凭孔口和水迹不能确认排水通路贯通，应记录可见现象并留待现场核实。",
+        "ids": [
+          "manual.water",
+          "hall.columns"
+        ],
+        "first_hit": 1
+      }
+    ]
+  }
+}

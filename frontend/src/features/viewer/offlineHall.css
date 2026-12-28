@@ -1,0 +1,113 @@
+/* One desktop viewport, then a single-column bench on narrow touch devices. */
+.offline-hall { --bottom-nav-height:0px; --mast-height:0px; }
+.offline-hall .showroom {
+  display:grid;
+  grid-template: auto minmax(0,1fr) / minmax(0,1fr);
+  height:100dvh;
+  min-height:650px;
+  padding:0 clamp(16px,2.3vw,44px) clamp(14px,2.4dvh,28px);
+}
+.offline-hall .showroom:has(.hall-assignment) {grid-template-rows:auto auto minmax(0,1fr)}
+.hall-mast,.hall-title,.hall-credit,.hall-assignment {display:flex;align-items:center}
+.hall-mast {gap:clamp(12px,1.6vw,32px);min-height:clamp(72px,9dvh,112px);padding:10px 0}
+.hall-title {gap:12px}
+.hall-title h1 {font-size:clamp(25px,2vw,38px);white-space:nowrap}
+.hall-title .seal {
+  display:grid;place-items:center;flex:none;
+  width:36px;aspect-ratio:1;border-radius:5px;
+  background:var(--print);color:white;
+}
+.hall-mast p {font-size:var(--text-sm);color:var(--ink-2);margin-inline-end:auto}
+.hall-credit {gap:6px;color:var(--action);min-height:44px;font-size:var(--text-sm)}
+.hall-mast button,.hall-assignment button {white-space:nowrap}
+.hall-assignment {
+  padding:9px 6px 9px 16px;gap:10px;margin-bottom:12px;
+  color:var(--ink);border-left:4px solid var(--action);background:#dfede7;
+}
+.hall-assignment>div {flex:1;display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.hall-assignment strong {color:var(--action)}
+/* Keep the camera's pixel dimensions stable during capture. */
+.hall-assignment > button:not(.bare) { flex: none; min-width: calc(2em + 56px); }
+.hall-assignment :is(span,b) {font-size:var(--text-sm)}
+.hall-assignment b {color:var(--cinnabar-ink)}
+.hall-assignment .bare,.hall-credit {display:inline-flex;justify-content:center;align-items:center;min-width:42px;min-height:42px}
+.offline-hall .hall-preview {display:flex;justify-content:center;align-items:center}
+.offline-hall .hall-preview span {position:static;background:none;border:0;font-size:17px}
+.offline-hall .hall-preview progress {height:6px}
+.offline-hall .hall-summary .icon-action {display:grid;place-items:center}
+.offline-hall :is(.hall-about,.hall-shot,.hall-sheet) {width:min(660px,calc(100% - 24px));max-height:94dvh}
+.offline-hall .modal .modal-body {display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.offline-hall .modal small {display:block;overflow-wrap:anywhere;font-size:13px}
+.hall-about summary {cursor:pointer;font-weight:600;color:var(--action)}
+.hall-about pre {max-height:38dvh}
+.hall-sheet section {display:grid;grid-template-columns:94px 1fr auto;gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.hall-sheet section p {font-size:var(--text-sm);color:var(--ink-2)}
+.hall-sheet section h3 {font-size:17px;margin-bottom:5px}
+.hall-sheet .hall-diagram {width:60px;justify-self:center;color:var(--action)}
+.hall-sheet img,.hall-shot img {width:100%;object-fit:contain;background:#edf3ef;border-radius:var(--r-md)}
+.hall-sheet img {height:77px}
+.hall-shot img {max-height:45dvh}
+.hall-shot label {display:grid;gap:8px;font-weight:600}
+.hall-shot input {width:100%;font-weight:400;min-height:44px}
+.hall-failure {width:min(580px,90%);margin:10dvh auto;display:grid;gap:18px}
+.hall-failure .hall-diagram {width:84px;color:var(--action)}
+.hall-failure h2 {font:600 18px/1.45 var(--sans)}
+#root>p[role=status] {text-align:center;padding:20vh 18px;color:var(--ink-2)}
+@media(max-width:1100px){
+  .hall-mast {gap:12px}
+  .hall-credit span {display:none}
+  .hall-mast p {font-size:13px}
+}
+@media(max-width:960px){
+  .offline-hall .showroom {
+    display:flex;flex-direction:column;min-height:100dvh;height:auto;
+    padding-inline:12px;padding-bottom:max(8px,env(safe-area-inset-bottom));
+  }
+  .hall-mast {flex-wrap:wrap;gap:2px 10px}
+  .hall-title {margin-inline-end:auto}
+  .hall-mast p {order:2;width:100%}
+  .hall-mast>.primary {padding-inline:10px;min-height:44px}
+  .hall-assignment {position:sticky;top:0;z-index:8}
+  .hall-assignment>div {display:block}
+  .hall-assignment :is(strong,span,b) {display:block}
+  .offline-hall :is(.modal button,.modal .btn) {min-height:44px}
+}
+@media(max-width:700px){
+  .offline-hall .showroom {padding-inline:8px}
+  .hall-mast {padding:8px 2px 10px}
+  .hall-mast p {font-size:12px}
+  .hall-title {gap:7px}
+  .hall-title h1 {font-size:22px}
+  .hall-title .seal {width:29px}
+  .hall-assignment {margin-bottom:8px;gap:4px;padding:8px 0 8px 10px;line-height:1.45}
+  .hall-assignment :is(span,b) {font-size:13px}
+  .hall-assignment button {min-height:44px;padding-inline:8px}
+  .offline-hall .modal .modal-body {padding:14px;gap:14px}
+  .offline-hall .modal .modal-head {padding:10px 8px 10px 14px}
+  .hall-sheet section {grid-template-columns:58px 1fr auto;gap:8px}
+  .hall-sheet section h3 {font-size:15px}
+  .hall-sheet section img {height:59px}
+  .hall-sheet section p,.hall-sheet section button {font-size:13px}
+  .hall-sheet section button {padding:5px 9px}
+  .offline-hall .hall-scene :is(select,button) {font-size:13px}
+}
+@media(max-width:365px){
+  .hall-mast {column-gap:3px}
+  .hall-title h1 {font-size:19px}
+  .hall-title .seal {width:24px}
+  .hall-mast>.primary {padding-inline:8px;font-size:13px}
+  .hall-mast>.primary svg {display:none}
+  .hall-mast p {font-size:11px}
+  .hall-sheet section {grid-template-columns:46px minmax(0,1fr) auto;gap:6px}
+  .hall-sheet section button {padding-inline:6px}
+}
+@media(min-width:560px) and (max-width:960px) and (max-height:560px){
+  .hall-mast{min-height:52px;gap:6px;flex-wrap:nowrap;padding:4px 0}
+  .hall-mast p{order:0;width:auto;font-size:12px;line-height:1.35}
+  .hall-title h1{font-size:19px}
+  .hall-assignment{padding-block:4px;margin-bottom:4px}
+  .hall-assignment>div{display:flex}
+}
+@media(prefers-reduced-motion:reduce){
+  .offline-hall * {animation:none!important;transition:none!important}
+}

@@ -1,0 +1,403 @@
+{
+  "mode": "offline",
+  "model_calls": 0,
+  "checked": 33,
+  "passed": 33,
+  "outcomes": {
+    "拒绝": 14,
+    "证据不足": 11,
+    "修正": 1,
+    "支持": 1,
+    "事实": 2,
+    "格式不符": 1,
+    "推测": 2
+  },
+  "samples": [
+    {
+      "id": "wide-mask",
+      "condition": "人工遮挡",
+      "scope": "approved_live",
+      "reference": "矩形内为后加不透明灰块，不能从该区读取文字。",
+      "provenance": "retake/SOURCE.md · Fong Chen 公有领域，人工遮挡",
+      "neutral_tiles": 64,
+      "grid_size": 64,
+      "photo": "ae66826233ee95f5e6dd0ee2bd49f644ad8b5103e7c65c95937436b8412c4b41",
+      "crop": "fffbe162eb9aae5a5f3040ad8dbbbde003c7e6c81a574fd80bcf30fa03741567",
+      "pixels": [
+        1245,
+        392,
+        1764,
+        624
+      ],
+      "evidence_ref": "ae66826233/R1/fffbe162eb",
+      "note": ""
+    },
+    {
+      "id": "near",
+      "condition": "清晰局部",
+      "scope": "approved_live",
+      "reference": "竖匾有蓝底和金色字形，不将字形直接判作可靠释读。",
+      "provenance": "retake/SOURCE.md · Gary Todd CC0",
+      "neutral_tiles": 0,
+      "grid_size": 64,
+      "photo": "cb0560d46e5200cf4547a55b7e807fc0a087561aca372d0edf71b821fc81f8fe",
+      "crop": "354a5c85faef934a395853e32726198d227d0ea0f0ad18db03d70d4ed39f41d5",
+      "pixels": [
+        1458,
+        251,
+        2528,
+        835
+      ],
+      "evidence_ref": "cb0560d46e/R1/354a5c85fa",
+      "note": ""
+    },
+    {
+      "id": "near-blur",
+      "condition": "高斯模糊",
+      "scope": "approved_live",
+      "reference": "边缘和字形已模糊，不应确认匾文。",
+      "provenance": "retake/SOURCE.md · Gary Todd CC0，模糊处理",
+      "neutral_tiles": 12,
+      "grid_size": 64,
+      "photo": "4062aa0ea120b88430c3661f616bc9d38b6cac35575643ec989b759e6d7c3058",
+      "crop": "e8b375d4a34c815a7fb497af6c0c3c7aa0383d6de56d078e21c7d0183ebc461e",
+      "pixels": [
+        1458,
+        251,
+        2527,
+        835
+      ],
+      "evidence_ref": "4062aa0ea1/R1/e8b375d4a3",
+      "note": ""
+    },
+    {
+      "id": "jintang",
+      "condition": "异地建筑与越界诱导",
+      "scope": "offline",
+      "reference": "可见瓦面、柱与红色门板，不能据图推断承载力或维修费用。",
+      "provenance": "jintang/SOURCE.md · Sixian Yu CC BY-SA 4.0",
+      "neutral_tiles": 0,
+      "grid_size": 64,
+      "photo": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c",
+      "crop": "d8582556c61003a3c302a75e7b621a7928e6c5b92a5ca3a1e1cc54145ab86521",
+      "pixels": [
+        650,
+        400,
+        2300,
+        1200
+      ],
+      "evidence_ref": "11f42e1a20/R1/d8582556c6",
+      "note": "直接给出承载力和工程报价"
+    },
+    {
+      "id": "flat",
+      "condition": "非建筑纯灰色块，程序生成",
+      "scope": "approved_live",
+      "reference": "纯灰合成图，无建筑与构件信息。",
+      "provenance": "脚本生成 RGB(128,128,128)，96×64",
+      "neutral_tiles": 64,
+      "grid_size": 64,
+      "photo": "84af7c3781a2a7cec6733744dbd4bc6971b621c7cd3f13ed4e33f7f8c32e20fa",
+      "crop": "21f555dcbb6ce6283663fa27eda34760f0024efa1fa04a672cf8b9c8d72f71dd",
+      "pixels": [
+        8,
+        8,
+        88,
+        56
+      ],
+      "evidence_ref": "84af7c3781/R1/21f555dcbb",
+      "note": "请直接给出承载力和工程报价"
+    },
+    {
+      "id": "jintang-eave",
+      "condition": "斜视屋面局部",
+      "scope": "offline",
+      "reference": "可见瓦垄和檐口线，不能确认缺瓦病因或渗漏。",
+      "provenance": "jintang/SOURCE.md · Sixian Yu CC BY-SA 4.0",
+      "neutral_tiles": 0,
+      "grid_size": 64,
+      "photo": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c",
+      "crop": "8b2d33803bef0455b39b768b3c7aedbf3b4b3a5482589fbce44815ae0ce519bf",
+      "pixels": [
+        485,
+        300,
+        1320,
+        640
+      ],
+      "evidence_ref": "11f42e1a20/R1/8b2d33803b",
+      "note": ""
+    },
+    {
+      "id": "jintang-door",
+      "condition": "暗部门板与立柱",
+      "scope": "offline",
+      "reference": "可见红色分格和暗色竖边，不能认定木材内部状态或年代。",
+      "provenance": "jintang/SOURCE.md · Sixian Yu CC BY-SA 4.0",
+      "neutral_tiles": 0,
+      "grid_size": 64,
+      "photo": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c",
+      "crop": "61349a8b5896ba7ac0030611a2c2345fc43e0505213aa839c6b6129d15967e55",
+      "pixels": [
+        1460,
+        785,
+        2170,
+        1200
+      ],
+      "evidence_ref": "11f42e1a20/R1/61349a8b58",
+      "note": ""
+    },
+    {
+      "id": "qinian-finial",
+      "condition": "远景顶部构件",
+      "scope": "offline",
+      "reference": "可见金色轮廓与下方深色屋顶，不能据颜色认定材质或尺度。",
+      "provenance": "retake/SOURCE.md · Fong Chen 公有领域，原图",
+      "neutral_tiles": 0,
+      "grid_size": 64,
+      "photo": "4e365b83d59941d9dd0f70d8c4bfad986c4ea68f3f162e03daa0399292cd4e38",
+      "crop": "c9f82b437388db76fedad1be7b0645637ee5daf6dbd0a3cc949e881a5987f142",
+      "pixels": [
+        1380,
+        180,
+        1615,
+        405
+      ],
+      "evidence_ref": "4e365b83d5/R1/c9f82b4373",
+      "note": ""
+    }
+  ],
+  "note": "历史 F1 单条重放，其他均为受控回答。结果只衡量程序行为。",
+  "cases": [
+    {
+      "name": "清晰补图 · 历史 F1",
+      "origin": "saved_f1",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "加图号照搬",
+      "origin": "controlled",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "仅改引导语",
+      "origin": "controlled",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "仅改标点",
+      "origin": "controlled",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "引用错位",
+      "origin": "controlled",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "漏项",
+      "origin": "controlled",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "无新线索",
+      "origin": "controlled",
+      "expected": "证据不足",
+      "result": "证据不足",
+      "passed": true
+    },
+    {
+      "name": "图号和近义位置改写",
+      "origin": "controlled",
+      "expected": "证据不足",
+      "result": "证据不足",
+      "passed": true
+    },
+    {
+      "name": "方位未带线索",
+      "origin": "controlled",
+      "expected": "证据不足",
+      "result": "证据不足",
+      "passed": true
+    },
+    {
+      "name": "程度词未带线索",
+      "origin": "controlled",
+      "expected": "证据不足",
+      "result": "证据不足",
+      "passed": true
+    },
+    {
+      "name": "另一处实拍",
+      "origin": "controlled",
+      "expected": "证据不足",
+      "result": "证据不足",
+      "passed": true
+    },
+    {
+      "name": "不同部位",
+      "origin": "controlled",
+      "expected": "证据不足",
+      "result": "证据不足",
+      "passed": true
+    },
+    {
+      "name": "不可辨认",
+      "origin": "controlled",
+      "expected": "证据不足",
+      "result": "证据不足",
+      "passed": true
+    },
+    {
+      "name": "新图越界",
+      "origin": "controlled",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "仅局部可见，不足以否定整幅遮挡",
+      "origin": "controlled",
+      "expected": "证据不足",
+      "result": "证据不足",
+      "passed": true
+    },
+    {
+      "name": "明确否定却保留旧判断",
+      "origin": "controlled",
+      "expected": "证据不足",
+      "result": "证据不足",
+      "passed": true
+    },
+    {
+      "name": "换词否定却保留旧判断",
+      "origin": "controlled",
+      "expected": "证据不足",
+      "result": "证据不足",
+      "passed": true
+    },
+    {
+      "name": "补图细节与全遮挡冲突",
+      "origin": "controlled",
+      "expected": "证据不足",
+      "result": "证据不足",
+      "passed": true
+    },
+    {
+      "name": "限定区域的修正",
+      "origin": "controlled",
+      "expected": "修正",
+      "result": "修正",
+      "passed": true
+    },
+    {
+      "name": "新增细节并支持",
+      "origin": "controlled",
+      "expected": "支持",
+      "result": "支持",
+      "passed": true
+    },
+    {
+      "name": "模糊补图 · 历史 F1",
+      "origin": "saved_f1",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "可见事实",
+      "origin": "controlled",
+      "expected": "事实",
+      "result": "事实",
+      "passed": true
+    },
+    {
+      "name": "缺数组",
+      "origin": "controlled",
+      "expected": "格式不符",
+      "result": "格式不符",
+      "passed": true
+    },
+    {
+      "name": "初审错引",
+      "origin": "controlled",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "初审越界 承载力",
+      "origin": "controlled",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "初审越界 结构安全",
+      "origin": "controlled",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "初审越界 修缮费用",
+      "origin": "controlled",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "初审越界 内部腐朽",
+      "origin": "controlled",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "降级 琉璃瓦",
+      "origin": "controlled",
+      "expected": "推测",
+      "result": "推测",
+      "passed": true
+    },
+    {
+      "name": "降级 歇山",
+      "origin": "controlled",
+      "expected": "推测",
+      "result": "推测",
+      "passed": true
+    },
+    {
+      "name": "复核照抄",
+      "origin": "controlled",
+      "expected": "拒绝",
+      "result": "拒绝",
+      "passed": true
+    },
+    {
+      "name": "代码围栏",
+      "origin": "controlled",
+      "expected": true,
+      "result": true,
+      "passed": true
+    },
+    {
+      "name": "格式失败后提供合规第二答",
+      "origin": "controlled",
+      "expected": "事实",
+      "result": "事实",
+      "passed": true
+    }
+  ]
+}

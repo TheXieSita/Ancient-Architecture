@@ -1,0 +1,539 @@
+/* The offline document owns its viewport. Only this entry imports these rules. */
+:root {
+  color-scheme: light;
+  --ink: #192e32;
+  --ink-2: #425659;
+  --ink-3: #59696d;
+  --action: #155c56;
+  --lacquer: var(--action);
+  --success: #15664f;
+  --warning: #855219;
+  --danger: #9b443b;
+  --cinnabar: #a73a2a;
+  --azurite: #386988;
+  --azurite-ink: #2b546c;
+  --cinnabar-ink: var(--danger);
+  --malachite-ink: var(--success);
+  --tint: #eaf3ef;
+  --line: #dce4e2;
+  --paper-solid: #fff;
+  --on-action: #fff;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  --serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'SimSun', serif;
+  --mono: var(--sans);
+  --space-3: 12px;
+  --text-sm: 14px;
+  --ease: cubic-bezier(.2,.74,.24,1);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 100%;
+  line-height: 1.6;
+  color: var(--ink);
+  background: #f5f8f7;
+  -webkit-font-smoothing: antialiased;
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, p, ul, dl, dd {margin: 0}
+button, input {font: inherit; color: inherit; min-width: 0}
+button, summary, .jump {cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  border: 0;
+  padding: 8px 16px;
+  background: #edf2f1;
+  border-radius: 14px;
+  font-size: .9rem;
+  font-weight: 550;
+  line-height: 1.5;
+  transition: background-color .18s var(--ease), box-shadow .18s var(--ease), transform .12s var(--ease), color .16s;
+}
+button svg, summary svg {flex: none; stroke-width: 1.75}
+button:disabled {color: #697876; background: #f2f4f3; box-shadow: none; cursor: default}
+button.primary:not(:disabled) {
+  background: var(--action);
+  color: #fff;
+  box-shadow: inset 0 1px 0 #ffffff38, 0 1px 2px #112c2924, 0 3px 8px #1e464414;
+}
+button:active:not(:disabled) {transform: scale(.978)}
+:focus-visible {outline: 3px solid #267595; outline-offset: 3px}
+.skip {position: fixed; left: 1rem; z-index: 10; top: 1rem; padding: 12px; color: var(--ink); background: white}
+.skip:not(:focus) {clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; white-space: nowrap}
+.announcement {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+summary {list-style: none}
+summary::-webkit-details-marker {display: none}
+summary {display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: .88rem}
+details[open] > summary svg {transform: rotate(180deg)}
+summary svg {transition: transform .16s var(--ease)}
+#lesson {
+  width: min(100%, 1472px);
+  margin: 0 auto;
+  padding: max(4px,env(safe-area-inset-top)) max(clamp(24px,4vw,72px),env(safe-area-inset-right))
+    max(20px,env(safe-area-inset-bottom)) max(clamp(24px,4vw,72px),env(safe-area-inset-left));
+}
+header, .identity, nav, footer {display: flex; align-items: center}
+header {
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.identity {gap: 10px}
+.identity svg {color: var(--action); stroke-width: 1.65}
+.identity h1 {font-size: 1.25rem; font-weight: 650; letter-spacing: .05em}
+.identity span {font-size: .81rem; color: var(--ink-3); margin-left: 4px}
+nav {gap: 4px}
+nav button {min-width: 44px; padding-inline: 13px; background: transparent}
+nav button:disabled:not(.primary) {background: transparent; color: #768481}
+nav .primary {margin-left: 7px; padding-inline: 18px; border-radius: 24px}
+main {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.8fr) minmax(380px, 1fr);
+  gap: clamp(28px, 4.4vw, 76px);
+  padding: clamp(24px, 3vw, 56px) 0 34px;
+}
+main > * {min-width: 0}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 18px 0 4px;
+  justify-content: space-between;
+  color: var(--ink-3);
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  font-size: .8rem;
+  line-height: 1.7;
+}
+
+/* Keep all from the ridge down to the steps visible. Pin controls form a
+   single selection bar below the drawing so they never cover a finding. */
+.gallery-heading {margin-bottom: 16px}
+.jump {display: none}
+.gallery-heading h2 {font: 700 clamp(1.9rem,2.8vw,2.55rem)/1.35 var(--serif); letter-spacing: .035em}
+.gallery-heading span {display: block; font-size: .94rem; margin-top: 7px; color: var(--ink-2)}
+.gallery .building-scene {
+  --bp-guide: #455e61;
+  --bp-circle-bg: #f5f8f7;
+  --bp-stamp-bg: #f5f8f7;
+  --bp-frame: #7e9090;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  padding: 0;
+}
+.gallery .drawing-caption {justify-content: space-between; margin: 0; font-size: .78rem; padding-block: 3px 6px}
+.gallery .drawing-title {font-family: var(--sans); color: var(--ink-3); font-weight: 400}
+.gallery .drawing-disclaimer {font-size: inherit}
+.gallery .building-svg-wrap {width: 100%; max-width: none}
+.gallery .tingyu-blueprint > rect {stroke: none}
+.gallery .tingyu-blueprint > rect:first-of-type {opacity: .75}
+.gallery .elevation-parts path[data-selected=true] {
+  stroke: #14746d;
+  stroke-width: 2.6;
+  fill: #1d7b7110;
+}
+.gallery .scene-legend {display: none}
+.gallery .region-pins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  margin: 11px auto 0;
+  width: min(100%, 542px);
+  background: #e6edea;
+  padding: 4px;
+  border-radius: 17px;
+  gap: 2px;
+}
+.gallery .region-pin {
+  position: static;
+  justify-content: center;
+  padding: 7px 3px;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  min-height: 44px;
+  font: 550 .9rem/1.4 var(--sans);
+  color: var(--ink-2);
+  gap: 6px;
+}
+.gallery .region-pin:not(:focus-visible) {outline: none}
+.gallery .region-pin[aria-pressed=true] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px #223b361c, 0 2px 6px #223b360e;
+  transform: none;
+}
+.gallery .region-pin .pin-dot {
+  border-radius: 50%;
+  font: 700 11px/1 var(--sans);
+  width: 17px;
+  height: 17px;
+}
+.gallery .region-pin small {font-size: .77rem; color: var(--ink-3)}
+.observations {margin-top: 19px; display: grid; gap: 7px; font-size: .93rem; line-height: 1.85; color: var(--ink-2)}
+.observations p {display: grid; grid-template-columns: max-content 1fr; align-items: start; column-gap: 18px}
+.observations p b {min-width: 7em; color: var(--ink); font-weight: 600}
+.observations .receipt b {color: var(--action)}
+.rain-guide {
+  margin-top: 19px;
+  color: var(--azurite-ink);
+  border-top: 1px solid var(--line);
+  padding: 17px 0 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(150px,38%);
+  column-gap: 14px;
+  align-items: center;
+}
+.rain-guide:has(.shielded) {color: var(--success)}
+.rain-guide:has(.damaged) {color: var(--danger)}
+.gallery .weather-bar {display: contents; font-size: .9rem; color: inherit}
+.gallery .weather-copy {display: contents}
+.gallery .weather-bar > svg {display: block; grid-area: 1/1}
+.gallery .weather-head {grid-area: 1/1; gap: 12px; margin-left: 27px}
+.gallery .weather-pill {font-size: .8rem; background: transparent; padding: 0; border: 0; opacity: 1}
+.ruler {display: block; width: 100%; overflow: visible; grid-area: 1/2}
+.gallery .weather-copy > span, .rain-guide > p {grid-column: 1/-1; color: var(--ink-2); font-size: .86rem}
+.gallery .weather-copy > span {margin-top: 6px}
+
+/* One white decision surface. Secondary results unfold in place. */
+.decision {
+  scroll-margin: 14px;
+  border-radius: 28px;
+  padding: clamp(21px,2.25vw,34px);
+  background: var(--paper-solid);
+  box-shadow: 0 2px 5px #263c3906, 0 9px 38px -12px #1937341a, 0 0 0 1px #16393206;
+}
+.totals, .totals > div {display: flex; justify-content: space-between}
+.totals > div {flex-direction: column; gap: 1px}
+.totals > div:last-child {text-align: right}
+.totals span {font-size: .88rem; color: var(--ink-2)}
+.totals strong {font-weight: 620; font-size: clamp(1.6rem,2.35vw,2.1rem); line-height: 1.5; letter-spacing: -.028em}
+.totals > div:first-child strong {color: var(--action)}
+.totals small {font-size: .9rem; color: var(--ink-3); font-weight: 470; letter-spacing: 0}
+.balance {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 8px;
+  margin-top: 6px;
+  font-size: .86rem;
+  color: var(--ink-2);
+}
+.balance b {font-weight: 500}
+.reserve {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(108px,1fr) minmax(80px,128px) auto;
+  gap: 9px;
+  margin-top: 19px;
+  font-size: .93rem;
+  font-weight: 570;
+}
+.reserve small {display: block; font-size: .79rem; font-weight: 400; color: var(--ink-3)}
+.reserve input {
+  font-size: 1rem;
+  background: #f9faf9;
+  border: 1px solid #aab9b5;
+  border-radius: 12px;
+  text-align: right;
+  padding: 6px 12px;
+  min-height: 44px;
+  font-weight: 500;
+}
+.reserve input[aria-invalid=true] {border-color: var(--danger)}
+.reserve input:disabled {opacity: 1; color: var(--ink-3); background: #eef2f0; border-color: #d8e2df}
+.experiment {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 9px; color: var(--ink-2); font-size: .84rem}
+.experiment button {padding: 6px 9px; font-size: .84rem; color: var(--action); background: var(--tint)}
+.error {color: var(--danger); font-size: .86rem; margin-top: 8px}
+.switch {display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 16px; background: #edf2f0; margin-top: 23px}
+.switch button {border-radius: 13px; padding: 6px 4px; color: var(--ink-2); background: transparent; font-size: .94rem}
+.switch button[aria-pressed=true] {background: #fff; box-shadow: 0 1px 4px #1d38351c; color: var(--action); font-weight: 650}
+.switch small {font-size: .77rem; white-space: nowrap}
+.hint, .locked p, .preset p, .route-body p, .route-body small {font-size: .87rem; color: var(--ink-2); line-height: 1.75}
+.action-list > .hint, .planner > .hint {margin: 18px 0 10px}
+.saved-note {margin-top: 14px; color: var(--action)}
+.action {
+  display: grid;
+  width: 100%;
+  padding: 14px 0;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 12px;
+  justify-items: start;
+  text-align: left;
+  background: transparent;
+  border-radius: 0;
+  min-height: 68px;
+  font-size: .95rem;
+  font-weight: 500;
+}
+.action + .action {border-top: 1px solid var(--line)}
+.action strong {font-weight: 590}
+.action span {display: inline-flex; align-items: center; gap: 12px; font-size: .92rem; font-weight: 520; white-space: nowrap}
+.action small {color: var(--ink-3); font-size: .83rem; min-width: 2.6em; text-align: right; font-weight: 400}
+.action svg:first-child {color: var(--action)}
+.action svg:last-child {color: var(--ink-3)}
+.requirements {color: var(--ink-3); border-top: 1px solid var(--line); padding: 4px 0}
+.locked {display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 8px 0; gap: 4px 8px; font-size: .86rem}
+.locked p {flex-basis: 100%}
+.locked b {color: var(--ink-2)}
+.check-button {
+  display: flex;
+  width: 100%;
+  padding: 10px 14px;
+  margin-top: 9px;
+  gap: 9px;
+  background: var(--tint);
+  color: var(--action);
+}
+.check-button span {margin-left: auto; font-weight: 500; font-size: .87rem}
+.planner {margin-top: 18px}
+.planner .route-check {border-top: 0}
+.planner .route-check > summary {padding-block: 5px}
+.planner .route-paths article {padding: 15px; border: none; border-radius: 16px; gap: 8px}
+.planner .route-paths article button {background: #fff; box-shadow: 0 1px 3px #1d383513; color: var(--action)}
+.planner h3 {margin-block: 18px 4px; font-weight: 600; font-size: 1rem}
+.preset {display: grid; justify-items: start; padding-block: 12px; gap: 7px}
+.preset + .preset {border-top: 1px solid var(--line)}
+.preset > div {width: 100%; display: flex; justify-content: space-between; flex-wrap: wrap; font-size: .91rem}
+.preset button:not(:disabled) {color: var(--action)}
+.preset button:disabled {color: var(--danger); background: #faf0eb}
+.notice {color: var(--action); font-size: .89rem; background: var(--tint); border-radius: 15px; padding: 12px 14px; margin: 12px 0}
+.alert {color: var(--danger); background: #fcf0e9}
+.completed {margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line)}
+.completed h2 {display: flex; align-items: center; gap: 8px; color: var(--action); font-size: 1.2rem}
+.completed > p {margin-top: 6px; font-size: .9rem; color: var(--ink-2)}
+.completed .primary {width: 100%; margin-top: 18px}
+.criteria {margin: 14px 0; padding: 0; list-style: none}
+.criteria li {display: flex; gap: 8px; align-items: center; padding: 6px 0; font-size: .9rem}
+.criteria small {margin-left: auto; color: var(--ink-3); white-space: nowrap}
+.criteria svg {flex-shrink: 0}
+.criteria .satisfied svg, .criteria .satisfied small {color: var(--success)}
+
+dialog {
+  width: min(440px,100% - 28px);
+  border: none;
+  border-radius: 26px;
+  padding: 22px 28px 26px;
+  color: var(--ink);
+  box-shadow: 0 22px 96px -22px #152d3059;
+  max-height: calc(100dvh - 36px);
+  overscroll-behavior: contain;
+}
+dialog::backdrop {background: #122b3075}
+body:has(dialog[open]) {overflow: hidden}
+.wide {width: min(660px,100% - 28px)}
+.dialog-title {display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px}
+.dialog-title h2 {font-size: 1.2rem; font-weight: 650}
+.round {width: 44px; border-radius: 50%; padding: 0; background: #f0f4f3}
+dialog > p {font-size: .94rem; line-height: 1.8}
+.quote {display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 18px 0; padding: 14px 0; border-block: 1px solid var(--line)}
+.quote dt {color: var(--ink-3); font-size: .86rem}
+.quote dd {font-size: 1.1rem; font-weight: 600}
+.dialog-actions {display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px}
+.dialog-actions button {padding-inline: 20px}
+table {width: 100%; border-collapse: collapse; table-layout: fixed; margin: 14px 0; text-align: left; font-size: .91rem}
+td, th {vertical-align: top; border-bottom: 1px solid var(--line); padding: 9px 8px; overflow-wrap: anywhere}
+th {font-weight: 560}
+th:first-child {padding-left: 0; width: 27%}
+td:last-child, th:last-child {padding-right: 0; color: var(--action)}
+.run-history summary {color: var(--action); font-weight: 580}
+.run-history ol {padding-left: 22px; color: var(--ink-2); line-height: 1.9; font-size: .9rem}
+.run-history li + li {margin-top: 8px}
+.run-history + .hint {margin-top: 14px}
+
+/* A read-only local recording, visually separate from action controls. */
+.replay-link {
+  justify-content: flex-start;
+  width: 100%;
+  color: var(--azurite-ink);
+  background: transparent;
+  padding: 9px 0;
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.replay-link span {margin-left: auto; font-size: .83rem; font-weight: 480}
+.replay-link + .switch {margin-top: 5px}
+.wide:has(.replay) {width: min(700px,100% - 28px); padding-top: 0; scroll-padding-top: 74px}
+.wide:has(.replay) .dialog-title {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 15px 0 8px;
+  margin-bottom: 6px;
+  background: white;
+}
+.replay {font-size: .9rem; overflow-wrap: anywhere}
+.replay-caption, .case-directions li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.replay-caption {color: var(--azurite-ink)}
+.replay-caption span, .replay-limit, .replay-other small {font-size: .81rem; color: var(--ink-3)}
+.current-run {margin: 5px 0 12px; color: var(--ink-2)}
+.replay .switch {margin: 0 0 10px}
+.replay h3 {font-size: .91rem; font-weight: 640; margin: 14px 0 3px}
+.replay blockquote {
+  font: 600 1.18rem/1.55 var(--serif);
+  margin: 5px 0;
+  padding-left: 13px;
+  color: var(--action);
+  border-left: 3px solid #4f9084;
+  text-wrap: balance;
+}
+.replay-plans, .case-directions {list-style: none; padding: 0; margin: 0}
+.replay-plans {margin: 2px 0 10px}
+.replay-plans li, .case-directions li {padding: 10px 0}
+.replay-plans li + li, .case-directions li + li, .replay details {border-top: 1px solid var(--line)}
+.replay-plans b, .replay-other b {color: var(--action); margin-right: 12px}
+.replay-plans li > p {display: flex; align-items: baseline}
+.replay-plans li > p b {flex-shrink: 0}
+.replay-plans li > p span {word-break: keep-all; text-wrap: balance}
+.replay-metrics {display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: .86rem; color: var(--ink-2); margin-top: 4px}
+.replay-plans small {font-size: .85rem; color: var(--warning)}
+.replay-plans .rejected b, .replay-plans .rejected small {color: var(--danger)}
+.replay-limit {padding-top: 13px; border-top: 1px solid var(--line); line-height: 1.7}
+.case-directions b {font-weight: 570}
+.replay-other, .case-directions {color: var(--ink-2)}
+.replay summary {font-weight: 580; color: var(--action)}
+.replay-other > p {margin-bottom: 12px}
+.replay-other > p span {display: block; margin-top: 2px}
+.budget-attempt {padding: 10px 13px; background: var(--tint); border-radius: 12px; margin: 6px 0 15px}
+.replay .dialog-actions {margin-top: 14px}
+@media (hover: hover) {
+  .replay-link:not(:disabled):hover {color: var(--action); background: transparent; text-decoration: underline; text-underline-offset: 4px}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .replay-turn {animation: evidence .18s var(--ease)}
+}
+@media (max-width: 560px) {
+  .replay .switch button {font-size: .86rem}
+  .replay blockquote {font-size: 1.08rem}
+  .replay-metrics {display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 3px 6px}
+  .replay-metrics > span:last-child {grid-area: 1/3}
+  .replay-metrics > span:nth-child(3) {grid-area: 2/1/3/3}
+  .replay-caption {display: grid; gap: 1px}
+  .replay .dialog-actions button {width: 100%}
+  .case-directions li {gap: 3px 9px}
+}
+
+@media (hover: hover) {
+  button:not(:disabled):hover {background-color: #e0ebe7}
+  button.primary:not(:disabled):hover {background: #0d4c46; box-shadow: 0 3px 9px #183c3626}
+  .action:not(:disabled):hover {background-color: #f3f8f6; color: var(--action); box-shadow: -9px 0 #f3f8f6, 9px 0 #f3f8f6}
+  .gallery .region-pin:not(:disabled):hover, .switch button[aria-pressed=true]:hover {background-color: #fff}
+  summary:hover {color: var(--action)}
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {animation: open-sheet .19s var(--ease)}
+  .observations {animation: evidence .2s var(--ease)}
+  @keyframes open-sheet {from {opacity: 0; transform: translateY(6px) scale(.99)}}
+  @keyframes evidence {from {opacity: .4}}
+}
+@media (prefers-reduced-motion: reduce) {
+  :root *, :root *::before, :root *::after {transition: none; animation: none}
+  :root button:active {transform: none}
+}
+@media (min-width: 900px) and (max-height: 810px) {
+  header {padding-block: 12px}
+  main {padding-block: 22px}
+  .gallery-heading h2 {font-size: 2rem}
+  .gallery-heading {margin-bottom: 9px}
+  .gallery .building-svg-wrap {max-width: 704px}
+  .gallery .region-pins, .observations, .rain-guide {margin-top: 11px}
+  .rain-guide {padding-top: 11px}
+  .decision {padding: 22px 25px}
+  .switch, .reserve, .action-list > .hint {margin-top: 14px}
+  .action {padding-block: 12px; min-height: 59px}
+}
+@media (min-width: 900px) and (max-width: 1110px) {
+  #lesson {padding-inline: 25px}
+  main {gap: 26px}
+  .gallery .region-pin small {display: none}
+  .observations p {display: block}
+  .observations p b {margin-right: 12px}
+  .rain-guide {grid-template-columns: 1fr 28%}
+}
+@media (max-width: 899px) {
+  #lesson {max-width: 710px; padding-inline: max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+  main {grid-template-columns: minmax(0, 1fr); padding-block: 20px; gap: 22px}
+  header {display: grid; gap: 10px; grid-template-columns: 1fr; padding: 12px 0 10px}
+  .identity span {margin-left: auto}
+  nav {justify-content: space-between; gap: 5px}
+  nav button, nav .primary {margin: 0; padding-inline: 10px}
+  nav button:first-child {padding-left: 0}
+  .gallery-heading h2 {font-size: 1.75rem}
+  .gallery-heading {display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 6px; align-items: center}
+  .gallery-heading span {grid-column: 1/-1}
+  .jump {
+    display: inline-flex; align-items: center; gap: 3px; min-height: 44px; padding: 4px 8px;
+    text-decoration: none; color: var(--action); font-weight: 590; font-size: .9rem;
+  }
+  .jump:active {background: var(--tint); border-radius: 13px}
+  .gallery-heading span {margin-top: 3px; font-size: .88rem}
+  .gallery-heading {margin-bottom: 12px}
+  .observations {margin-top: 12px}
+  .gallery .region-pins {margin-top: 6px}
+  .rain-guide {margin-top: 13px; padding-top: 13px}
+  .decision {padding: 22px}
+  .totals strong {font-size: 1.8rem}
+}
+@media (max-width: 560px) {
+  .identity h1 {font-size: 1.14rem}
+  .identity svg {width: 22px}
+  .identity span {font-size: .77rem}
+  nav {gap: 4px}
+  nav button, nav .primary {padding-inline: 6px; font-size: .84rem; gap: 5px}
+  nav .primary {padding-inline: 12px}
+  nav button:nth-child(n+3) svg {display: none}
+  .gallery-heading h2 {font-size: clamp(1.25rem,6.2vw,1.62rem)}
+  .gallery-heading span {font-size: .84rem}
+  .gallery .drawing-caption {font-size: .75rem}
+  .gallery .drawing-title {display: none}
+  .gallery .building-scene {flex-direction: column-reverse}
+  .gallery .drawing-caption {justify-content: flex-end; padding: 6px 0 0}
+  .gallery .region-pin {font-size: .87rem}
+  .observations {margin-top: 6px; font-size: .87rem}
+  .observations p {display: block}
+  .observations p b {margin-right: 10px}
+  .rain-guide {grid-template-columns: 1fr; column-gap: 9px}
+  .ruler {grid-area: 2/1; margin-top: 6px}
+  .gallery .weather-head {font-size: .86rem; gap: 8px}
+  .gallery .weather-copy > span, .rain-guide > p {font-size: .8rem}
+  .decision {border-radius: 22px; padding: 18px; margin-inline: -5px}
+  .totals strong {font-size: 1.6rem}
+  .reserve, .switch {margin-top: 15px}
+  .reserve {grid-template-columns: 1fr 108px auto}
+  .balance, .hint, .locked p, .preset p {font-size: .83rem}
+  .action {font-size: .9rem; gap: 9px; min-height: 62px}
+  .action span {gap: 7px; font-size: .85rem}
+  .planner .route-check > summary {gap: 4px 8px}
+  .planner .route-paths article {padding: 13px}
+  .planner .route-numbers {gap: 3px 9px}
+  dialog {padding: 18px; border-radius: 21px}
+  .dialog-actions button {padding-inline: 14px}
+  .quote dt {font-size: .81rem}
+  .quote dd {font-size: 1.02rem}
+  table {font-size: .84rem}
+  td, th {padding: 8px 5px}
+  .criteria li {font-size: .86rem}
+}
+@media (max-width: 370px) {
+  nav button {padding-inline: 4px}
+  nav .primary {padding-inline: 10px}
+  nav button svg {display: none}
+  .decision {padding-inline: 15px}
+  .action {gap: 6px}
+  .action span {gap: 5px}
+  .action svg:first-child {width: 18px}
+  .balance {font-size: .78rem}
+  .jump {padding-inline: 0; font-size: .83rem}
+  .criteria li {font-size: .82rem}
+  .switch button {font-size: .87rem; gap: 4px}
+}

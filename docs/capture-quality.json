@@ -1,0 +1,2123 @@
+{
+  "version": "capture-v1",
+  "method": "standardized multinomial logistic regression, batch gradient descent",
+  "command": "python scripts/train_capture_quality.py",
+  "model_sha256": "3b052fa61bea07135b6f7c9ab31940398393ea5cc479d46f6d06f2deb8142fb2",
+  "scope": "仅预测相对于原图的受控加工类型。原样不代表拍摄合格。分值未校准，不用于判断病害。",
+  "limitations": "仅两座建筑三张公开照片。裁剪和各退化版本相关，不能当成独立实拍。压力组复用留出原片，不能累加。",
+  "credit": [
+    "Fong Chen 远景，公有领域。Gary Todd 近景，CC0 1.0。见 frontend/public/examples/retake/SOURCE.md。",
+    "Sixian Yu 金塘岛老屋，CC BY-SA 4.0。见 frontend/public/examples/jintang/SOURCE.md。仅在内存中裁剪及加工。"
+  ],
+  "source_sha256": {
+    "qinian/near.jpg": "cb0560d46e5200cf4547a55b7e807fc0a087561aca372d0edf71b821fc81f8fe",
+    "qinian/wide.jpg": "4e365b83d59941d9dd0f70d8c4bfad986c4ea68f3f162e03daa0399292cd4e38",
+    "jintang/original.jpg": "11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c"
+  },
+  "grid": {
+    "rows": 4,
+    "columns": 6,
+    "order": "从左上角逐行编号 0 至 23，无重叠"
+  },
+  "training": {
+    "sources": [
+      "qinian/near.jpg",
+      "qinian/wide.jpg"
+    ],
+    "examples": 192,
+    "seed": 9467,
+    "epochs": 360,
+    "learning_rate": 0.18,
+    "ridge": 0.005,
+    "ranges": [
+      [
+        1.8,
+        4.2
+      ],
+      [
+        0.18,
+        0.36
+      ],
+      [
+        2.3,
+        3.3
+      ]
+    ]
+  },
+  "holdout_source": "jintang/original.jpg",
+  "labels": [
+    "reference",
+    "blur",
+    "dark",
+    "bright"
+  ],
+  "confusion": "行是目标，列是输出，两者均按 labels 排序，最后一列为拒判。拒判计入总分母且不算命中。",
+  "factor": "按 labels 顺序，原样为 1，模糊为长边缩至 160 后对应的高斯半径，暗和亮为源 RGB 亮度倍率。",
+  "threshold_baseline": "亮度均值小于 52 为暗，大于 203 为亮，否则平均高频残差小于 1.8 为模糊，其余为原样。",
+  "driver": "首选与次选线性得分之差中，标准化特征对首选贡献最大的正项。它只解释该模型的排序，不能解释拍摄原因。",
+  "counts": "changed_as_reference 表示加工后仍判原样。reference_as_changed 表示原样被判暗、亮或模糊，均不含拒判。",
+  "decision": {
+    "min_score": 0.6,
+    "min_margin": 0.2,
+    "score": "softmax 分值，拒判时输出 0"
+  },
+  "holdout": {
+    "ranges": [
+      [
+        1.8,
+        4.2
+      ],
+      [
+        0.18,
+        0.36
+      ],
+      [
+        2.3,
+        3.3
+      ]
+    ],
+    "seed": 9468,
+    "model": {
+      "correct": 64,
+      "total": 96,
+      "uncertain": 13,
+      "accuracy": 0.66667,
+      "changed_as_reference": 5,
+      "reference_as_changed": 9,
+      "confusion": [
+        [
+          11,
+          0,
+          3,
+          6,
+          4
+        ],
+        [
+          0,
+          14,
+          3,
+          2,
+          5
+        ],
+        [
+          0,
+          0,
+          24,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          15,
+          4
+        ]
+      ]
+    },
+    "baseline": {
+      "correct": 57,
+      "total": 96,
+      "uncertain": 0,
+      "accuracy": 0.59375,
+      "changed_as_reference": 11,
+      "reference_as_changed": 11,
+      "confusion": [
+        [
+          13,
+          0,
+          4,
+          7,
+          0
+        ],
+        [
+          0,
+          13,
+          4,
+          7,
+          0
+        ],
+        [
+          1,
+          6,
+          17,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          14,
+          0
+        ]
+      ]
+    },
+    "rows": [
+      {
+        "tile": 0,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.994196,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 0,
+        "target": "blur",
+        "factor": 2.14942,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.68243,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 0,
+        "target": "dark",
+        "factor": 0.22001,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.930078,
+        "driver": "brightness"
+      },
+      {
+        "tile": 0,
+        "target": "bright",
+        "factor": 2.89647,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.992346,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 1,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.990939,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 1,
+        "target": "blur",
+        "factor": 2.62902,
+        "baseline": "bright",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 1,
+        "target": "dark",
+        "factor": 0.30539,
+        "baseline": "blur",
+        "output": "dark",
+        "score": 0.731908,
+        "driver": "brightness"
+      },
+      {
+        "tile": 1,
+        "target": "bright",
+        "factor": 2.36712,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.989572,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 2,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.99532,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 2,
+        "target": "blur",
+        "factor": 2.05717,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.960998,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 2,
+        "target": "dark",
+        "factor": 0.34186,
+        "baseline": "blur",
+        "output": "dark",
+        "score": 0.682317,
+        "driver": "brightness"
+      },
+      {
+        "tile": 2,
+        "target": "bright",
+        "factor": 2.35111,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.99351,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 3,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.876552,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 3,
+        "target": "blur",
+        "factor": 3.84506,
+        "baseline": "bright",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 3,
+        "target": "dark",
+        "factor": 0.27464,
+        "baseline": "blur",
+        "output": "dark",
+        "score": 0.863487,
+        "driver": "brightness"
+      },
+      {
+        "tile": 3,
+        "target": "bright",
+        "factor": 2.60919,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.993349,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 4,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "reference",
+        "score": 0.840777,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 4,
+        "target": "blur",
+        "factor": 3.5947,
+        "baseline": "bright",
+        "output": "blur",
+        "score": 0.821635,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 4,
+        "target": "dark",
+        "factor": 0.1937,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.932336,
+        "driver": "brightness"
+      },
+      {
+        "tile": 4,
+        "target": "bright",
+        "factor": 2.95196,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.992505,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 5,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 5,
+        "target": "blur",
+        "factor": 3.72457,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.878394,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 5,
+        "target": "dark",
+        "factor": 0.33117,
+        "baseline": "reference",
+        "output": "dark",
+        "score": 0.702108,
+        "driver": "brightness"
+      },
+      {
+        "tile": 5,
+        "target": "bright",
+        "factor": 2.63082,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.993048,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 6,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "bright",
+        "score": 0.6672,
+        "driver": "edge"
+      },
+      {
+        "tile": 6,
+        "target": "blur",
+        "factor": 3.51984,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.975912,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 6,
+        "target": "dark",
+        "factor": 0.26566,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.951032,
+        "driver": "brightness"
+      },
+      {
+        "tile": 6,
+        "target": "bright",
+        "factor": 2.51362,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.979807,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 7,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "dark",
+        "output": "reference",
+        "score": 0.669293,
+        "driver": "edge"
+      },
+      {
+        "tile": 7,
+        "target": "blur",
+        "factor": 2.1064,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.659514,
+        "driver": "brightness"
+      },
+      {
+        "tile": 7,
+        "target": "dark",
+        "factor": 0.32779,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.998987,
+        "driver": "brightness"
+      },
+      {
+        "tile": 7,
+        "target": "bright",
+        "factor": 2.55207,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 8,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.797561,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 8,
+        "target": "blur",
+        "factor": 2.04877,
+        "baseline": "blur",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 8,
+        "target": "dark",
+        "factor": 0.29267,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.998276,
+        "driver": "brightness"
+      },
+      {
+        "tile": 8,
+        "target": "bright",
+        "factor": 2.71362,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.630048,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 9,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.79752,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 9,
+        "target": "blur",
+        "factor": 2.09837,
+        "baseline": "blur",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 9,
+        "target": "dark",
+        "factor": 0.32277,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.992627,
+        "driver": "brightness"
+      },
+      {
+        "tile": 9,
+        "target": "bright",
+        "factor": 3.10902,
+        "baseline": "reference",
+        "output": "bright",
+        "score": 0.657389,
+        "driver": "edge"
+      },
+      {
+        "tile": 10,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.675878,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 10,
+        "target": "blur",
+        "factor": 2.33263,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.815756,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 10,
+        "target": "dark",
+        "factor": 0.29147,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.98262,
+        "driver": "brightness"
+      },
+      {
+        "tile": 10,
+        "target": "bright",
+        "factor": 2.54141,
+        "baseline": "reference",
+        "output": "bright",
+        "score": 0.736251,
+        "driver": "edge"
+      },
+      {
+        "tile": 11,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "bright",
+        "score": 0.613038,
+        "driver": "edge"
+      },
+      {
+        "tile": 11,
+        "target": "blur",
+        "factor": 3.34687,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.965941,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 11,
+        "target": "dark",
+        "factor": 0.33036,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.921629,
+        "driver": "brightness"
+      },
+      {
+        "tile": 11,
+        "target": "bright",
+        "factor": 2.65936,
+        "baseline": "reference",
+        "output": "bright",
+        "score": 0.967208,
+        "driver": "edge"
+      },
+      {
+        "tile": 12,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.834384,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 12,
+        "target": "blur",
+        "factor": 3.86371,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.962876,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 12,
+        "target": "dark",
+        "factor": 0.18915,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.984443,
+        "driver": "brightness"
+      },
+      {
+        "tile": 12,
+        "target": "bright",
+        "factor": 2.38085,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.948869,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 13,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.703888,
+        "driver": "brightness"
+      },
+      {
+        "tile": 13,
+        "target": "blur",
+        "factor": 3.64966,
+        "baseline": "dark",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 13,
+        "target": "dark",
+        "factor": 0.20126,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.999864,
+        "driver": "dark_ratio"
+      },
+      {
+        "tile": 13,
+        "target": "bright",
+        "factor": 2.71436,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.904702,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 14,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.856996,
+        "driver": "brightness"
+      },
+      {
+        "tile": 14,
+        "target": "blur",
+        "factor": 2.1004,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.760598,
+        "driver": "brightness"
+      },
+      {
+        "tile": 14,
+        "target": "dark",
+        "factor": 0.22715,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.999914,
+        "driver": "dark_ratio"
+      },
+      {
+        "tile": 14,
+        "target": "bright",
+        "factor": 3.02998,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.845024,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 15,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.791954,
+        "driver": "brightness"
+      },
+      {
+        "tile": 15,
+        "target": "blur",
+        "factor": 2.20008,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.621199,
+        "driver": "brightness"
+      },
+      {
+        "tile": 15,
+        "target": "dark",
+        "factor": 0.20269,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.99983,
+        "driver": "dark_ratio"
+      },
+      {
+        "tile": 15,
+        "target": "bright",
+        "factor": 3.04994,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.932482,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 16,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 16,
+        "target": "blur",
+        "factor": 2.70282,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.943764,
+        "driver": "contrast"
+      },
+      {
+        "tile": 16,
+        "target": "dark",
+        "factor": 0.20278,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.999657,
+        "driver": "brightness"
+      },
+      {
+        "tile": 16,
+        "target": "bright",
+        "factor": 2.60729,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.701929,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 17,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 17,
+        "target": "blur",
+        "factor": 2.13232,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.944048,
+        "driver": "contrast"
+      },
+      {
+        "tile": 17,
+        "target": "dark",
+        "factor": 0.24962,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.998887,
+        "driver": "brightness"
+      },
+      {
+        "tile": 17,
+        "target": "bright",
+        "factor": 2.79051,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 18,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.911784,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 18,
+        "target": "blur",
+        "factor": 2.62543,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.89698,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 18,
+        "target": "dark",
+        "factor": 0.26384,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.883647,
+        "driver": "brightness"
+      },
+      {
+        "tile": 18,
+        "target": "bright",
+        "factor": 2.46252,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.993759,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 19,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 19,
+        "target": "blur",
+        "factor": 4.19984,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.969847,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 19,
+        "target": "dark",
+        "factor": 0.30907,
+        "baseline": "blur",
+        "output": "dark",
+        "score": 0.829078,
+        "driver": "brightness"
+      },
+      {
+        "tile": 19,
+        "target": "bright",
+        "factor": 2.41061,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.987833,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 20,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.78005,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 20,
+        "target": "blur",
+        "factor": 2.14995,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.91887,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 20,
+        "target": "dark",
+        "factor": 0.19938,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.96646,
+        "driver": "brightness"
+      },
+      {
+        "tile": 20,
+        "target": "bright",
+        "factor": 2.89309,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.988778,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 21,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "reference",
+        "score": 0.91751,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 21,
+        "target": "blur",
+        "factor": 2.37709,
+        "baseline": "bright",
+        "output": "blur",
+        "score": 0.772369,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 21,
+        "target": "dark",
+        "factor": 0.30576,
+        "baseline": "blur",
+        "output": "dark",
+        "score": 0.805536,
+        "driver": "brightness"
+      },
+      {
+        "tile": 21,
+        "target": "bright",
+        "factor": 2.44339,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.993425,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 22,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "reference",
+        "score": 0.958569,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 22,
+        "target": "blur",
+        "factor": 3.3823,
+        "baseline": "bright",
+        "output": "blur",
+        "score": 0.680945,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 22,
+        "target": "dark",
+        "factor": 0.29736,
+        "baseline": "blur",
+        "output": "dark",
+        "score": 0.842647,
+        "driver": "brightness"
+      },
+      {
+        "tile": 22,
+        "target": "bright",
+        "factor": 2.64447,
+        "baseline": "bright",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 23,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.977308,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 23,
+        "target": "blur",
+        "factor": 2.78072,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.693643,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 23,
+        "target": "dark",
+        "factor": 0.22099,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.955083,
+        "driver": "brightness"
+      },
+      {
+        "tile": 23,
+        "target": "bright",
+        "factor": 2.36542,
+        "baseline": "bright",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      }
+    ]
+  },
+  "mild_stress": {
+    "ranges": [
+      [
+        0.75,
+        1.4
+      ],
+      [
+        0.48,
+        0.65
+      ],
+      [
+        1.4,
+        1.8
+      ]
+    ],
+    "seed": 9469,
+    "model": {
+      "correct": 38,
+      "total": 96,
+      "uncertain": 14,
+      "accuracy": 0.39583,
+      "changed_as_reference": 25,
+      "reference_as_changed": 9,
+      "confusion": [
+        [
+          11,
+          0,
+          3,
+          6,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4,
+          5
+        ],
+        [
+          15,
+          0,
+          8,
+          0,
+          1
+        ],
+        [
+          5,
+          1,
+          0,
+          14,
+          4
+        ]
+      ]
+    },
+    "baseline": {
+      "correct": 40,
+      "total": 96,
+      "uncertain": 0,
+      "accuracy": 0.41667,
+      "changed_as_reference": 30,
+      "reference_as_changed": 11,
+      "confusion": [
+        [
+          13,
+          0,
+          4,
+          7,
+          0
+        ],
+        [
+          7,
+          6,
+          4,
+          7,
+          0
+        ],
+        [
+          11,
+          4,
+          9,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          12,
+          0
+        ]
+      ]
+    },
+    "rows": [
+      {
+        "tile": 0,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.994196,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 0,
+        "target": "blur",
+        "factor": 1.05712,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.935245,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 0,
+        "target": "dark",
+        "factor": 0.63474,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.93593,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 0,
+        "target": "bright",
+        "factor": 1.58477,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.994129,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 1,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.990939,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 1,
+        "target": "blur",
+        "factor": 1.10462,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.889604,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 1,
+        "target": "dark",
+        "factor": 0.57473,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.908141,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 1,
+        "target": "bright",
+        "factor": 1.48119,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.99115,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 2,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.99532,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 2,
+        "target": "blur",
+        "factor": 1.07254,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.982657,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 2,
+        "target": "dark",
+        "factor": 0.58178,
+        "baseline": "blur",
+        "output": "reference",
+        "score": 0.840849,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 2,
+        "target": "bright",
+        "factor": 1.73046,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.994964,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 3,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.876552,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 3,
+        "target": "blur",
+        "factor": 0.86095,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.788772,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 3,
+        "target": "dark",
+        "factor": 0.5812,
+        "baseline": "blur",
+        "output": "reference",
+        "score": 0.625794,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 3,
+        "target": "bright",
+        "factor": 1.55009,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.994404,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 4,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "reference",
+        "score": 0.840777,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 4,
+        "target": "blur",
+        "factor": 1.05899,
+        "baseline": "bright",
+        "output": "reference",
+        "score": 0.626056,
+        "driver": "brightness"
+      },
+      {
+        "tile": 4,
+        "target": "dark",
+        "factor": 0.59955,
+        "baseline": "blur",
+        "output": "reference",
+        "score": 0.871244,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 4,
+        "target": "bright",
+        "factor": 1.48472,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.993903,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 5,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 5,
+        "target": "blur",
+        "factor": 0.95384,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 5,
+        "target": "dark",
+        "factor": 0.53201,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.789095,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 5,
+        "target": "bright",
+        "factor": 1.49919,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.989866,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 6,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "bright",
+        "score": 0.6672,
+        "driver": "edge"
+      },
+      {
+        "tile": 6,
+        "target": "blur",
+        "factor": 0.81444,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 6,
+        "target": "dark",
+        "factor": 0.64756,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.85295,
+        "driver": "contrast"
+      },
+      {
+        "tile": 6,
+        "target": "bright",
+        "factor": 1.4703,
+        "baseline": "reference",
+        "output": "bright",
+        "score": 0.896557,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 7,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "dark",
+        "output": "reference",
+        "score": 0.669293,
+        "driver": "edge"
+      },
+      {
+        "tile": 7,
+        "target": "blur",
+        "factor": 1.21916,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.795883,
+        "driver": "brightness"
+      },
+      {
+        "tile": 7,
+        "target": "dark",
+        "factor": 0.60696,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.960679,
+        "driver": "brightness"
+      },
+      {
+        "tile": 7,
+        "target": "bright",
+        "factor": 1.58242,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.801479,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 8,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.797561,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 8,
+        "target": "blur",
+        "factor": 1.13153,
+        "baseline": "reference",
+        "output": "dark",
+        "score": 0.67525,
+        "driver": "brightness"
+      },
+      {
+        "tile": 8,
+        "target": "dark",
+        "factor": 0.5482,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.929884,
+        "driver": "brightness"
+      },
+      {
+        "tile": 8,
+        "target": "bright",
+        "factor": 1.45117,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.753983,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 9,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.79752,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 9,
+        "target": "blur",
+        "factor": 1.04535,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 9,
+        "target": "dark",
+        "factor": 0.53057,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.850955,
+        "driver": "brightness"
+      },
+      {
+        "tile": 9,
+        "target": "bright",
+        "factor": 1.77578,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 10,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.675878,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 10,
+        "target": "blur",
+        "factor": 0.8845,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 10,
+        "target": "dark",
+        "factor": 0.57671,
+        "baseline": "dark",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 10,
+        "target": "bright",
+        "factor": 1.50644,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 11,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "bright",
+        "score": 0.613038,
+        "driver": "edge"
+      },
+      {
+        "tile": 11,
+        "target": "blur",
+        "factor": 0.95831,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 11,
+        "target": "dark",
+        "factor": 0.60527,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.697333,
+        "driver": "edge"
+      },
+      {
+        "tile": 11,
+        "target": "bright",
+        "factor": 1.4635,
+        "baseline": "reference",
+        "output": "bright",
+        "score": 0.856168,
+        "driver": "edge"
+      },
+      {
+        "tile": 12,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.834384,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 12,
+        "target": "blur",
+        "factor": 1.12784,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.728471,
+        "driver": "contrast"
+      },
+      {
+        "tile": 12,
+        "target": "dark",
+        "factor": 0.64328,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.809051,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 12,
+        "target": "bright",
+        "factor": 1.60052,
+        "baseline": "reference",
+        "output": "bright",
+        "score": 0.792623,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 13,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.703888,
+        "driver": "brightness"
+      },
+      {
+        "tile": 13,
+        "target": "blur",
+        "factor": 1.02128,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.770887,
+        "driver": "brightness"
+      },
+      {
+        "tile": 13,
+        "target": "dark",
+        "factor": 0.48726,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.991597,
+        "driver": "brightness"
+      },
+      {
+        "tile": 13,
+        "target": "bright",
+        "factor": 1.51149,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.733772,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 14,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.856996,
+        "driver": "brightness"
+      },
+      {
+        "tile": 14,
+        "target": "blur",
+        "factor": 1.08638,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.901826,
+        "driver": "brightness"
+      },
+      {
+        "tile": 14,
+        "target": "dark",
+        "factor": 0.62278,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.989478,
+        "driver": "brightness"
+      },
+      {
+        "tile": 14,
+        "target": "bright",
+        "factor": 1.7568,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.707054,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 15,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.791954,
+        "driver": "brightness"
+      },
+      {
+        "tile": 15,
+        "target": "blur",
+        "factor": 1.39253,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.718262,
+        "driver": "brightness"
+      },
+      {
+        "tile": 15,
+        "target": "dark",
+        "factor": 0.64357,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.937281,
+        "driver": "brightness"
+      },
+      {
+        "tile": 15,
+        "target": "bright",
+        "factor": 1.52072,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 16,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 16,
+        "target": "blur",
+        "factor": 1.34029,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.872358,
+        "driver": "contrast"
+      },
+      {
+        "tile": 16,
+        "target": "dark",
+        "factor": 0.51137,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.986578,
+        "driver": "brightness"
+      },
+      {
+        "tile": 16,
+        "target": "bright",
+        "factor": 1.52616,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.670954,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 17,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 17,
+        "target": "blur",
+        "factor": 1.35216,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.911934,
+        "driver": "contrast"
+      },
+      {
+        "tile": 17,
+        "target": "dark",
+        "factor": 0.59619,
+        "baseline": "dark",
+        "output": "dark",
+        "score": 0.976512,
+        "driver": "brightness"
+      },
+      {
+        "tile": 17,
+        "target": "bright",
+        "factor": 1.78228,
+        "baseline": "reference",
+        "output": "blur",
+        "score": 0.63091,
+        "driver": "contrast"
+      },
+      {
+        "tile": 18,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.911784,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 18,
+        "target": "blur",
+        "factor": 0.75992,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.826068,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 18,
+        "target": "dark",
+        "factor": 0.54294,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.809386,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 18,
+        "target": "bright",
+        "factor": 1.51469,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.99456,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 19,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      },
+      {
+        "tile": 19,
+        "target": "blur",
+        "factor": 1.04215,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.729121,
+        "driver": "contrast"
+      },
+      {
+        "tile": 19,
+        "target": "dark",
+        "factor": 0.61659,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.868461,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 19,
+        "target": "bright",
+        "factor": 1.59158,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.987289,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 20,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.78005,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 20,
+        "target": "blur",
+        "factor": 1.36364,
+        "baseline": "blur",
+        "output": "blur",
+        "score": 0.783312,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 20,
+        "target": "dark",
+        "factor": 0.49411,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.696961,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 20,
+        "target": "bright",
+        "factor": 1.65683,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.991155,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 21,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "reference",
+        "score": 0.91751,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 21,
+        "target": "blur",
+        "factor": 0.79998,
+        "baseline": "bright",
+        "output": "reference",
+        "score": 0.873174,
+        "driver": "brightness"
+      },
+      {
+        "tile": 21,
+        "target": "dark",
+        "factor": 0.62844,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.899725,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 21,
+        "target": "bright",
+        "factor": 1.45316,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.995206,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 22,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "bright",
+        "output": "reference",
+        "score": 0.958569,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 22,
+        "target": "blur",
+        "factor": 1.33563,
+        "baseline": "bright",
+        "output": "reference",
+        "score": 0.66117,
+        "driver": "contrast"
+      },
+      {
+        "tile": 22,
+        "target": "dark",
+        "factor": 0.60173,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.839027,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 22,
+        "target": "bright",
+        "factor": 1.40064,
+        "baseline": "bright",
+        "output": "bright",
+        "score": 0.993761,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 23,
+        "target": "reference",
+        "factor": 1.0,
+        "baseline": "reference",
+        "output": "reference",
+        "score": 0.977308,
+        "driver": "bright_ratio"
+      },
+      {
+        "tile": 23,
+        "target": "blur",
+        "factor": 1.02231,
+        "baseline": "blur",
+        "output": "reference",
+        "score": 0.748216,
+        "driver": "contrast"
+      },
+      {
+        "tile": 23,
+        "target": "dark",
+        "factor": 0.54959,
+        "baseline": "blur",
+        "output": "reference",
+        "score": 0.607116,
+        "driver": "detail_ratio"
+      },
+      {
+        "tile": 23,
+        "target": "bright",
+        "factor": 1.54117,
+        "baseline": "bright",
+        "output": "uncertain",
+        "score": 0.0,
+        "driver": ""
+      }
+    ]
+  },
+  "mixed_stress": {
+    "method": "同一批留出区域亮度乘 0.55，再按输入尺度高斯模糊半径 1。多种退化同时存在，仅统计分流。",
+    "counts": {
+      "baseline": {
+        "reference": 1,
+        "blur": 14,
+        "dark": 9,
+        "bright": 0,
+        "uncertain": 0
+      },
+      "output": {
+        "reference": 0,
+        "blur": 1,
+        "dark": 10,
+        "bright": 0,
+        "uncertain": 13
+      }
+    },
+    "rows": [
+      {
+        "tile": 0,
+        "baseline": "blur",
+        "output": "uncertain"
+      },
+      {
+        "tile": 1,
+        "baseline": "blur",
+        "output": "uncertain"
+      },
+      {
+        "tile": 2,
+        "baseline": "blur",
+        "output": "uncertain"
+      },
+      {
+        "tile": 3,
+        "baseline": "blur",
+        "output": "uncertain"
+      },
+      {
+        "tile": 4,
+        "baseline": "blur",
+        "output": "uncertain"
+      },
+      {
+        "tile": 5,
+        "baseline": "blur",
+        "output": "uncertain"
+      },
+      {
+        "tile": 6,
+        "baseline": "blur",
+        "output": "uncertain"
+      },
+      {
+        "tile": 7,
+        "baseline": "dark",
+        "output": "dark"
+      },
+      {
+        "tile": 8,
+        "baseline": "dark",
+        "output": "dark"
+      },
+      {
+        "tile": 9,
+        "baseline": "dark",
+        "output": "dark"
+      },
+      {
+        "tile": 10,
+        "baseline": "dark",
+        "output": "dark"
+      },
+      {
+        "tile": 11,
+        "baseline": "reference",
+        "output": "dark"
+      },
+      {
+        "tile": 12,
+        "baseline": "blur",
+        "output": "uncertain"
+      },
+      {
+        "tile": 13,
+        "baseline": "dark",
+        "output": "dark"
+      },
+      {
+        "tile": 14,
+        "baseline": "dark",
+        "output": "dark"
+      },
+      {
+        "tile": 15,
+        "baseline": "dark",
+        "output": "dark"
+      },
+      {
+        "tile": 16,
+        "baseline": "dark",
+        "output": "dark"
+      },
+      {
+        "tile": 17,
+        "baseline": "dark",
+        "output": "dark"
+      },
+      {
+        "tile": 18,
+        "baseline": "blur",
+        "output": "uncertain"
+      },
+      {
+        "tile": 19,
+        "baseline": "blur",
+        "output": "blur"
+      },
+      {
+        "tile": 20,
+        "baseline": "blur",
+        "output": "uncertain"
+      },
+      {
+        "tile": 21,
+        "baseline": "blur",
+        "output": "uncertain"
+      },
+      {
+        "tile": 22,
+        "baseline": "blur",
+        "output": "uncertain"
+      },
+      {
+        "tile": 23,
+        "baseline": "blur",
+        "output": "uncertain"
+      }
+    ]
+  }
+}

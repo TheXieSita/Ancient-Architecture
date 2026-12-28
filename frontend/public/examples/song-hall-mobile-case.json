@@ -1,0 +1,9 @@
+{
+  "title": "听雨轩 · 宋式园林书斋",
+  "source": "原创教学设计，非文物测绘",
+  "script": "scripts/build_song_hall.py",
+  "quality": "mobile",
+  "file": "song-hall-mobile.glb",
+  "sha256": "68502b97cbe0510b55ced9e1f68ab3739066706688d5a9eaff9ae9e408dbe74d",
+  "bytes": 5333596
+}

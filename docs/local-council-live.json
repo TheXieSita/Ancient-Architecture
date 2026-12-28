@@ -1,0 +1,731 @@
+{
+  "scenario": "1.0.0",
+  "actions": [
+    "survey",
+    "protect"
+  ],
+  "reserves": [
+    55001,
+    12750
+  ],
+  "result": {
+    "mode": "local",
+    "label": "本机会商 · Qwen3-VL-2B",
+    "revision": 4,
+    "rounds": 2,
+    "model_calls": 7,
+    "opinions": [
+      {
+        "role": "勘察员",
+        "findings": [
+          "屋面初始观察 · 局部屋瓦破损，雨后可见渗水痕迹。"
+        ],
+        "evidence_ids": [
+          "e-roof"
+        ],
+        "objections": [],
+        "proposed_action_ids": [],
+        "questions": [
+          "屋面初始观察中提到的渗水痕迹是否与降雨时间一致？"
+        ],
+        "short_rationale": "屋面初始观察 · 局部屋瓦破损，雨后可见渗水痕迹。",
+        "replies": [],
+        "plans": [],
+        "id": "op-1"
+      },
+      {
+        "role": "保护顾问",
+        "findings": [
+          "修复以原材料与可靠资料为依据 · 《威尼斯宪章》第 9 条强调尊重原有材料和可靠文献，推测开始的地方应停止修复。本卡为教学释义，不是施工规范。"
+        ],
+        "evidence_ids": [
+          "k-9"
+        ],
+        "objections": [],
+        "proposed_action_ids": [],
+        "questions": [
+          "原材保留需满足什么条件？"
+        ],
+        "short_rationale": "修复以原材料与可靠资料为依据 · 《威尼斯宪章》第 9 条强调尊重原有材料和可靠文献，推测开始的地方应停止修复。本卡为教学释义，不是施工规范。",
+        "replies": [
+          {
+            "opinion_id": "op-1",
+            "stance": "支持",
+            "comment": "需核对原材保留。"
+          }
+        ],
+        "plans": [],
+        "id": "op-2"
+      },
+      {
+        "role": "预算员",
+        "findings": [
+          "只读核算 t-1 · 这条序列在当前预演中满足全部条件。"
+        ],
+        "evidence_ids": [],
+        "objections": [],
+        "proposed_action_ids": [],
+        "questions": [
+          "当前资金预留与施工进度的取舍如何安排？"
+        ],
+        "short_rationale": "只读核算 t-1 · 这条序列在当前预演中满足全部条件。",
+        "replies": [
+          {
+            "opinion_id": "op-2",
+            "stance": "支持",
+            "comment": "需核对雨损影响。"
+          }
+        ],
+        "plans": [],
+        "id": "op-3"
+      },
+      {
+        "role": "施工协调员",
+        "findings": [
+          "R1 保留原材较多，R2 机动资金较多，R2 预计完工较早。"
+        ],
+        "evidence_ids": [],
+        "objections": [],
+        "proposed_action_ids": [],
+        "questions": [
+          "您更看重保留原材较多还是机动资金较多？"
+        ],
+        "short_rationale": "R1 保留原材较多，R2 机动资金较多，R2 预计完工较早。",
+        "replies": [
+          {
+            "opinion_id": "op-1",
+            "stance": "支持",
+            "comment": "需核对原材保留。"
+          },
+          {
+            "opinion_id": "op-2",
+            "stance": "支持",
+            "comment": "需核对应急预留。"
+          },
+          {
+            "opinion_id": "op-3",
+            "stance": "支持",
+            "comment": "需核对工期限制。"
+          }
+        ],
+        "plans": [
+          {
+            "title": "R1 · 屋面处理→木构件保留修补→墙体处理",
+            "action_ids": [
+              "roof",
+              "timber_repair",
+              "wall"
+            ]
+          },
+          {
+            "title": "R2 · 屋面处理→木构件局部替换→墙体处理",
+            "action_ids": [
+              "roof",
+              "timber_replace",
+              "wall"
+            ]
+          }
+        ],
+        "id": "op-4"
+      },
+      {
+        "role": "保护顾问",
+        "findings": [
+          "修复以原材料与可靠资料为依据 · 《威尼斯宪章》第 9 条强调尊重原有材料和可靠文献，推测开始的地方应停止修复。本卡为教学释义，不是施工规范。"
+        ],
+        "evidence_ids": [
+          "k-9"
+        ],
+        "objections": [],
+        "proposed_action_ids": [],
+        "questions": [
+          "原材保留与可靠资料的使用条件是什么？"
+        ],
+        "short_rationale": "修复以原材料与可靠资料为依据 · 《威尼斯宪章》第 9 条强调尊重原有材料和可靠文献，推测开始的地方应停止修复。本卡为教学释义，不是施工规范。",
+        "replies": [
+          {
+            "opinion_id": "op-4",
+            "stance": "补充条件",
+            "comment": "需核对原材保留。"
+          }
+        ],
+        "plans": [],
+        "id": "op-5"
+      },
+      {
+        "role": "施工协调员",
+        "findings": [
+          "R1 保留原材较多，R2 机动资金较多，R2 预计完工较早。"
+        ],
+        "evidence_ids": [],
+        "objections": [],
+        "proposed_action_ids": [],
+        "questions": [
+          "您更看重保留原材较多还是机动资金较多？"
+        ],
+        "short_rationale": "R1 保留原材较多，R2 机动资金较多，R2 预计完工较早。",
+        "replies": [
+          {
+            "opinion_id": "op-1",
+            "stance": "支持",
+            "comment": "需核对原材保留。"
+          },
+          {
+            "opinion_id": "op-5",
+            "stance": "支持",
+            "comment": "需核对原材保留。"
+          },
+          {
+            "opinion_id": "op-3",
+            "stance": "支持",
+            "comment": "需核对原材保留。"
+          }
+        ],
+        "plans": [
+          {
+            "title": "R1 · 屋面处理→木构件保留修补→墙体处理",
+            "action_ids": [
+              "roof",
+              "timber_repair",
+              "wall"
+            ]
+          },
+          {
+            "title": "R2 · 屋面处理→木构件局部替换→墙体处理",
+            "action_ids": [
+              "roof",
+              "timber_replace",
+              "wall"
+            ]
+          }
+        ],
+        "id": "op-6"
+      }
+    ],
+    "tools": [
+      {
+        "id": "t-1",
+        "role": "预算员",
+        "name": "calculate_plan",
+        "arguments": {
+          "action_ids": [
+            "roof",
+            "timber_repair",
+            "wall"
+          ]
+        },
+        "result": {
+          "status": "可执行",
+          "legal": true,
+          "action_ids": [
+            "roof",
+            "timber_repair",
+            "wall"
+          ],
+          "cost": 145000,
+          "days": 20,
+          "remaining": 30000,
+          "end_day": 24,
+          "errors": [],
+          "unknowns": [],
+          "steps": [
+            {
+              "id": "roof",
+              "cost": 55000,
+              "days": 6,
+              "status": "已检查",
+              "events": [
+                {
+                  "id": "rain-8",
+                  "day": 8,
+                  "message": "降雨到来，已有防护或已完成屋面处理，未增加损坏。"
+                }
+              ]
+            },
+            {
+              "id": "timber_repair",
+              "cost": 65000,
+              "days": 10,
+              "status": "已检查",
+              "events": []
+            },
+            {
+              "id": "wall",
+              "cost": 25000,
+              "days": 4,
+              "status": "已检查",
+              "events": []
+            }
+          ],
+          "acceptance": {
+            "passed": true,
+            "checks": [
+              {
+                "label": "渗漏已处理",
+                "passed": true
+              },
+              {
+                "label": "完成调查并留存记录",
+                "passed": true
+              },
+              {
+                "label": "木构件问题已处理",
+                "passed": true
+              },
+              {
+                "label": "墙体问题已处理",
+                "passed": true
+              },
+              {
+                "label": "工期不超过 30 天",
+                "passed": true
+              },
+              {
+                "label": "支出与应急预算不超过总预算",
+                "passed": true
+              },
+              {
+                "label": "替换数量符合已确认的调查范围",
+                "passed": true
+              }
+            ],
+            "retained": 10,
+            "total": 10,
+            "explanation": "保留件数 = 场景统计的 10 件原木构件 − 实际替换件数；不代表文化价值评分。"
+          }
+        }
+      },
+      {
+        "id": "t-2",
+        "role": "系统检查",
+        "name": "preview_plan",
+        "arguments": {
+          "action_ids": [
+            "roof",
+            "timber_repair",
+            "wall"
+          ]
+        },
+        "result": {
+          "status": "可执行",
+          "legal": true,
+          "action_ids": [
+            "roof",
+            "timber_repair",
+            "wall"
+          ],
+          "cost": 145000,
+          "days": 20,
+          "remaining": 30000,
+          "end_day": 24,
+          "errors": [],
+          "unknowns": [],
+          "steps": [
+            {
+              "id": "roof",
+              "cost": 55000,
+              "days": 6,
+              "status": "已检查",
+              "events": [
+                {
+                  "id": "rain-8",
+                  "day": 8,
+                  "message": "降雨到来，已有防护或已完成屋面处理，未增加损坏。"
+                }
+              ]
+            },
+            {
+              "id": "timber_repair",
+              "cost": 65000,
+              "days": 10,
+              "status": "已检查",
+              "events": []
+            },
+            {
+              "id": "wall",
+              "cost": 25000,
+              "days": 4,
+              "status": "已检查",
+              "events": []
+            }
+          ],
+          "acceptance": {
+            "passed": true,
+            "checks": [
+              {
+                "label": "渗漏已处理",
+                "passed": true
+              },
+              {
+                "label": "完成调查并留存记录",
+                "passed": true
+              },
+              {
+                "label": "木构件问题已处理",
+                "passed": true
+              },
+              {
+                "label": "墙体问题已处理",
+                "passed": true
+              },
+              {
+                "label": "工期不超过 30 天",
+                "passed": true
+              },
+              {
+                "label": "支出与应急预算不超过总预算",
+                "passed": true
+              },
+              {
+                "label": "替换数量符合已确认的调查范围",
+                "passed": true
+              }
+            ],
+            "retained": 10,
+            "total": 10,
+            "explanation": "保留件数 = 场景统计的 10 件原木构件 − 实际替换件数；不代表文化价值评分。"
+          }
+        }
+      },
+      {
+        "id": "t-3",
+        "role": "系统检查",
+        "name": "preview_plan",
+        "arguments": {
+          "action_ids": [
+            "roof",
+            "timber_replace",
+            "wall"
+          ]
+        },
+        "result": {
+          "status": "可执行",
+          "legal": true,
+          "action_ids": [
+            "roof",
+            "timber_replace",
+            "wall"
+          ],
+          "cost": 120000,
+          "days": 15,
+          "remaining": 55000,
+          "end_day": 19,
+          "errors": [],
+          "unknowns": [],
+          "steps": [
+            {
+              "id": "roof",
+              "cost": 55000,
+              "days": 6,
+              "status": "已检查",
+              "events": [
+                {
+                  "id": "rain-8",
+                  "day": 8,
+                  "message": "降雨到来，已有防护或已完成屋面处理，未增加损坏。"
+                }
+              ]
+            },
+            {
+              "id": "timber_replace",
+              "cost": 40000,
+              "days": 5,
+              "status": "已检查",
+              "events": []
+            },
+            {
+              "id": "wall",
+              "cost": 25000,
+              "days": 4,
+              "status": "已检查",
+              "events": []
+            }
+          ],
+          "acceptance": {
+            "passed": true,
+            "checks": [
+              {
+                "label": "渗漏已处理",
+                "passed": true
+              },
+              {
+                "label": "完成调查并留存记录",
+                "passed": true
+              },
+              {
+                "label": "木构件问题已处理",
+                "passed": true
+              },
+              {
+                "label": "墙体问题已处理",
+                "passed": true
+              },
+              {
+                "label": "工期不超过 30 天",
+                "passed": true
+              },
+              {
+                "label": "支出与应急预算不超过总预算",
+                "passed": true
+              },
+              {
+                "label": "替换数量符合已确认的调查范围",
+                "passed": true
+              }
+            ],
+            "retained": 8,
+            "total": 10,
+            "explanation": "保留件数 = 场景统计的 10 件原木构件 − 实际替换件数；不代表文化价值评分。"
+          }
+        }
+      }
+    ],
+    "plans": [
+      {
+        "id": "ai-0",
+        "title": "R1 · 屋面处理→木构件保留修补→墙体处理",
+        "description": "R1 保留原材较多，R2 机动资金较多，R2 预计完工较早。",
+        "impact": "按实际行动核查保护影响，调查前待确认。",
+        "preview": {
+          "status": "可执行",
+          "legal": true,
+          "action_ids": [
+            "roof",
+            "timber_repair",
+            "wall"
+          ],
+          "cost": 145000,
+          "days": 20,
+          "remaining": 30000,
+          "end_day": 24,
+          "errors": [],
+          "unknowns": [],
+          "steps": [
+            {
+              "id": "roof",
+              "cost": 55000,
+              "days": 6,
+              "status": "已检查",
+              "events": [
+                {
+                  "id": "rain-8",
+                  "day": 8,
+                  "message": "降雨到来，已有防护或已完成屋面处理，未增加损坏。"
+                }
+              ]
+            },
+            {
+              "id": "timber_repair",
+              "cost": 65000,
+              "days": 10,
+              "status": "已检查",
+              "events": []
+            },
+            {
+              "id": "wall",
+              "cost": 25000,
+              "days": 4,
+              "status": "已检查",
+              "events": []
+            }
+          ],
+          "acceptance": {
+            "passed": true,
+            "checks": [
+              {
+                "label": "渗漏已处理",
+                "passed": true
+              },
+              {
+                "label": "完成调查并留存记录",
+                "passed": true
+              },
+              {
+                "label": "木构件问题已处理",
+                "passed": true
+              },
+              {
+                "label": "墙体问题已处理",
+                "passed": true
+              },
+              {
+                "label": "工期不超过 30 天",
+                "passed": true
+              },
+              {
+                "label": "支出与应急预算不超过总预算",
+                "passed": true
+              },
+              {
+                "label": "替换数量符合已确认的调查范围",
+                "passed": true
+              }
+            ],
+            "retained": 10,
+            "total": 10,
+            "explanation": "保留件数 = 场景统计的 10 件原木构件 − 实际替换件数；不代表文化价值评分。"
+          }
+        },
+        "constraint_check": {
+          "result": "frontier"
+        },
+        "origin": "engine",
+        "route": "R1"
+      },
+      {
+        "id": "ai-1",
+        "title": "R2 · 屋面处理→木构件局部替换→墙体处理",
+        "description": "R1 保留原材较多，R2 机动资金较多，R2 预计完工较早。",
+        "impact": "按实际行动核查保护影响，调查前待确认。",
+        "preview": {
+          "status": "可执行",
+          "legal": true,
+          "action_ids": [
+            "roof",
+            "timber_replace",
+            "wall"
+          ],
+          "cost": 120000,
+          "days": 15,
+          "remaining": 55000,
+          "end_day": 19,
+          "errors": [],
+          "unknowns": [],
+          "steps": [
+            {
+              "id": "roof",
+              "cost": 55000,
+              "days": 6,
+              "status": "已检查",
+              "events": [
+                {
+                  "id": "rain-8",
+                  "day": 8,
+                  "message": "降雨到来，已有防护或已完成屋面处理，未增加损坏。"
+                }
+              ]
+            },
+            {
+              "id": "timber_replace",
+              "cost": 40000,
+              "days": 5,
+              "status": "已检查",
+              "events": []
+            },
+            {
+              "id": "wall",
+              "cost": 25000,
+              "days": 4,
+              "status": "已检查",
+              "events": []
+            }
+          ],
+          "acceptance": {
+            "passed": true,
+            "checks": [
+              {
+                "label": "渗漏已处理",
+                "passed": true
+              },
+              {
+                "label": "完成调查并留存记录",
+                "passed": true
+              },
+              {
+                "label": "木构件问题已处理",
+                "passed": true
+              },
+              {
+                "label": "墙体问题已处理",
+                "passed": true
+              },
+              {
+                "label": "工期不超过 30 天",
+                "passed": true
+              },
+              {
+                "label": "支出与应急预算不超过总预算",
+                "passed": true
+              },
+              {
+                "label": "替换数量符合已确认的调查范围",
+                "passed": true
+              }
+            ],
+            "retained": 8,
+            "total": 10,
+            "explanation": "保留件数 = 场景统计的 10 件原木构件 − 实际替换件数；不代表文化价值评分。"
+          }
+        },
+        "constraint_check": {
+          "result": "frontier"
+        },
+        "origin": "engine",
+        "route": "R2"
+      }
+    ],
+    "status": "等待用户选择",
+    "local_receipt": {
+      "model": "Qwen3-VL-2B-Instruct Q4_K_M",
+      "turns": [
+        {
+          "role": "勘察员",
+          "tool": false,
+          "input": "52732564ec81483bd56111f8aa61a01341ddeba48c239b871177e9d582d8b1ae",
+          "completed": true,
+          "output": "750f66338de3eeec94f31dd8c779fa00b8f4d921f5fa937815be01c2bceac3fe",
+          "seconds": 5.519
+        },
+        {
+          "role": "保护顾问",
+          "tool": false,
+          "input": "4e0767e13932ed3f4bf4a2597e55d8286d836a049b423b8d23f8630a69c0305b",
+          "completed": true,
+          "output": "aee7cb3e4fde68e757f965d1fb7aab2be86eb3322ed26d849f7c7f5173b57225",
+          "seconds": 6.825
+        },
+        {
+          "role": "预算员",
+          "tool": true,
+          "input": "97aab9abb0833f83e0d145ca6901d1dbf24c6e331d678908c04c7f19f71b805d",
+          "completed": true,
+          "output": "237507724b6170bc656575d7960670829e73a1324fb387e8132b30be96224690",
+          "seconds": 6.076
+        },
+        {
+          "role": "预算员",
+          "tool": false,
+          "input": "6183588346384e31f7185d879ffda0a304d32e31acbf904d2a7e04b3c911f28d",
+          "completed": true,
+          "output": "342596ed8edcb36d8ca1ae964a75a05780ea8895e938464cdaab061943fe099d",
+          "seconds": 8.659
+        },
+        {
+          "role": "施工协调员",
+          "tool": false,
+          "input": "ccd4c00fa7ba433cd739554103f3757e949a32e6da78ac0ee84ac9a6a7cb0483",
+          "completed": true,
+          "output": "93ec775a188f581e2eb1e16a2481a78b902b2f4f7189b02bfdef3b332fc9656d",
+          "seconds": 8.769
+        },
+        {
+          "role": "保护顾问",
+          "tool": false,
+          "input": "4a51ca24c10520b884f16abe10b60a15f17fc613234f37047a621e445ab1de79",
+          "completed": true,
+          "output": "c2cdbaf83e7bb0b37f5e696d368022fba865cc239c3e042c9a0ea87ca25fcd81",
+          "seconds": 6.409
+        },
+        {
+          "role": "施工协调员",
+          "tool": false,
+          "input": "3164999fddd8b34ae0e508d9f177f5621c43ba1e9cc5e5c60ed9ec488cf2f2e8",
+          "completed": true,
+          "output": "ad5748cef04f102c449db656230cffaed467e69e60c045b1fbbb31679362e3b4",
+          "seconds": 9.106
+        }
+      ]
+    },
+    "record_index": 4
+  }
+}

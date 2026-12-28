@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>我来核图 · 古建修缮局</title>
+<style>
+:root {
+  --ink:#1c3039; --sub:#50646f; --line:#dbe4e6; --mist:#f1f5f5;
+  --jade:#09645c; --active:#e3f2ee; --red:#9c3b27; --focus:#116f9d;
+  --song:"Source Han Serif SC","Songti SC","STSong",SimSun,serif;
+  font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums;
+  color:var(--ink); background:#f4f6f7; accent-color:var(--jade)
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body {
+  max-width:1244px; margin:14px auto; padding:16px 28px 20px;
+  border-radius:24px; background:white; box-shadow:0 1px 3px #16353908,0 8px 32px #16353908
+}
+button,summary {
+  min-height:44px; cursor:pointer; color:var(--ink); font:600 14px/1.5 system-ui,"Microsoft YaHei",sans-serif;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent
+}
+button {
+  display:inline-flex; justify-content:center; align-items:center; gap:7px; min-width:44px;
+  border:0; padding:9px 15px; border-radius:12px; background:var(--mist)
+}
+button svg { width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round }
+.primary { background:var(--jade); color:white; box-shadow:0 2px 4px #153c3a1c }
+.raised { background:white; box-shadow:inset 0 0 0 1px #e0e6e8,0 2px 4px #172b3412 }
+.plain { background:transparent; color:var(--jade); padding-inline:8px }
+button:disabled { color:#64747d; background:#e9eef0; cursor:default; box-shadow:none }
+button:enabled:active,summary:active { box-shadow:inset 0 0 0 2px #23676259 }
+:focus-visible { outline:3px solid var(--focus); outline-offset:2px }
+@media (hover:hover) {
+  button:enabled:hover,summary:hover { background:#e6eded }
+  .primary:enabled:hover { background:#07544e }
+}
+@media (prefers-reduced-motion:no-preference) {
+  button,summary { transition:background-color 140ms,color 140ms,box-shadow 140ms }
+}
+h1,h2,p,figure { margin:0 }
+header,.brand,.tools,.caption,.browse,footer { display:flex; align-items:center; justify-content:space-between; gap:10px }
+header { border-bottom:1px solid var(--line); padding-bottom:12px }
+.brand svg { width:37px; color:var(--jade) }
+.brand strong { font-size:17px; letter-spacing:.05em }
+.tools { gap:8px }
+#after-answer {
+  display:flex; align-items:center; justify-content:space-between; gap:6px 18px;
+  padding:10px 14px; margin-top:12px; color:var(--ink); background:var(--active);
+  border-radius:14px; font-size:14px
+}
+#after-answer a {
+  flex:none; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:8px 12px;
+  border-radius:11px; color:var(--jade); background:white; font-weight:650; text-decoration:none
+}
+#after-answer a:hover { text-decoration:underline; text-underline-offset:4px }
+#after-answer svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
+#after-answer small { display:block; font-size:13px; color:var(--sub) }
+figure { min-width:0 }
+#enlarge { width:100%; padding:0; border-radius:15px; cursor:zoom-in; position:relative }
+#enlarge,#enlarge:enabled:hover { background:var(--mist) }
+#picture { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
+.caption { min-height:44px; color:var(--sub); font-size:14px; gap:6px }
+#zoom { flex-shrink:0 }
+summary { display:flex; align-items:center; gap:7px; border-radius:10px; padding-inline:7px }
+summary::-webkit-details-marker { display:none }
+summary::after { content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.6px 1.6px 0; transform:translateY(-2px) rotate(45deg); margin:0 3px }
+details[open] summary::after { transform:translateY(2px) rotate(225deg) }
+details p { max-width:74ch; overflow-wrap:anywhere; margin-top:7px }
+dialog {
+  color:var(--ink); width:min(96vw,1700px); max-width:96vw; max-height:94dvh;
+  padding:16px; border:0; border-radius:20px; box-shadow:0 14px 60px #061d1d2b
+}
+dialog[open] { display:flex; flex-direction:column }
+dialog::backdrop { background:#172534ad }
+.brand span { color:var(--sub); font-size:14px; border-left:1px solid var(--line); padding-left:12px }
+.intro,.sentence,.actions,.closeup { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.intro { margin:16px 0 }
+h1 { font:700 clamp(25px,2.6vw,34px)/1.35 var(--song) }
+.intro p { color:var(--sub); margin-top:4px; font-size:15px }
+.meter { width:174px; text-align:right; font-size:14px }
+.meter b { font-size:24px; color:var(--jade) }
+progress { display:block; width:100%; height:5px; margin-top:4px; border:0; border-radius:6px; background:#e6eded; overflow:hidden }
+progress::-webkit-progress-bar { background:#e6eded }
+progress::-webkit-progress-value { background:var(--jade) }
+nav,#jumps {
+  display:flex; gap:8px; min-width:0; overflow-x:auto; position:relative; overscroll-behavior-x:contain;
+  scrollbar-width:thin; scrollbar-color:#a4bcba transparent
+}
+nav { margin-bottom:18px }
+nav button { flex:1 0 84px; gap:9px; padding:6px 8px }
+nav span { font-size:13px; color:var(--sub); font-weight:400 }
+nav .complete::after,#options [aria-pressed=true]::after {
+  content:""; width:7px; height:12px; border:solid var(--jade); border-width:0 2px 2px 0; transform:translateY(-1px) rotate(45deg)
+}
+nav .complete span { display:none }
+nav button[aria-current=true] { background:var(--active); color:var(--jade); box-shadow:inset 0 -3px var(--jade) }
+nav button:focus-visible,#jumps button:focus-visible { outline-offset:-3px }
+main { display:grid; grid-template-columns:minmax(0,1.36fr) minmax(380px,1fr); gap:clamp(24px,2.4vw,34px) }
+figure { display:flex; flex-direction:column }
+#enlarge { flex:1; min-height:294px }
+main section { min-width:0 }
+.sentence b { font-size:14px; color:var(--jade); flex-shrink:0 }
+#jumps { gap:6px }
+#jumps button { flex:none; padding:0; position:relative; background:transparent }
+#jumps button[data-marked]::after { content:""; position:absolute; width:5px; height:5px; bottom:5px; background:var(--jade); border-radius:50% }
+#jumps button[aria-current=true] { background:var(--active); color:var(--jade); box-shadow:inset 0 0 0 1.5px var(--jade) }
+@media (hover:hover) { #jumps button[aria-current=false]:hover { background:var(--mist) } }
+h2 { font:700 clamp(21px,1.8vw,25px)/1.55 var(--song); min-height:4.65em; margin:10px 0 12px; overflow-wrap:anywhere; text-wrap:balance }
+#options { display:grid; gap:9px }
+#options button { width:100%; gap:14px; justify-content:start; font-size:17px; padding:10px 16px; min-height:54px }
+kbd {
+  font:600 14px/1.95 system-ui; color:var(--ink); background:white; min-width:30px;
+  border-radius:8px; box-shadow:0 1px 2px #1c30391a,inset 0 0 0 1px #dbe4e6
+}
+#options span { color:var(--sub); font-weight:400; font-size:14px }
+#options [aria-pressed=true] { background:var(--active); color:var(--jade); box-shadow:inset 0 0 0 1.5px var(--jade) }
+#options [aria-pressed=true]::after { margin-left:auto; flex-shrink:0 }
+.browse { margin-top:14px; gap:8px }
+.browse button { flex:1; padding-inline:4px }
+#back::before,#next::after { content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.7px 1.7px 0; transform:rotate(135deg) }
+#next::after { transform:rotate(-45deg) }
+#unanswered:enabled { color:var(--jade) }
+.actions { margin-top:16px; padding:12px 0; border-top:1px solid var(--line); font-size:14px }
+#status { color:var(--jade); font-weight:600 }
+#status[data-error] { color:var(--red) }
+header + #status { margin-top:10px; padding:8px 12px; border-radius:10px; font-size:14px; background:var(--mist) }
+header + #status[data-error] { background:#fdf2ed }
+.actions small,footer { font-size:13px; color:var(--sub) }
+footer { flex-wrap:wrap }
+footer details { max-width:100%; overflow-wrap:anywhere }
+footer details[open] { flex:1 1 100% }
+.closeup { margin-bottom:12px }
+.zoom-area { overflow:auto; overscroll-behavior:contain; max-height:calc(90dvh - 90px); background:var(--mist) }
+.zoom-area img { display:block; width:100%; max-height:calc(90dvh - 90px); object-fit:contain }
+.zoom-area.large img { width:200%; max-height:none; min-width:1100px }
+@media(max-width:1260px) {
+  :root { background:white }
+  body { padding:16px 22px; margin:0 auto; border-radius:0; box-shadow:none }
+}
+@media(max-width:970px) {
+  main { grid-template-columns:minmax(0,1fr) minmax(345px,1fr); gap:22px }
+  .meter { width:130px }
+  .actions { flex-direction:column; align-items:start; gap:4px }
+  #options button { gap:10px; padding-inline:12px }
+  #options span { font-size:13px }
+  .browse svg { display:none }
+}
+@media(max-width:770px) {
+  body { max-width:670px; padding:12px 16px 22px }
+  .brand span { display:none }
+  .brand { gap:6px }
+  #after-answer { flex-direction:column; align-items:stretch; padding:10px 12px; font-size:13px }
+  #after-answer a { justify-content:center }
+  .brand strong { font-size:15px; letter-spacing:0 }
+  .brand svg { width:29px }
+  header { padding-bottom:8px }
+  button { padding:7px 11px }
+  .intro { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px; margin:12px 0 }
+  .intro div:first-child { display:contents }
+  h1 { font-size:clamp(18px,5.2vw,25px) }
+  .intro p { font-size:14px; grid-row:2; grid-column:1/-1; margin:0 }
+  .meter { grid-column:2; grid-row:1; width:82px; font-size:13px }
+  .meter b { font-size:16px }
+  progress { height:4px; margin-top:1px }
+  nav { margin-bottom:10px }
+  nav button { flex-basis:56px; padding-inline:6px; gap:4px; font-size:13px }
+  nav span { display:none }
+  nav .complete::after { width:5px; height:9px }
+  main { display:block }
+  #enlarge { min-height:0; height:clamp(160px,52vw,285px); flex:auto }
+  .caption { font-size:13px; margin-bottom:4px }
+  h2 { font-size:19px; min-height:0; margin:7px 0 12px; line-height:1.55 }
+  #options { gap:8px }
+  #options button { min-height:48px; font-size:16px; padding:8px 13px }
+  .browse { margin-top:10px }
+  .actions { margin-top:14px }
+  footer { display:block; text-wrap:pretty }
+  footer details { margin-top:6px }
+  footer summary { justify-content:space-between; padding-inline:0 5px }
+  dialog { padding:12px }
+  .closeup { font-size:14px }
+}
+@media(max-width:440px) {
+  body { padding-inline:12px }
+  header button { padding:6px 9px; font-size:13px; gap:5px }
+  header button svg { width:16px }
+  .intro p { font-size:13px }
+  .browse button { font-size:13px; padding-inline:0; gap:5px }
+  #options button { gap:9px }
+  .sentence { gap:6px }
+  #jumps { gap:4px }
+}
+@media(max-width:370px) {
+  .brand svg,header button svg { display:none }
+  h1 { font-size:16px }
+  #options button { font-size:15px; padding-inline:9px; gap:7px }
+  #options span { font-size:12px }
+  kbd { min-width:26px }
+  .closeup { font-size:13px; gap:6px }
+  .closeup button { padding:6px; font-size:13px }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg aria-hidden="true" viewBox="0 0 52 38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M26 2v4M3 14Q13 17 26 6Q39 17 49 14L43 19H9Z M12 20v13M40 20v13M20 24h12v9H20ZM7 34h38"/>
+  </svg>
+  <strong>古建修缮局</strong><span>匿名课堂核图</span>
+ </div>
+ <div class="tools">
+  <input id="file" type="file" accept=".json,application/json" aria-label="读取核图记录" hidden>
+  <button class="raised" id="resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 19l3-8h16l-3 8a2 2 0 0 1-2 1H5a2 2 0 0 1-2-1Z"/></svg>载入续填</button>
+  <button class="primary" id="save" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>导出记录</button>
+ </div>
+</header>
+<div id="after-answer" hidden>
+ <div>交卷或结束练习后，在新页选择导出的 JSON，逐句对照原答。
+  <small>整包解压后可直接打开。单独收到题页，请向老师领取《本机视觉实测》。</small>
+ </div>
+ <a href="本机视觉实测.html#answers" target="_blank" rel="noopener noreferrer">对照我的答卷
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7m0-7L9 15m0-10H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+ </a>
+</div>
+<div class="intro">
+ <div><h1>这句话，图里看得出来吗？</h1>
+  <p>只看本图。选后自动换句，可先跳过再回查。</p>
+ </div>
+ <div class="meter">已答 <b id="done">0</b> / <span id="total"></span><progress aria-label="核图进度" value="0"></progress></div>
+</div>
+<nav aria-label="按图片切换"></nav>
+<main>
+ <figure>
+  <button id="enlarge" aria-label="查看大图" aria-haspopup="dialog"><img id="picture" alt="本题图片"></button>
+  <figcaption class="caption"><span id="caption"></span><button class="plain" id="zoom" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8M10 6v8"/></svg>查看大图</button></figcaption>
+ </figure>
+ <section aria-labelledby="claim">
+  <div class="sentence"><b id="number"></b><div id="jumps" role="group" aria-label="切换本图语句"></div></div>
+  <h2 id="claim" aria-live="polite" tabindex="-1"></h2>
+  <div id="options" role="group" aria-label="判断这句话">
+   <button data-vote="Y" aria-keyshortcuts="Y"><kbd>Y</kbd>可见<span>主要描述有图像依据</span></button>
+   <button data-vote="N" aria-keyshortcuts="N"><kbd>N</kbd>不符<span>与图矛盾，或明显超出画面</span></button>
+   <button data-vote="U" aria-keyshortcuts="U"><kbd>U</kbd>存疑<span>细节看不清，或解释难确认</span></button>
+  </div>
+  <div class="browse">
+   <button id="back" aria-keyshortcuts="ArrowLeft">上一句</button>
+   <button id="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6h6M4 9a9 9 0 1 1 0 7"/></svg>清除本题</button>
+   <button id="next" aria-keyshortcuts="ArrowRight">先跳过</button>
+   <button id="unanswered"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>找未答</button>
+  </div>
+ </section>
+</main>
+<div class="actions">
+ <p role="status" id="status" aria-atomic="true"></p>
+ <small>按 Y / N / U 作答，← → 换句。点图号切换图片，点句子编号回看或改选。</small>
+</div>
+<footer>
+ <div>本页离线使用，不自动保存。离开前请导出 JSON 文件，记录只含题单版本和选择，不含姓名或图片。</div>
+ <details><summary>怎么判断和交卷？</summary>
+  <p>只核对这一张图。即使认得建筑，也请别用过往知识或其他图片补全画面。有些图看起来相似，请各自判断。</p>
+  <p>选「存疑」也是一次有效判断。「先跳过」则把题目留空。点「找未答」可以回到漏掉的句子，点「清除本题」能撤回判断。</p>
+  <p>可随时导出，下次打开同一份核图页，点「载入续填」选择文件即可。请确认下载成功，交卷时只交最后一份 JSON。</p>
+ </details>
+ <details><summary>图片来源与许可</summary>
+  <p>图片均为教学裁剪，部分做了缩放、遮挡或模糊处理，另含程序生成的对照图。不能据此判断建筑现状或安全。</p>
+  <p>Fong Chen，公有领域。https://commons.wikimedia.org/wiki/File:Hall_of_Prayer_for_Good_Harvest.JPG</p>
+  <p>Gary Todd，CC0 1.0。https://commons.wikimedia.org/wiki/File:Beijing_Temple_of_Heaven_-_Flickr.jpg</p>
+  <p>Sixian Yu，金塘岛老屋，原片及本页裁剪沿用 CC BY-SA 4.0。https://commons.wikimedia.org/wiki/File:Old_House_on_Jintang_Island,_Zhejiang,_China.jpg</p>
+  <p>许可全文 https://creativecommons.org/licenses/by-sa/4.0/</p>
+ </details>
+</footer>
+<dialog aria-labelledby="zoom-label">
+ <div class="closeup"><b id="zoom-label"></b><div class="tools"><button id="magnify" class="raised" aria-controls="zoom-area">放大细看</button><button id="close">关闭大图</button></div></div>
+ <div class="zoom-area" id="zoom-area" tabindex="0" aria-label="放大后可滚动查看图片"><img alt="本题大图"></div>
+</dialog>
+<noscript>请允许本地脚本运行后重新打开核图页。</noscript>
+<script id="sheet" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const {format,edition,limit,groups} = JSON.parse($('#sheet').textContent);
+const items = groups.flatMap((group,g) => group.texts.map((text,i) => ({g,i,text})));
+const names = {Y:'可见',N:'不符',U:'存疑'};
+const buttons = [...document.querySelectorAll('[data-vote]')];
+const picture = $('#picture'), dialog = $('dialog'), area = $('.zoom-area');
+const two = n => String(n).padStart(2,'0');
+function say(text,error = false,fromFile = false) {
+  const status = $('#status');
+  if (!fromFile && status.parentElement !== $('.actions')) $('.actions').prepend(status);
+  status.textContent = text;
+  status.toggleAttribute('data-error',error);
+  // Keep file feedback next to the controls when the normal message is below the fold.
+  if (fromFile && status.getBoundingClientRect().bottom > innerHeight) $('header').after(status);
+}
+// Keep the active item in its own scroll strip without moving the document.
+function revealCurrent(track) {
+  const button = track.querySelector('[aria-current=true]');
+  if (!button) return;
+  const start = button.offsetLeft;
+  const end = start + button.offsetWidth;
+  if (start < track.scrollLeft) track.scrollLeft = start;
+  else if (end > track.scrollLeft + track.clientWidth) track.scrollLeft = end - track.clientWidth;
+}
+const trackLayout = new ResizeObserver(entries => entries.forEach(entry => revealCurrent(entry.target)));
+trackLayout.observe($('nav'));
+trackLayout.observe($('#jumps'));
+const tabs = groups.map((group,g) => {
+  const start = items.findIndex(item => item.g === g);
+  const tab = document.createElement('button');
+  tab.append('图'+two(g+1),document.createElement('span'));
+  tab.addEventListener('click', () => {
+    const missing = group.texts.findIndex((_,i) => !answers[start+i]);
+    show(start + Math.max(0,missing));
+  });
+  $('nav').append(tab);
+  return {tab,start};
+});
+let current = 0, active = -1, answers = Array(items.length).fill(null);
+let saved = JSON.stringify(answers);
+// An empty sheet is neither a submission nor unsaved work.
+const dirty = () => answers.some(Boolean) && JSON.stringify(answers) !== saved;
+$('#total').textContent = items.length;
+$('progress').max = items.length;
+function ready(ok) {
+  for (const button of [...buttons,$('#zoom'),$('#enlarge')]) button.disabled = !ok;
+}
+picture.onload = () => ready(true);
+picture.onerror = () => { ready(false); say('图片无法显示，请重新打开完整的核图页。',true); };
+function show(index,message,fromFile = false) {
+  const focused = document.activeElement;
+  current = index;
+  const {g,i,text} = items[current];
+  const group = groups[g];
+  const done = answers.filter(Boolean).length;
+  $('#done').textContent = done;
+  $('progress').value = done;
+  tabs.forEach(({tab,start},n) => {
+    const length = groups[n].texts.length;
+    const count = answers.slice(start,start+length).filter(Boolean).length;
+    tab.setAttribute('aria-current',String(g===n));
+    tab.setAttribute('aria-label','图'+two(n+1)+'，已答 '+count+' / '+length);
+    tab.classList.toggle('complete',count===length);
+    tab.querySelector('span').textContent = count+'/'+length;
+  });
+  if (active !== g) {
+    active = g;
+    ready(false);
+    picture.alt = '图'+two(g+1)+'，本题选区';
+    picture.src = group.src;
+    $('#jumps').replaceChildren(...group.texts.map((_,j) => {
+      const b = document.createElement('button');
+      b.textContent = j+1;
+      b.onclick = () => show(tabs[g].start+j);
+      return b;
+    }));
+  }
+  [...$('#jumps').children].forEach((b,j) => {
+    const a = answers[tabs[g].start+j];
+    b.toggleAttribute('data-marked',Boolean(a));
+    b.setAttribute('aria-current',String(i===j));
+    b.setAttribute('aria-label','本图第 '+(j+1)+' 句，'+(names[a] || '未答'));
+  });
+  $('#caption').textContent = '图 '+two(g+1)+'　/　本图共 '+group.texts.length+' 句';
+  $('#number').textContent = '第 '+two(index+1)+' 题';
+  $('#claim').textContent = text;
+  for (const b of buttons) b.setAttribute('aria-pressed',String(answers[index]===b.dataset.vote));
+  $('#clear').disabled = !answers[index];
+  $('#back').disabled = index===0;
+  $('#next').textContent = answers[index] ? '下一句' : '先跳过';
+  $('#next').disabled = index===items.length-1;
+  $('#unanswered').disabled = done===items.length;
+  $('#save').disabled = !done;
+  $('#after-answer').hidden = !done || dirty();
+  revealCurrent($('nav'));
+  revealCurrent($('#jumps'));
+  if (!focused.isConnected || focused.disabled) $('#claim').focus({preventScroll:true});
+  say(message || (done===items.length ? (dirty() ? '全部答完。请导出记录，结束练习后可对照原答。' : '全部答完。可在配套实测册对照原答。') :
+      dirty() ? '还有 '+(items.length-done)+' 题未答。离开前记得导出记录。' :
+      done ? '可随时导出，稍后载入续填。' : '作答后即可导出，稍后可载入续填。'),false,fromFile);
+}
+function findMissing() {
+  const later = answers.indexOf(null,current+1);
+  const index = later===-1 ? answers.indexOf(null) : later;
+  if (index!==-1) show(index);
+}
+function choose(mark) {
+  const previous = current;
+  answers[current] = mark;
+  const complete = !answers.includes(null);
+  const end = current===items.length-1;
+  const next = complete || end ? current : current+1;
+  show(next,complete ? '' : '第 '+two(previous+1)+' 题已选「'+names[mark]+'」。'+
+    (end ? '还有漏题，点「找未答」回查。' : dirty() ? '尚未导出。' : ''));
+}
+for (const b of buttons) b.onclick = () => choose(b.dataset.vote);
+$('#back').onclick = () => show(current-1);
+$('#next').onclick = () => show(current+1);
+$('#clear').onclick = () => {
+  answers[current] = null;
+  show(current,answers.some(Boolean) ? '' : '本页已清空。作答后可导出，不影响之前保存的文件。');
+};
+$('#unanswered').onclick = findMissing;
+$('#enlarge').onclick = $('#zoom').onclick = () => {
+  $('#zoom-label').textContent = '图 '+two(active+1)+' · 第 '+two(current+1)+' 题';
+  area.querySelector('img').src = groups[active].src;
+  area.classList.remove('large');
+  $('#magnify').textContent = '放大细看';
+  dialog.showModal();
+};
+$('#magnify').onclick = () => {
+  const large = area.classList.toggle('large');
+  $('#magnify').textContent = large ? '适应窗口' : '放大细看';
+  area.scrollLeft = (area.scrollWidth-area.clientWidth)/2;
+  area.scrollTop = (area.scrollHeight-area.clientHeight)/2;
+  area.focus();
+};
+$('#close').onclick = () => dialog.close();
+// While reading help, letters should never cast a vote. Return to the
+// question on closing it, including when the user toggles it with Enter.
+for (const summary of document.querySelectorAll('footer summary')) {
+  summary.addEventListener('click',() => {
+    if (summary.parentElement.open) $('#claim').focus();
+  });
+}
+document.addEventListener('keydown',e => {
+  if (dialog.open || e.ctrlKey || e.altKey || e.metaKey || e.isComposing || e.target.closest('details,input,a')) return;
+  if (e.repeat) {
+    if (e.key==='Enter' && e.target.matches('[data-vote]')) e.preventDefault();
+    return;
+  }
+  const key = e.key.toUpperCase();
+  const b = buttons.find(button => button.dataset.vote===key) ||
+    ({ArrowLeft:$('#back'),ArrowRight:$('#next')})[e.key];
+  if (b) { e.preventDefault(); b.click(); }
+});
+window.addEventListener('beforeunload',e => {
+  if (dirty()) { e.preventDefault(); e.returnValue = true; }
+});
+$('#save').onclick = () => {
+  if (!answers.some(Boolean)) return;
+  const raw = JSON.stringify({format,edition,answers},null,2);
+  const url = URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+  const link = document.createElement('a');
+  link.download = '匿名核图记录.json';
+  link.href = url;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  saved = JSON.stringify(answers);
+  $('#after-answer').hidden = false;
+  say('已请求下载。请确认文件已保存，改选后要重新导出。',false,true);
+};
+$('#resume').onclick = () => $('#file').click();
+$('#file').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    if (file.size > limit) throw Error();
+    const raw = await file.text();
+    const input = JSON.parse(raw);
+    // The only allowed values are ASCII identifiers and Y/N/U/null. Extra separators
+    // indicate duplicate fields, which JSON.parse would otherwise silently replace.
+    if (!input || Object.keys(input).sort().join(',')!=='answers,edition,format' ||
+        raw.split(':').length!==4) throw Error();
+    if (input.format!==format || input.edition!==edition) {
+      say('题单版本不符，未载入。当前选择已保留。',true,true);
+      return;
+    }
+    if (!Array.isArray(input.answers) || input.answers.length!==items.length ||
+        !input.answers.every(a => [null,'Y','N','U'].includes(a))) throw Error();
+    if (!input.answers.some(Boolean)) {
+      say('这份记录整份未答，未载入。当前选择已保留。',true,true);
+      return;
+    }
+    if (dirty() && !confirm('载入将替换尚未导出的选择。确定继续吗？')) {
+      say('已取消载入，当前选择已保留。',false,true);
+      return;
+    }
+    answers = input.answers;
+    saved = JSON.stringify(answers);
+    const missing = answers.indexOf(null);
+    show(Math.max(0,missing),missing===-1 ? '已载入，全部答完，可逐句回查。' : '已载入，已定位到第一道未答题。',true);
+  } catch {
+    say('无法读取这份记录。请选择本页导出的 JSON，当前选择已保留。',true,true);
+  }
+};
+show(0);
+</script>
+</body>
+</html>

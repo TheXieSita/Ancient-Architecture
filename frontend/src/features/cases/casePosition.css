@@ -1,0 +1,38 @@
+.case-plate .case-position-start.small {
+  min-height: 44px;
+  color: var(--action);
+  background: var(--action-soft);
+  border: 0;
+  box-shadow: none;
+}
+.case-plate .case-section-head:has(.case-position-start) { column-gap: 6px; }
+.case-position .retake-top { gap: 6px; margin-bottom: 10px; }
+.case-position .retake-top button:last-child { width: 44px; padding: 0; justify-content: center; }
+.case-position-note { font-size: 14px; color: var(--ink-2); margin-bottom: 14px; }
+.case-position .locate-help { margin: 0; padding: 0; border: 0; background: transparent; }
+@container (max-width: 747px) {
+  .case-position .retake-editor, .case-position .retake-review, .case-position .retake-frame { gap: 6px; }
+  .case-position .pixel-box:not([open]) { padding-block: 0; }
+  .case-position .retake-tools { order: 1; margin-top: 14px; }
+  .case-position .retake-pair { order: -1; }
+  .case-position .retake-review .match-decide { margin-top: 4px; }
+}
+@container (max-width: 345px) {
+  .case-position .retake-top strong { font-size: 14px; }
+  .case-position .retake-top .small { padding-inline: 7px; }
+  .case-position .pixel-box summary { gap: 3px; }
+  .case-position .pixel-box summary small { margin: 0; }
+}
+
+.case-quality {min-width:0;border-top:1px solid var(--line);padding-block:10px 2px;font-size:14px}
+.case-quality > div:first-child {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.case-quality .small {background:var(--action-soft);color:var(--action);border:none;box-shadow:none;min-height:44px}
+.case-quality small {display:block;color:var(--ink-2);font-size:13px;line-height:1.6}
+.case-quality > small {margin-top:6px}
+.case-quality-line {display:grid;grid-template-columns:clamp(70px,22%,105px) minmax(0,1fr);gap:12px;
+  align-items:center;margin-block:10px;line-height:1.6;font-variant-numeric:tabular-nums}
+.case-quality-line img {width:100%;height:70px;border-radius:9px;object-fit:contain;background:var(--passepartout)}
+.case-quality p {margin:8px 0 0;line-height:1.7;overflow-wrap:anywhere}
+.case-quality details {color:var(--ink-2);font-size:13px}
+.case-quality summary {cursor:pointer;padding-block:12px;color:var(--action);font-weight:600;font-size:14px}
+.case-quality details p:first-of-type {margin-top:0}

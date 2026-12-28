@@ -1,0 +1,10 @@
+type Raster = Pick<ImageData, 'data'|'width'|'height'>;
+type Plane = {width:number; height:number; stride:number; transparent:boolean; planes:Float64Array[]};
+type Candidate = {box:number[]; score:number; features:number[]};
+type Parameters = {weights:number[]; bias:number; mean:number[]; scale:number[]; cutoff:number; margin:number};
+export const SEARCH_SIDE:number;
+export const LOCATION_FEATURES:string[];
+export function overlap(a:number[], b:number[]):number;
+export function prepareSearch(raster:Raster):Plane;
+export function proposals(reference:Plane,target:Plane):{reason:string; rows:Candidate[]};
+export function locate(reference:Plane,target:Plane,model:Parameters):{reason:string; options:Candidate[]};

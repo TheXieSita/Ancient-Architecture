@@ -1,0 +1,449 @@
+{
+  "scenario": {
+    "id": "tingyu",
+    "version": "1.0.0",
+    "budget_yuan": 200000,
+    "deadline_days": 30
+  },
+  "histories": {
+    "total": 72,
+    "pending": 5,
+    "open": 39,
+    "first_accepted": 24,
+    "after_accepted": 4
+  },
+  "reserve_breakpoints": [
+    15000,
+    25000,
+    30000,
+    40000,
+    50000,
+    55000,
+    65000,
+    80000,
+    90000,
+    110000,
+    120000,
+    130000,
+    135000,
+    145000,
+    175000,
+    185000,
+    190000,
+    200000
+  ],
+  "reserve_probes": [
+    0,
+    14999,
+    15000,
+    15001,
+    24999,
+    25000,
+    25001,
+    29999,
+    30000,
+    30001,
+    39999,
+    40000,
+    40001,
+    49999,
+    50000,
+    50001,
+    54999,
+    55000,
+    55001,
+    64999,
+    65000,
+    65001,
+    79999,
+    80000,
+    80001,
+    89999,
+    90000,
+    90001,
+    109999,
+    110000,
+    110001,
+    119999,
+    120000,
+    120001,
+    129999,
+    130000,
+    130001,
+    134999,
+    135000,
+    135001,
+    144999,
+    145000,
+    145001,
+    174999,
+    175000,
+    175001,
+    184999,
+    185000,
+    185001,
+    189999,
+    190000,
+    190001,
+    199999,
+    200000
+  ],
+  "checked_routes": {
+    "pending": 225,
+    "ready": 546,
+    "blocked": 516,
+    "finished": 342
+  },
+  "checked_suffixes": {
+    "incomplete": 2616,
+    "alternative": 276,
+    "frontier": 720,
+    "invalid": 2736
+  },
+  "zero_reserve": {
+    "cases": 39,
+    "ready": 39,
+    "blocked": 0,
+    "dynamic_paths": 74,
+    "dynamic_outcomes": 62,
+    "dynamic_front": 50,
+    "dynamic_dominated": 0,
+    "dynamic_front_paths": 56,
+    "retain_legal": 39,
+    "retain_invalid": 0,
+    "retain_invalid_but_ready": 0,
+    "retain_front": 33,
+    "retain_dominated": 6,
+    "retain_saved_yuan": 60000,
+    "retain_saved_days": 6,
+    "retain_avoided_rain": 0,
+    "efficient_legal": 39,
+    "efficient_invalid": 0,
+    "efficient_invalid_but_ready": 0,
+    "efficient_front": 38,
+    "efficient_dominated": 1,
+    "efficient_saved_yuan": 5000,
+    "efficient_saved_days": 1,
+    "efficient_avoided_rain": 1,
+    "preset_front": 47,
+    "missed_front": 3,
+    "missed_cases": 3,
+    "ready_no_preset": 0,
+    "ready_no_front_preset": 0,
+    "beats_both": 0
+  },
+  "zero_reserve_unique": {
+    "cases": 16,
+    "ready": 16,
+    "blocked": 0,
+    "dynamic_paths": 44,
+    "dynamic_outcomes": 34,
+    "dynamic_front": 22,
+    "dynamic_dominated": 0,
+    "dynamic_front_paths": 26,
+    "retain_legal": 16,
+    "retain_invalid": 0,
+    "retain_invalid_but_ready": 0,
+    "retain_front": 10,
+    "retain_dominated": 6,
+    "retain_saved_yuan": 60000,
+    "retain_saved_days": 6,
+    "retain_avoided_rain": 0,
+    "efficient_legal": 16,
+    "efficient_invalid": 0,
+    "efficient_invalid_but_ready": 0,
+    "efficient_front": 15,
+    "efficient_dominated": 1,
+    "efficient_saved_yuan": 5000,
+    "efficient_saved_days": 1,
+    "efficient_avoided_rain": 1,
+    "preset_front": 19,
+    "missed_front": 3,
+    "missed_cases": 3,
+    "ready_no_preset": 0,
+    "ready_no_front_preset": 0,
+    "beats_both": 0
+  },
+  "probe_cases": {
+    "cases": 1062,
+    "ready": 546,
+    "blocked": 516,
+    "dynamic_paths": 897,
+    "dynamic_outcomes": 759,
+    "dynamic_front": 639,
+    "dynamic_dominated": 0,
+    "dynamic_front_paths": 720,
+    "retain_legal": 429,
+    "retain_invalid": 633,
+    "retain_invalid_but_ready": 117,
+    "retain_front": 375,
+    "retain_dominated": 54,
+    "retain_saved_yuan": 540000,
+    "retain_saved_days": 54,
+    "retain_avoided_rain": 0,
+    "efficient_legal": 543,
+    "efficient_invalid": 519,
+    "efficient_invalid_but_ready": 3,
+    "efficient_front": 528,
+    "efficient_dominated": 15,
+    "efficient_saved_yuan": 75000,
+    "efficient_saved_days": 15,
+    "efficient_avoided_rain": 15,
+    "preset_front": 603,
+    "missed_front": 36,
+    "missed_cases": 36,
+    "ready_no_preset": 3,
+    "ready_no_front_preset": 9,
+    "beats_both": 0
+  },
+  "integer_reserve_partition": {
+    "cases": 3665039,
+    "ready": 1735039,
+    "blocked": 1930000,
+    "dynamic_paths": 2915074,
+    "dynamic_outcomes": 2465062,
+    "dynamic_front": 2055050,
+    "dynamic_dominated": 0,
+    "dynamic_front_paths": 2310056,
+    "retain_legal": 1400039,
+    "retain_invalid": 2265000,
+    "retain_invalid_but_ready": 335000,
+    "retain_front": 1215033,
+    "retain_dominated": 185006,
+    "retain_saved_yuan": 1850060000,
+    "retain_saved_days": 185006,
+    "retain_avoided_rain": 0,
+    "efficient_legal": 1730039,
+    "efficient_invalid": 1935000,
+    "efficient_invalid_but_ready": 5000,
+    "efficient_front": 1680038,
+    "efficient_dominated": 50001,
+    "efficient_saved_yuan": 250005000,
+    "efficient_saved_days": 50001,
+    "efficient_avoided_rain": 50001,
+    "preset_front": 1935047,
+    "missed_front": 120003,
+    "missed_cases": 120003,
+    "ready_no_preset": 5000,
+    "ready_no_front_preset": 25000,
+    "beats_both": 0
+  },
+  "witnesses": [
+    {
+      "history": [
+        "survey"
+      ],
+      "preset": "efficient",
+      "actions": [
+        "roof",
+        "timber_replace",
+        "wall"
+      ],
+      "score": {
+        "spent": 150000,
+        "day": 20,
+        "retained": 8,
+        "rain_damage": true
+      },
+      "max_reserve": 50000,
+      "alternative": [
+        "protect",
+        "roof",
+        "timber_replace",
+        "wall"
+      ],
+      "alternative_score": {
+        "spent": 145000,
+        "day": 19,
+        "retained": 8,
+        "rain_damage": false
+      },
+      "alternative_max_reserve": 55000
+    },
+    {
+      "history": [
+        "survey",
+        "roof"
+      ],
+      "preset": "retain",
+      "actions": [
+        "protect",
+        "timber_repair",
+        "wall"
+      ],
+      "score": {
+        "spent": 185000,
+        "day": 26,
+        "retained": 10,
+        "rain_damage": true
+      },
+      "max_reserve": 15000,
+      "alternative": [
+        "timber_repair",
+        "wall"
+      ],
+      "alternative_score": {
+        "spent": 175000,
+        "day": 25,
+        "retained": 10,
+        "rain_damage": true
+      },
+      "alternative_max_reserve": 25000
+    },
+    {
+      "history": [
+        "roof",
+        "survey"
+      ],
+      "preset": "retain",
+      "actions": [
+        "protect",
+        "timber_repair",
+        "wall"
+      ],
+      "score": {
+        "spent": 170000,
+        "day": 24,
+        "retained": 10,
+        "rain_damage": false
+      },
+      "max_reserve": 30000,
+      "alternative": [
+        "timber_repair",
+        "wall"
+      ],
+      "alternative_score": {
+        "spent": 160000,
+        "day": 23,
+        "retained": 10,
+        "rain_damage": false
+      },
+      "alternative_max_reserve": 40000
+    },
+    {
+      "history": [
+        "survey",
+        "roof",
+        "timber_repair"
+      ],
+      "preset": "retain",
+      "actions": [
+        "protect",
+        "wall"
+      ],
+      "score": {
+        "spent": 185000,
+        "day": 26,
+        "retained": 10,
+        "rain_damage": true
+      },
+      "max_reserve": 15000,
+      "alternative": [
+        "wall"
+      ],
+      "alternative_score": {
+        "spent": 175000,
+        "day": 25,
+        "retained": 10,
+        "rain_damage": true
+      },
+      "alternative_max_reserve": 25000
+    },
+    {
+      "history": [
+        "survey",
+        "roof",
+        "timber_replace"
+      ],
+      "preset": "retain",
+      "actions": [
+        "protect",
+        "wall"
+      ],
+      "score": {
+        "spent": 160000,
+        "day": 21,
+        "retained": 8,
+        "rain_damage": true
+      },
+      "max_reserve": 40000,
+      "alternative": [
+        "wall"
+      ],
+      "alternative_score": {
+        "spent": 150000,
+        "day": 20,
+        "retained": 8,
+        "rain_damage": true
+      },
+      "alternative_max_reserve": 50000
+    },
+    {
+      "history": [
+        "roof",
+        "survey",
+        "timber_repair"
+      ],
+      "preset": "retain",
+      "actions": [
+        "protect",
+        "wall"
+      ],
+      "score": {
+        "spent": 170000,
+        "day": 24,
+        "retained": 10,
+        "rain_damage": false
+      },
+      "max_reserve": 30000,
+      "alternative": [
+        "wall"
+      ],
+      "alternative_score": {
+        "spent": 160000,
+        "day": 23,
+        "retained": 10,
+        "rain_damage": false
+      },
+      "alternative_max_reserve": 40000
+    },
+    {
+      "history": [
+        "roof",
+        "survey",
+        "timber_replace"
+      ],
+      "preset": "retain",
+      "actions": [
+        "protect",
+        "wall"
+      ],
+      "score": {
+        "spent": 145000,
+        "day": 19,
+        "retained": 8,
+        "rain_damage": false
+      },
+      "max_reserve": 55000,
+      "alternative": [
+        "wall"
+      ],
+      "alternative_score": {
+        "spent": 135000,
+        "day": 18,
+        "retained": 8,
+        "rain_damage": false
+      },
+      "alternative_max_reserve": 65000
+    }
+  ],
+  "benchmark": {
+    "python": "3.14.8",
+    "platform": "win32",
+    "rounds": 50,
+    "calls": 1950,
+    "median_ms": 0.0712,
+    "p95_ms": 0.3343,
+    "max_ms": 0.9365
+  }
+}

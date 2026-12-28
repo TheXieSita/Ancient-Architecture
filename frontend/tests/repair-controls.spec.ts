@@ -1,0 +1,42 @@
+import {test,expect} from '@playwright/test';
+import {resolve} from 'node:path';
+test.use({baseURL:'http://127.0.0.1:8053'});
+test('生成禁用原因、取景恢复、补图放弃与阶段折叠（隔离接口，无付费）',async({page})=>{
+ const photo='11f42e1a20b41594d8c271d70dca7029214384777a209478c58856e85d431c2c';
+ const box={left:.6,top:.2,right:.9,bottom:.5};
+ let configured=true,submitted=0;
+ const version:any={id:'ui-test-effect',box,created:1,prompt:'界面测试版本，不是真实修复',audit:{adopted:1},views:[],jobs:[]};
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/api/repair/**',async r=>{
+  const u=r.request().url();
+  if(u.endsWith('/effect.png'))return r.fulfill({path:resolve('public/examples/jintang/original.jpg'),contentType:'image/jpeg'});
+  if(u.endsWith('/edit-service'))return r.fulfill({json:{configured:false,quote:'test'}});
+  if(u.endsWith('/versions'))return r.fulfill({json:[version]});
+  if(u.endsWith('/input-preview'))return r.fulfill({json:{configured,parameters:{},images:[{width:1536,height:1024,sha256:'test',thumb:'/examples/jintang/original.jpg'}]}});
+  if(u.endsWith('/confirm')){submitted++;version.jobs=[{id:'test-job',scope:'整栋外观',quality:'快速预览',state:'提交待核对',views:[],parameters:{},reviews:[],progress:0}];return r.fulfill({json:{}});}
+  throw Error('Unexpected repair request '+u);
+ });
+ await page.goto('/?photo='+photo+'&region=1&repair=1');
+ const card=page.locator('.repair-panel').first();
+ const generate=card.getByRole('button',{name:'确认效果并生成 3D',exact:true});
+ await expect(generate).toBeEnabled();
+ await expect(card.locator('.repair-step').nth(0)).not.toHaveAttribute('open','');
+ await expect(card.locator('.repair-step').nth(1)).not.toHaveAttribute('open','');
+ await card.getByText('01 · 修复要求与选区',{exact:true}).click();await expect(card.getByLabel('修复要求',{exact:true})).toBeVisible();
+ await card.getByText('01 · 修复要求与选区',{exact:true}).click();
+ await card.getByLabel('手动收紧主图取景',{exact:false}).check();await expect(generate).toBeDisabled();
+ await expect(card.getByText('已勾选手动取景，但还没有画取景框。',{exact:false})).toBeVisible();
+ await card.getByRole('button',{name:'使用完整效果图，不手动取景'}).click();await expect(generate).toBeEnabled();
+ await card.getByText('添加建筑细节照片 · 已选 0/3',{exact:true}).click();
+ await card.getByLabel('上传另一个视角').setInputFiles(resolve('public/examples/jintang/original.jpg'));await expect(card.getByRole('button',{name:'放弃这张补图'})).toBeVisible();await expect(generate).toBeDisabled();
+ await card.getByRole('button',{name:'放弃这张补图'}).click();await expect(generate).toBeEnabled();
+ configured=false;await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await expect(generate).toBeDisabled();await expect(card.getByText('尚未配置 Meshy 密钥，请在设置的“三维生成”中填写并保存。',{exact:true})).toBeVisible();
+ configured=true;await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await expect(generate).toBeEnabled();
+ await generate.click();expect(submitted).toBe(1);await expect(card.locator('.repair-step').nth(2)).not.toHaveAttribute('open','');
+ await expect(card.getByRole('heading',{name:'整栋外观 · 1 张输入 · 提交待核对'})).toBeVisible();
+ await page.reload();await expect(card.locator('.repair-step').nth(2)).not.toHaveAttribute('open','');
+ await card.getByText('03 · 3D 生成',{exact:true}).click();await expect(generate).toBeDisabled();
+ await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.setViewportSize({width:1440,height:1050});await card.getByText('03 · 3D 生成',{exact:true}).click();await card.screenshot({path:'../work/repair-folding.png'});
+ expect(errors).toEqual([]);expect(submitted).toBe(1);
+});

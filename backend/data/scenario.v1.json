@@ -1,0 +1,198 @@
+{
+  "id": "tingyu",
+  "version": "1.0.0",
+  "name": "听雨书院",
+  "budget": 200000,
+  "deadline": 30,
+  "initial": {
+    "day": 0,
+    "spent": 0,
+    "reserve": 0,
+    "revision": 0,
+    "protected": false,
+    "surveyed": false,
+    "roof_fixed": false,
+    "timber_fixed": false,
+    "wall_fixed": false,
+    "rain_damage": false,
+    "replaced": 0,
+    "done": [],
+    "events": [],
+    "evidence_ids": [
+      "e-roof",
+      "e-timber",
+      "e-wall",
+      "e-weather"
+    ]
+  },
+  "actions": [
+    {
+      "id": "protect",
+      "name": "临时防护",
+      "region": "roof",
+      "cost": 10000,
+      "days": 1,
+      "requires": [],
+      "sets": {
+        "protected": true
+      },
+      "impact": "可拆除遮护，不替换原有构件。",
+      "explanation": "完成后可抵御本场景预设降雨；费用为教学参数。"
+    },
+    {
+      "id": "survey",
+      "name": "局部调查",
+      "region": "timber",
+      "cost": 15000,
+      "days": 3,
+      "requires": [],
+      "sets": {
+        "surveyed": true
+      },
+      "reveals": "e-survey",
+      "impact": "记录木构件病害，保留全部原材。",
+      "explanation": "调查完成后才公开范围，并解锁木构件处理。"
+    },
+    {
+      "id": "roof",
+      "name": "屋面处理",
+      "region": "roof",
+      "cost": 55000,
+      "days": 6,
+      "requires": [],
+      "sets": {
+        "roof_fixed": true
+      },
+      "impact": "整理与修补屋面，保留可用旧瓦。",
+      "explanation": "完成后消除模拟渗漏；施工期间仍需防雨。"
+    },
+    {
+      "id": "timber_repair",
+      "name": "木构件保留修补",
+      "region": "timber",
+      "cost": 65000,
+      "days": 10,
+      "requires": [
+        {
+          "field": "surveyed",
+          "value": true,
+          "message": "需先完成局部调查"
+        },
+        {
+          "any": [
+            "protected",
+            "roof_fixed"
+          ],
+          "message": "需先完成临时防护或屋面处理"
+        }
+      ],
+      "sets": {
+        "timber_fixed": true
+      },
+      "group": "timber",
+      "replaces": 0,
+      "impact": "保留场景统计的全部 10 件原木构件。",
+      "explanation": "依据调查范围进行保留修补；耗时较长。"
+    },
+    {
+      "id": "timber_replace",
+      "name": "木构件局部替换",
+      "region": "timber",
+      "cost": 40000,
+      "days": 5,
+      "requires": [
+        {
+          "field": "surveyed",
+          "value": true,
+          "message": "需先完成局部调查"
+        },
+        {
+          "any": [
+            "protected",
+            "roof_fixed"
+          ],
+          "message": "需先完成临时防护或屋面处理"
+        }
+      ],
+      "sets": {
+        "timber_fixed": true
+      },
+      "group": "timber",
+      "replaces": 2,
+      "impact": "替换已确认受损的 2 件，保留 8 件原木构件并记录新旧区别。",
+      "explanation": "以较少资金和工期换取两件原构件的替换。"
+    },
+    {
+      "id": "wall",
+      "name": "墙体处理",
+      "region": "wall",
+      "cost": 25000,
+      "days": 4,
+      "requires": [
+        {
+          "field": "roof_fixed",
+          "value": true,
+          "message": "需先完成屋面处理，控制渗漏"
+        },
+        {
+          "field": "timber_fixed",
+          "value": true,
+          "message": "需先完成木构件处理，避免返工"
+        }
+      ],
+      "sets": {
+        "wall_fixed": true
+      },
+      "impact": "局部表层处理，保留场景中的历史痕迹。",
+      "explanation": "若发生无遮护降雨，增加 15000 元与 2 天（场景设定）。"
+    }
+  ],
+  "events": [
+    {
+      "id": "rain-8",
+      "day": 8,
+      "name": "预设降雨",
+      "unless_any": [
+        "protected",
+        "roof_fixed"
+      ],
+      "damage": {
+        "rain_damage": true
+      },
+      "safe_message": "降雨到来，已有防护或已完成屋面处理，未增加损坏。",
+      "damage_message": "降雨到来，屋面未修且无遮护。墙体处理增加 15000 元、2 天。"
+    }
+  ],
+  "acceptance": [
+    {
+      "field": "roof_fixed",
+      "value": true,
+      "label": "渗漏已处理"
+    },
+    {
+      "field": "surveyed",
+      "value": true,
+      "label": "完成调查并留存记录"
+    },
+    {
+      "field": "timber_fixed",
+      "value": true,
+      "label": "木构件问题已处理"
+    },
+    {
+      "field": "wall_fixed",
+      "value": true,
+      "label": "墙体问题已处理"
+    }
+  ],
+  "private_investigation": {
+    "e-survey": {
+      "id": "e-survey",
+      "title": "局部调查记录",
+      "kind": "场景证据",
+      "region": "timber",
+      "text": "调查确认：统计的 10 件木构件中有 2 件局部受损，范围限于两处节点。本场景允许保留修补或局部替换。",
+      "scope": "localized"
+    }
+  }
+}
