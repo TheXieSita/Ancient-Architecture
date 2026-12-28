@@ -52,7 +52,7 @@ npm.cmd --prefix frontend run test:unit
 
 ## 贡献者
 
-**AI 开发助手** · OpenAI Codex 和 Google Antigravity 协助了本项目的开发。
+**AI 开发助手** · [OpenAI Codex](https://github.com/codex) 和 [Google Antigravity](https://github.com/google-antigravity) 协助了本项目的开发。
 
 ## 许可与素材
 

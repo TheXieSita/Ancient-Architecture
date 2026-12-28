@@ -52,7 +52,7 @@ npm.cmd --prefix frontend run test:unit
 
 ## Contributors
 
-**AI development assistants** · OpenAI Codex and Google Antigravity helped develop this project.
+**AI development assistants** · [OpenAI Codex](https://github.com/codex) and [Google Antigravity](https://github.com/google-antigravity) helped develop this project.
 
 ## License and credits
 
